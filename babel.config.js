@@ -4,12 +4,17 @@ module.exports = function (api) {
     presets: [
       ["babel-preset-expo", { jsxImportSource: "nativewind" }],
       "nativewind/babel",
+    ],
+    plugins: [
       [
-        "module-resolver",
+        "babel-plugin-module-resolver",
         {
-          root: ["./"],
+          root: ["./src"],
           alias: {
-            "@": "./src",
+            "@credmicro/db": "../packages/db/src",
+            "@credmicro/types": "../packages/types/src",
+            "@credmicro/server": "../packages/server/src",
+            "@credmicro/lib": "../packages/lib/src",
           },
         },
       ],
