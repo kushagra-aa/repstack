@@ -1,43 +1,29 @@
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Heading } from "@/components/ui/Heading";
+import { Screen } from "@/components/ui/Screen";
 import { useState } from "react";
-import { Button, Text, TextInput, View } from "react-native";
+import { TextInput } from "react-native";
 
 export default function MeasurementsScreen() {
   const [value, setValue] = useState("");
-  const [entries, setEntries] = useState<number[]>([]);
-
-  function addMeasurement() {
-    const num = Number(value);
-    if (isNaN(num)) return;
-
-    setEntries((prev) => [...prev, num]);
-    setValue("");
-  }
 
   return (
-    <View style={{ flex: 1, padding: 16 }}>
-      <Text style={{ fontSize: 24, marginBottom: 16 }}>Bodyweight</Text>
+    <Screen>
+      <Heading>Bodyweight</Heading>
 
-      <TextInput
-        placeholder="Enter weight (kg)"
-        value={value}
-        onChangeText={setValue}
-        keyboardType="numeric"
-        style={{
-          borderWidth: 1,
-          borderColor: "#ccc",
-          padding: 12,
-          borderRadius: 8,
-          marginBottom: 12,
-        }}
-      />
+      <Card>
+        <TextInput
+          placeholder="Enter weight (kg)"
+          placeholderTextColor="#A1A1A1"
+          value={value}
+          onChangeText={setValue}
+          keyboardType="numeric"
+          className="text-text border border-border rounded-lg px-4 py-3 mb-4"
+        />
 
-      <Button title="Add Measurement" onPress={addMeasurement} />
-
-      <View style={{ marginTop: 24 }}>
-        {entries.map((entry, idx) => (
-          <Text key={idx}>• {entry} kg</Text>
-        ))}
-      </View>
-    </View>
+        <Button title="Add Measurement" />
+      </Card>
+    </Screen>
   );
 }
