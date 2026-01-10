@@ -1,11 +1,35 @@
 {
-    "files.exclude": {
-        "**/.git": true,
-        "**/.svn": true,
-        "**/.hg": true,
-        "**/.DS_Store": true,
-        "**/Thumbs.db": true,
-        "**/node_modules": true
+    "cSpell.words": [
+        "Pressable"
+    ],
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "always",
+        "source.fixAll.ts": "always",
+        "source.organizeImports": "always",
+        "source.removeUnusedImports": "always",
+        "source.sort.json": "always",
+        "source.sortImports": "always"
     },
-    "explorerExclude.backup": {}
+    "editor.formatOnSave": true,
+    "eslint.validate": [
+        "javascript",
+        "typescript",
+        "typescriptreact",
+        "javacriptreact",
+        "json",
+        "vue",
+        "jsonc",
+        "gql",
+        "graphql",
+        "astro"
+    ],
+    "explorerExclude.backup": {},
+    "files.exclude": {
+        "**/.DS_Store": true,
+        "**/.git": true,
+        "**/.hg": true,
+        "**/.svn": true,
+        "**/node_modules": true,
+        "**/Thumbs.db": true
+    }
 }
