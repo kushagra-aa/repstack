@@ -10,7 +10,7 @@ export function Button({
   return (
     <Pressable
       onPress={onPress}
-      className="bg-primary rounded-xl py-4 items-center"
+      className="bg-primary rounded-md py-3 items-center"
     >
       <Text className="text-text font-semibold text-[16px]">{title}</Text>
     </Pressable>

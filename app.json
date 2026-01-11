@@ -30,7 +30,9 @@
     },
     "plugins": [
       "expo-sqlite",
-      "expo-router"
+      "expo-router",
+      "expo-localization",
+      "@react-native-community/datetimepicker"
     ]
   }
 }
