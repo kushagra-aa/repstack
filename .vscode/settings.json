@@ -1,6 +1,7 @@
 {
     "cSpell.words": [
-        "Pressable"
+        "Pressable",
+        "repstack"
     ],
     "editor.codeActionsOnSave": {
         "source.fixAll.eslint": "always",

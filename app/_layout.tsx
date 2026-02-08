@@ -1,5 +1,6 @@
 import { DarkTheme, ThemeProvider } from "@react-navigation/native";
 import { Stack } from "expo-router";
+import "../global.css";
 
 const navTheme = {
   ...DarkTheme,
