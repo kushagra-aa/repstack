@@ -1,5 +1,5 @@
 import { PencilIcon } from "lucide-react-native";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
 import { Button } from "@/components/ui/Button";
@@ -7,20 +7,28 @@ import {
   MEASUREMENT_UNIT_MAP,
   MeasurementType,
 } from "@/constants/measurements";
-import { measurementSchema } from "@/schemas/measurement.schema";
+import { Measurement } from "@/db/models";
+import {
+  MeasurementFormValues,
+  measurementSchema,
+} from "@/schemas/measurement.schema";
 import { formatDate } from "@/utils/dates";
 
-import { DateInput } from "./DateInput";
+import { DateInput } from "../forms/DateInput";
 import { MeasurementTypeSelector } from "./MeasurementTypeSelector";
 
 export function MeasurementForm({
   onSubmit,
+  selected,
 }: {
-  onSubmit: (data: unknown) => void;
+  onSubmit: (data: MeasurementFormValues) => void;
+  selected?: Measurement | null;
 }) {
-  const [type, setType] = useState<MeasurementType>("weight");
-  const [value, setValue] = useState("");
-  const [date, setDate] = useState(new Date());
+  const [type, setType] = useState<MeasurementType>(
+    selected ? selected.type : "weight",
+  );
+  const [value, setValue] = useState(selected ? selected.value.toString() : "");
+  const [date, setDate] = useState(selected?.measuredAt || new Date());
   const [error, setError] = useState<string | null>(null);
 
   function handleSave() {
@@ -40,10 +48,16 @@ export function MeasurementForm({
     setValue("");
   }
 
+  useEffect(() => {
+    setType(selected ? selected.type : "weight");
+    setValue(selected ? selected.value.toString() : "");
+    setDate(selected?.measuredAt || new Date());
+  }, [selected]);
+
   return (
     <View className="gap-4 h-max">
-      <Text className="text-lg font-semibold text-text tracking-widest">
-        Select Type And Enter Value
+      <Text className="text-base font-semibold text-muted tracking-widest">
+        Select Type And Enter Value ${selected?.id}
       </Text>
       <View className="gap-4 flex-row">
         <MeasurementTypeSelector value={type} onChange={setType} />

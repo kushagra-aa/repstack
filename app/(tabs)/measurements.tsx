@@ -1,15 +1,59 @@
-import { MeasurementForm } from "@/components/forms/MeasurementForm";
-import { Card } from "@/components/ui/Card";
-import { Screen } from "@/components/ui/Screen";
+import { useRef } from "react";
+import { View } from "react-native";
+
+import AddMeasurementFab from "@/components/measurement/AddMeasurementFab";
+import { MeasurementForm } from "@/components/measurement/MeasurementForm";
+import MeasurementList from "@/components/measurement/MeasurementList";
+import Drawer, { DrawerRef } from "@/components/ui/Drawer";
+import { NewMeasurement } from "@/db/models";
+import { useMeasurements } from "@/hooks/useMeasurements";
 
 export default function MeasurementsScreen() {
-  const handleMeasurementSubmit = (d: unknown) => {};
+  const drawerRef = useRef<DrawerRef>(null);
+
+  const {
+    measurements,
+    addMeasurement,
+    editMeasurement,
+    selectMeasurement,
+    deSelectMeasurement,
+    selectedMeasurement,
+  } = useMeasurements();
+
+  const handleEditClick = (id: number) => {
+    selectMeasurement(id);
+    drawerRef.current?.open();
+  };
+  const handleSubmit = (data: NewMeasurement) => {
+    if (selectedMeasurement)
+      return handleEditSubmit(selectedMeasurement.id, data);
+    return handleAddSubmit(data);
+  };
+  const handleEditSubmit = (id: number, data: NewMeasurement) => {
+    editMeasurement(id, data);
+    deSelectMeasurement();
+    drawerRef.current?.close();
+  };
+  const handleAddSubmit = (data: NewMeasurement) => {
+    addMeasurement(data);
+    drawerRef.current?.close();
+  };
 
   return (
-    <Screen>
-      <Card>
-        <MeasurementForm onSubmit={handleMeasurementSubmit} />
-      </Card>
-    </Screen>
+    <View className="flex-1">
+      <MeasurementList
+        measurements={measurements}
+        handleEditClick={handleEditClick}
+      />
+
+      <AddMeasurementFab onPress={() => drawerRef.current?.open()} />
+
+      <Drawer ref={drawerRef} title="Add Measurement">
+        <MeasurementForm
+          onSubmit={handleSubmit}
+          selected={selectedMeasurement}
+        />
+      </Drawer>
+    </View>
   );
 }
