@@ -1,0 +1,97 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Data Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 flex items-center gap-2.5">
+    <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] tactical-border flex items-center justify-center text-[#cfc2d6]" aria-label="Back to Vault">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+    </button>
+    <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Data Management</h1>
+  </header>
+
+  <main class="px-4 pt-4 space-y-5">
+    <!-- Routine Preferences Reset -->
+    <section aria-label="Application settings reset" class="space-y-2.5">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] px-1">Preferences</div>
+      <div class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Reset Application Settings</h2>
+            <p class="text-xs text-[#988d9f] mt-1 leading-relaxed">Restores default units, timer preferences, and dominant hand configuration. Preserves all workout and measurement history.</p>
+          </div>
+          <span class="material-symbols-outlined text-xl text-[#FF5C00] shrink-0">restart_alt</span>
+        </div>
+        <button type="button" class="w-full h-10 rounded-xl bg-[#161619] border border-[#FF5C00]/40 text-xs font-semibold text-[#FF5C00]">Reset Settings</button>
+      </div>
+    </section>
+
+    <!-- Destructive Data Removal -->
+    <section aria-label="Destructive data operations" class="space-y-3 pt-2 border-t border-white/10">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#EF4444]">Destructive Actions</span>
+        <span class="text-[10px] text-[#988d9f]">Cannot be undone</span>
+      </div>
+
+      <div class="bg-[#111113] border border-[#EF4444]/30 rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold text-white">Delete All Workout Data</h2>
+          <p class="text-xs text-[#988d9f] mt-1">Permanently removes 42 recorded workouts and personal records. Body measurements and custom exercises remain intact.</p>
+        </div>
+        <button type="button" class="w-full h-10 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/40 text-xs font-semibold text-[#EF4444]">Delete Workout Data</button>
+      </div>
+
+      <div class="bg-[#111113] border border-[#EF4444]/30 rounded-2xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold text-white">Delete All Measurement Data</h2>
+          <p class="text-xs text-[#988d9f] mt-1">Permanently removes 128 body composition and circumference entries. Workout history remains intact.</p>
+        </div>
+        <button type="button" class="w-full h-10 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/40 text-xs font-semibold text-[#EF4444]">Delete Measurement Data</button>
+      </div>
+
+      <!-- Factory Reset -->
+      <div class="bg-[#161113] border border-[#EF4444]/55 rounded-2xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[#EF4444]">Factory Reset</h2>
+            <p class="text-xs text-[#ffd2d2] mt-1 leading-relaxed">Erases all workouts, measurements, custom exercises, custom metrics, and settings from this device.</p>
+          </div>
+          <span class="material-symbols-outlined text-xl text-[#EF4444] shrink-0">delete_forever</span>
+        </div>
+        <button type="button" class="w-full h-11 rounded-xl bg-[#EF4444] text-white text-xs font-semibold">Factory Reset RepStack</button>
+      </div>
+    </section>
+  </main>
+
+</body></html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Measurement Details &amp; Trend</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2.5">
+    <button type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+      <span class="material-symbols-outlined text-xl">arrow_back</span>
+    </button>
+    <div class="min-w-0 flex-1">
+      <h1 class="font-anton text-lg tracking-wide text-white truncate">Body Weight</h1>
+      <p class="text-[11px] text-[#988d9f]">Body Composition • kg</p>
+    </div>
+    <button type="button" class="h-9 px-3.5 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold flex items-center gap-1 shrink-0">
+      <span class="material-symbols-outlined text-base">add</span>
+      <span>Log</span>
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-5">
+    <!-- Overview Metrics (Neutral Directional Indicators) -->
+    <section aria-label="Measurement overview" class="grid grid-cols-3 gap-2">
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3">
+        <div class="text-[10px] text-[#988d9f]">Latest</div>
+        <div class="font-anton text-2xl text-white tabular-nums mt-0.5 leading-none">79.2 <span class="text-xs text-[#988d9f]">kg</span></div>
+        <div class="text-[10px] text-[#988d9f] mt-1">Dec 15</div>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3">
+        <div class="text-[10px] text-[#988d9f]">Since Prev</div>
+        <div class="font-anton text-2xl text-white tabular-nums mt-0.5 leading-none flex items-center gap-0.5">
+          <span class="material-symbols-outlined text-base text-[#22D3EE]">south_east</span>
+          <span>0.4</span>
+        </div>
+        <div class="text-[10px] text-[#988d9f] mt-1">kg change</div>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3">
+        <div class="text-[10px] text-[#988d9f]">3M Change</div>
+        <div class="font-anton text-2xl text-white tabular-nums mt-0.5 leading-none flex items-center gap-0.5">
+          <span class="material-symbols-outlined text-base text-[#22D3EE]">south_east</span>
+          <span>1.8</span>
+        </div>
+        <div class="text-[10px] text-[#988d9f] mt-1">kg change</div>
+      </div>
+    </section>
+
+    <!-- Interactive Trend Graph -->
+    <section aria-label="Trend graph" class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3">
+      <!-- Time Range Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1 bg-[#18181b] rounded-xl p-0.5 border border-white/10">
+          <button type="button" class="h-7 px-2.5 rounded-lg text-[11px] font-medium text-[#988d9f]">1M</button>
+          <button type="button" class="h-7 px-2.5 rounded-lg bg-[#22D3EE]/20 border border-[#22D3EE]/40 text-[11px] font-semibold text-[#22D3EE]">3M</button>
+          <button type="button" class="h-7 px-2.5 rounded-lg text-[11px] font-medium text-[#988d9f]">6M</button>
+          <button type="button" class="h-7 px-2.5 rounded-lg text-[11px] font-medium text-[#988d9f]">1Y</button>
+          <button type="button" class="h-7 px-2.5 rounded-lg text-[11px] font-medium text-[#988d9f]">All</button>
+        </div>
+        <!-- Selected Data Point Readout -->
+        <div class="text-right tabular-nums">
+          <div class="text-xs font-semibold text-[#22D3EE]">79.8 kg</div>
+          <div class="text-[10px] text-[#988d9f]">Nov 24, 2026</div>
+        </div>
+      </div>
+
+      <!-- Clean Recorded-Only Line Chart -->
+      <div class="relative h-44 bg-[#0d0d10] rounded-xl border border-white/5 p-3">
+        <svg viewBox="0 0 300 130" class="w-full h-full" aria-label="Body weight trend chart">
+          <!-- Subtle Grid Lines -->
+          <line x1="28" y1="20" x2="290" y2="20" stroke="#27272a" stroke-dasharray="3 3" stroke-width="1"></line>
+          <line x1="28" y1="60" x2="290" y2="60" stroke="#27272a" stroke-dasharray="3 3" stroke-width="1"></line>
+          <line x1="28" y1="100" x2="290" y2="100" stroke="#27272a" stroke-dasharray="3 3" stroke-width="1"></line>
+
+          <!-- Y-axis Labels -->
+          <text x="22" y="23" text-anchor="end" fill="#64748b" font-size="9">81</text>
+          <text x="22" y="63" text-anchor="end" fill="#64748b" font-size="9">80</text>
+          <text x="22" y="103" text-anchor="end" fill="#64748b" font-size="9">79</text>
+
+          <!-- Vertical Selection Guide -->
+          <line x1="168" y1="12" x2="168" y2="114" stroke="#22D3EE" stroke-opacity="0.35" stroke-width="1"></line>
+
+          <!-- Recorded Line -->
+          <polyline fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linejoin="round" points="36,24 80,38 124,48 168,68 212,62 256,82 286,92"></polyline>
+
+          <!-- Tappable Data Points -->
+          <circle cx="36" cy="24" r="3.5" fill="#0d0d10" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="80" cy="38" r="3.5" fill="#0d0d10" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="124" cy="48" r="3.5" fill="#0d0d10" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="168" cy="68" r="5" fill="#22D3EE" stroke="#080808" stroke-width="2"></circle>
+          <circle cx="212" cy="62" r="3.5" fill="#0d0d10" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="256" cy="82" r="3.5" fill="#0d0d10" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="286" cy="92" r="3.5" fill="#0d0d10" stroke="#22D3EE" stroke-width="2"></circle>
+
+          <!-- X-axis Dates -->
+          <text x="36" y="124" text-anchor="start" fill="#64748b" font-size="9">Sep 18</text>
+          <text x="168" y="124" text-anchor="middle" fill="#22D3EE" font-size="9">Nov 24</text>
+          <text x="286" y="124" text-anchor="end" fill="#64748b" font-size="9">Dec 15</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Recent History Preview -->
+    <section aria-label="Recent records" class="space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Recent Records</h2>
+        <button type="button" class="text-[11px] font-semibold text-[#A855F7]">View All (18)</button>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-anton text-lg text-white tabular-nums">79.2 kg</div>
+          <div class="text-[11px] text-[#988d9f] tabular-nums">Dec 15, 2026 • 06:10 AM</div>
+        </div>
+        <span class="inline-flex items-center gap-0.5 text-xs text-[#cfc2d6] tabular-nums">
+          <span class="material-symbols-outlined text-sm text-[#22D3EE]">south_east</span>
+          <span>-0.4 kg</span>
+        </span>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-anton text-lg text-white tabular-nums">79.6 kg</div>
+          <div class="text-[11px] text-[#988d9f] tabular-nums">Dec 12, 2026 • 06:22 AM</div>
+        </div>
+        <span class="inline-flex items-center gap-0.5 text-xs text-[#cfc2d6] tabular-nums">
+          <span class="material-symbols-outlined text-sm text-[#22D3EE]">north_east</span>
+          <span>+0.2 kg</span>
+        </span>
+      </div>
+    </section>
+  </main>
+
+</body></html>

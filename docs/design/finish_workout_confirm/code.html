@@ -1,0 +1,146 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Finish Workout Confirmation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Dimmed Active Workout Background -->
+  <div class="opacity-35 pointer-events-none select-none">
+    <header class="bg-[#0d0d0d] border-b border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6]">
+        <span class="material-symbols-outlined text-xl">keyboard_arrow_down</span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="font-anton text-lg tracking-wide text-white truncate">Dec 15 • 05:56</div>
+        <div class="flex items-center gap-2 text-xs text-[#988d9f] tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+          <span>42:18 elapsed</span>
+        </div>
+      </div>
+      <div class="bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/40 rounded-xl px-4 py-2.5 text-xs font-semibold">
+        Finish
+      </div>
+    </header>
+
+    <main class="px-4 pt-4 space-y-3">
+      <div class="bg-[#101010] tactical-border rounded-xl p-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[#10B981] text-lg">check</span>
+          </div>
+          <div>
+            <div class="font-anton text-base text-[#cfc2d6]">Bench Press</div>
+            <div class="text-xs text-[#988d9f] tabular-nums">4 sets • Top 85 kg × 6</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[#988d9f]">expand_more</span>
+      </div>
+
+      <div class="bg-[#101010] tactical-border rounded-xl p-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[#10B981] text-lg">check</span>
+          </div>
+          <div>
+            <div class="font-anton text-base text-[#cfc2d6]">Incline Dumbbell Press</div>
+            <div class="text-xs text-[#988d9f] tabular-nums">4 sets • Top 22 kg × 12</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[#988d9f]">expand_more</span>
+      </div>
+
+      <div class="bg-[#111111] tactical-border rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-anton text-lg text-white">Cable Fly</div>
+            <div class="text-xs text-[#988d9f] tabular-nums">3 / 4 sets completed</div>
+          </div>
+          <span class="material-symbols-outlined text-[#988d9f]">more_horiz</span>
+        </div>
+        <div class="h-24 rounded-xl bg-[#161616] border border-white/10"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scrim -->
+  <div class="fixed inset-0 bg-black/65 z-40"></div>
+
+  <!-- Confirmation Bottom Sheet -->
+  <section role="dialog" aria-modal="true" aria-labelledby="finish-sheet-title" class="fixed bottom-0 inset-x-0 z-50 bg-[#121214] border-t border-white/15 rounded-t-3xl px-4 pt-3 pb-7 shadow-[0_-20px_50px_rgba(0,0,0,0.85)]">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4"></div>
+
+    <div class="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#10B981]">Ready to wrap up</span>
+        <h1 id="finish-sheet-title" class="font-anton text-2xl tracking-wide text-white mt-0.5">Finish Workout?</h1>
+        <p class="text-xs text-[#988d9f] mt-0.5">Dec 15 • 05:56</p>
+      </div>
+      <div class="bg-[#1a1a1d] tactical-border rounded-xl px-3 py-2 text-right shrink-0">
+        <div class="text-[10px] uppercase tracking-wider text-[#988d9f]">Duration</div>
+        <div class="font-anton text-lg text-white tabular-nums leading-tight">42:18</div>
+      </div>
+    </div>
+
+    <!-- Completed Summary Strip -->
+    <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+      <div class="bg-[#18181b] tactical-border rounded-xl p-3">
+        <div class="text-[11px] text-[#988d9f]">Exercises</div>
+        <div class="font-anton text-xl text-white tabular-nums mt-0.5">3 <span class="font-sans text-xs font-normal text-[#988d9f]">logged</span></div>
+      </div>
+      <div class="bg-[#18181b] tactical-border rounded-xl p-3">
+        <div class="text-[11px] text-[#988d9f]">Sets Completed</div>
+        <div class="font-anton text-xl text-white tabular-nums mt-0.5">11 <span class="font-sans text-xs font-normal text-[#988d9f]">/ 12 planned</span></div>
+      </div>
+    </div>
+
+    <!-- Incomplete Set Warning -->
+    <div class="bg-[#FF5C00]/10 border border-[#FF5C00]/35 rounded-xl p-3 flex items-start gap-2.5 mb-5">
+      <span class="material-symbols-outlined text-[#FF5C00] text-lg shrink-0 mt-0.5">warning</span>
+      <div class="text-xs text-[#ffd1bd] leading-relaxed">
+        <span class="font-semibold text-[#FF5C00]">1 incomplete set</span> in Cable Fly (Set 4). Finishing now will save only your 11 completed sets.
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="space-y-2.5">
+      <button type="button" class="w-full h-12 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(168,85,247,0.3)]">
+        <span class="material-symbols-outlined text-lg">check_circle</span>
+        <span>Finish Workout</span>
+      </button>
+      <button type="button" class="w-full h-12 rounded-xl bg-[#1a1a1d] tactical-border text-[#eadfed] text-sm font-semibold flex items-center justify-center">
+        Continue Workout
+      </button>
+    </div>
+  </section>
+
+</body></html>

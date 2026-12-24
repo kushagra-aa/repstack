@@ -1,0 +1,165 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Workout Details Expanded</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2.5">
+    <button type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+      <span class="material-symbols-outlined text-xl">arrow_back</span>
+    </button>
+    <div class="min-w-0 flex-1">
+      <h1 class="font-anton text-lg tracking-wide text-white truncate">Dec 15 • 05:56</h1>
+      <p class="text-[11px] text-[#988d9f] tabular-nums">Exercise Breakdown</p>
+    </div>
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#7E22CE]/20 border border-[#A855F7]/40 text-[#e4c6ff] text-xs font-semibold shrink-0">
+      Edit
+    </button>
+    <button type="button" aria-label="More options" class="w-9 h-9 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#988d9f] shrink-0">
+      <span class="material-symbols-outlined text-lg">more_vert</span>
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-3">
+    <!-- Expanded Exercise 1: Bench Press -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="font-anton text-lg tracking-wide text-white truncate">1. Bench Press</h2>
+            <span class="px-1.5 py-0.5 rounded bg-[#22D3EE]/15 border border-[#22D3EE]/35 text-[#22D3EE] text-[10px] font-semibold shrink-0">PR</span>
+          </div>
+          <p class="text-xs text-[#988d9f] tabular-nums mt-0.5">4 sets • 34 reps • Duration 14:20</p>
+        </div>
+        <button type="button" aria-label="Collapse Bench Press" class="w-9 h-9 rounded-lg bg-[#18181b] flex items-center justify-center text-[#cfc2d6] shrink-0">
+          <span class="material-symbols-outlined text-lg">expand_less</span>
+        </button>
+      </div>
+
+      <!-- Exercise Notes -->
+      <div class="bg-[#161619] border border-white/10 rounded-xl px-3 py-2 text-xs text-[#cfc2d6]">
+        &#34;Felt strong on top set, controlled eccentric&#34;
+      </div>
+
+      <!-- Detailed Set Table -->
+      <div>
+        <div class="grid grid-cols-[40px_1fr_70px_76px] gap-2 px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">
+          <span>Set</span>
+          <span>Weight</span>
+          <span>Reps</span>
+          <span class="text-right text-[#FF5C00]">Set Rest</span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="grid grid-cols-[40px_1fr_70px_76px] gap-2 items-center bg-[#161619] rounded-xl px-2.5 py-2.5 tabular-nums">
+            <span class="font-anton text-sm text-[#988d9f]">1</span>
+            <span class="font-anton text-base text-white">70 kg</span>
+            <span class="font-anton text-base text-white">12</span>
+            <span class="text-xs font-medium text-[#FF5C00] text-right">1:30</span>
+          </div>
+
+          <div class="grid grid-cols-[40px_1fr_70px_76px] gap-2 items-center bg-[#161619] rounded-xl px-2.5 py-2.5 tabular-nums">
+            <span class="font-anton text-sm text-[#988d9f]">2</span>
+            <span class="font-anton text-base text-white">80 kg</span>
+            <span class="font-anton text-base text-white">10</span>
+            <span class="text-xs font-medium text-[#FF5C00] text-right">1:45</span>
+          </div>
+
+          <div class="grid grid-cols-[40px_1fr_70px_76px] gap-2 items-center bg-[#0d1619] border border-[#22D3EE]/35 rounded-xl px-2.5 py-2.5 tabular-nums">
+            <span class="font-anton text-sm text-[#22D3EE]">3</span>
+            <div class="flex items-center gap-1.5">
+              <span class="font-anton text-base text-white">85 kg</span>
+              <span class="text-[10px] font-semibold text-[#22D3EE]">PR</span>
+            </div>
+            <span class="font-anton text-base text-white">6</span>
+            <span class="text-xs font-medium text-[#FF5C00] text-right">2:00</span>
+          </div>
+
+          <div class="grid grid-cols-[40px_1fr_70px_76px] gap-2 items-center bg-[#161619] rounded-xl px-2.5 py-2.5 tabular-nums">
+            <span class="font-anton text-sm text-[#988d9f]">4</span>
+            <span class="font-anton text-base text-white">75 kg</span>
+            <span class="font-anton text-base text-white">6</span>
+            <span class="text-xs text-[#64748b] text-right">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Distinct Exercise Rest Divider -->
+    <div class="flex items-center gap-2.5 px-2">
+      <div class="h-px flex-1 bg-white/10"></div>
+      <div class="px-2.5 py-1 rounded-full bg-[#FF5C00]/10 border border-[#FF5C00]/30 flex items-center gap-1.5 text-[11px] font-medium text-[#ffb59a] tabular-nums">
+        <span class="material-symbols-outlined text-xs text-[#FF5C00]">hourglass_bottom</span>
+        <span>Exercise Rest • 02:35</span>
+      </div>
+      <div class="h-px flex-1 bg-white/10"></div>
+    </div>
+
+    <!-- Collapsed Exercise 2 -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h2 class="font-anton text-base tracking-wide text-white truncate">2. Incline Dumbbell Press</h2>
+          <span class="px-1.5 py-0.5 rounded bg-[#22D3EE]/15 border border-[#22D3EE]/35 text-[#22D3EE] text-[10px] font-semibold shrink-0">PR</span>
+        </div>
+        <p class="text-xs text-[#988d9f] tabular-nums mt-0.5">4 sets • 44 reps • Duration 12:15</p>
+      </div>
+      <button type="button" aria-label="Expand Incline Dumbbell Press" class="w-9 h-9 rounded-lg bg-[#18181b] flex items-center justify-center text-[#988d9f] shrink-0">
+        <span class="material-symbols-outlined text-lg">expand_more</span>
+      </button>
+    </section>
+
+    <!-- Distinct Exercise Rest Divider -->
+    <div class="flex items-center gap-2.5 px-2">
+      <div class="h-px flex-1 bg-white/10"></div>
+      <div class="px-2.5 py-1 rounded-full bg-[#FF5C00]/10 border border-[#FF5C00]/30 flex items-center gap-1.5 text-[11px] font-medium text-[#ffb59a] tabular-nums">
+        <span class="material-symbols-outlined text-xs text-[#FF5C00]">hourglass_bottom</span>
+        <span>Exercise Rest • 01:50</span>
+      </div>
+      <div class="h-px flex-1 bg-white/10"></div>
+    </div>
+
+    <!-- Collapsed Exercise 3 -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="font-anton text-base tracking-wide text-white truncate">3. Cable Fly</h2>
+        <p class="text-xs text-[#988d9f] tabular-nums mt-0.5">4 sets • 40 reps • Duration 15:43</p>
+      </div>
+      <button type="button" aria-label="Expand Cable Fly" class="w-9 h-9 rounded-lg bg-[#18181b] flex items-center justify-center text-[#988d9f] shrink-0">
+        <span class="material-symbols-outlined text-lg">expand_more</span>
+      </button>
+    </section>
+  </main>
+
+</body></html>

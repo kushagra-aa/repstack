@@ -1,0 +1,113 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Merge vs Replace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-8 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 flex items-center gap-2.5">
+    <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] tactical-border flex items-center justify-center text-[#cfc2d6]" aria-label="Back">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+    </button>
+    <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Restore Mode</h1>
+  </header>
+
+  <main class="px-4 pt-4 space-y-4 flex-1">
+    <p class="text-xs text-[#988d9f]">Choose how records from <span class="text-white font-medium">repstack-backup-2026-12-15.repstack</span> should be applied.</p>
+
+    <!-- Option 1: Merge Data (Selected) -->
+    <section aria-label="Merge Data option" class="bg-[#111113] border border-[#A855F7]/65 rounded-2xl p-4 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#7E22CE]/25 border border-[#A855F7]/45 flex items-center justify-center text-[#e4c6ff]">
+            <span class="material-symbols-outlined text-lg">merge</span>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-white">Merge Data</div>
+            <div class="text-[11px] text-[#10B981] font-medium">Recommended • Non-destructive</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[#A855F7] text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+      </div>
+
+      <ul class="space-y-1.5 text-xs text-[#cfc2d6] pl-1">
+        <li class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+          <span>Preserves all existing local workouts &amp; measurements</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#22D3EE]"></span>
+          <span>Imports only missing records from the backup</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A855F7]"></span>
+          <span>Detects duplicates automatically</span>
+        </li>
+      </ul>
+
+      <div class="p-3 rounded-xl bg-[#161619] border border-white/5 text-[11px] tabular-nums space-y-1">
+        <div class="font-semibold text-white">Conflict &amp; Duplicate Preview</div>
+        <div class="text-[#988d9f]">+2 new workouts • +4 new measurements • 38 matching records skipped</div>
+      </div>
+    </section>
+
+    <!-- Option 2: Replace Data -->
+    <section aria-label="Replace Data option" class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#EF4444]/15 border border-[#EF4444]/35 flex items-center justify-center text-[#EF4444]">
+            <span class="material-symbols-outlined text-lg">swap_horiz</span>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-white">Replace Data</div>
+            <div class="text-[11px] text-[#EF4444] font-medium">Overwrites current local database</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[#52525b] text-xl">radio_button_unchecked</span>
+      </div>
+
+      <p class="text-xs text-[#988d9f]">
+        Deletes all current local workouts, measurements, and settings, then restores the exact state of this backup.
+      </p>
+
+      <div class="p-3 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/35 flex items-start gap-2">
+        <span class="material-symbols-outlined text-base text-[#FF5C00] shrink-0 mt-0.5">warning</span>
+        <span class="text-[11px] text-[#ffd7c2]">2 workouts logged after Dec 15 would be permanently lost. Create a backup first.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-4 pt-4">
+    <button type="button" class="w-full h-12 rounded-xl bg-[#7E22CE] text-white text-sm font-semibold shadow-[0_0_20px_rgba(126,34,206,0.35)]">Continue with Merge</button>
+  </footer>
+
+</body></html>

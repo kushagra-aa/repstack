@@ -1,0 +1,93 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Factory Reset Confirmation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Dimmed Background -->
+  <div class="opacity-30 pointer-events-none select-none">
+    <header class="bg-[#0d0d0d] border-b border-white/10 px-4 pt-4 pb-3">
+      <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Data Management</h1>
+    </header>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="fixed inset-0 bg-black/80 backdrop-blur-[2px] z-30"></div>
+
+  <!-- Factory Reset Confirmation Sheet -->
+  <section aria-label="Confirm factory reset" class="fixed inset-x-0 bottom-0 z-40 bg-[#111113] border-t border-[#EF4444]/45 rounded-t-3xl px-4 pt-3 pb-7 space-y-4">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto"></div>
+
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-[#EF4444]/15 border border-[#EF4444]/40 flex items-center justify-center text-[#EF4444] shrink-0">
+        <span class="material-symbols-outlined text-2xl">delete_forever</span>
+      </div>
+      <div>
+        <h2 class="font-anton text-xl uppercase tracking-wide text-white leading-none">Confirm Factory Reset</h2>
+        <p class="text-[11px] text-[#EF4444] font-medium mt-1">Permanent local data erasure • 4.8 MB</p>
+      </div>
+    </div>
+
+    <!-- Exact Scope -->
+    <div class="bg-[#161619] border border-white/5 rounded-2xl p-3.5 space-y-2 text-xs tabular-nums">
+      <div class="font-semibold text-white">The following will be permanently deleted:</div>
+      <ul class="space-y-1 text-[#cfc2d6]">
+        <li>• 42 workout sessions &amp; personal records</li>
+        <li>• 128 body composition &amp; circumference logs</li>
+        <li>• 6 custom exercises &amp; 3 custom metrics</li>
+        <li>• All unit &amp; application preferences</li>
+      </ul>
+    </div>
+
+    <!-- Backup Recommendation -->
+    <div class="p-3 rounded-xl bg-[#FF5C00]/10 border border-[#FF5C00]/35 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-[11px] text-[#ffd7c2]">
+        <span class="material-symbols-outlined text-base text-[#FF5C00]">archive</span>
+        <span>Back up your data before resetting?</span>
+      </div>
+      <button type="button" class="text-[11px] font-semibold text-white underline shrink-0">Backup</button>
+    </div>
+
+    <!-- Stronger Typed Confirmation -->
+    <div class="space-y-1.5">
+      <label for="reset-confirm-input" class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Type <span class="text-white">RESET</span> to confirm</label>
+      <input id="reset-confirm-input" type="text" value="RESET" class="w-full h-11 px-3.5 rounded-xl bg-[#161619] border border-[#EF4444]/55 text-sm font-semibold tracking-widest text-white uppercase focus:border-[#EF4444] focus:ring-0">
+    </div>
+
+    <div class="grid grid-cols-3 gap-2 pt-1">
+      <button type="button" class="h-12 rounded-xl bg-[#18181b] tactical-border text-sm font-semibold text-[#cfc2d6]">Cancel</button>
+      <button type="button" class="col-span-2 h-12 rounded-xl bg-[#EF4444] text-white text-sm font-semibold">Erase All Local Data</button>
+    </div>
+  </section>
+
+</body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Create Custom Exercise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#181818] tactical-border text-[#cfc2d6] text-xs font-semibold shrink-0">
+      Cancel
+    </button>
+    <h1 class="font-anton text-lg tracking-wide text-white truncate">Create Exercise</h1>
+    <button type="button" class="h-9 px-4 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold shrink-0">
+      Save
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-4">
+    <!-- Exercise Name -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3.5">
+      <div>
+        <label for="ex-name" class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Exercise Name</label>
+        <input id="ex-name" type="text" placeholder="e.g., Seal Row (Dumbbell)" class="w-full h-11 bg-[#18181b] border border-white/15 rounded-xl px-3.5 text-sm text-white placeholder-[#64748b] focus:border-[#A855F7] focus:ring-0">
+      </div>
+
+      <!-- Searchable Primary Muscle Group Selector -->
+      <div>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Primary Muscle Group</span>
+        <button type="button" class="w-full h-11 bg-[#18181b] border border-white/15 rounded-xl px-3.5 flex items-center justify-between text-sm text-[#64748b]">
+          <span>Select primary muscle...</span>
+          <span class="material-symbols-outlined text-lg text-[#988d9f]">search</span>
+        </button>
+      </div>
+
+      <!-- Secondary Muscle Groups -->
+      <div>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Secondary Muscles <span class="text-[#64748b]">(Optional)</span></span>
+        <button type="button" class="w-full h-11 bg-[#18181b] border border-white/15 rounded-xl px-3.5 flex items-center justify-between text-sm text-[#64748b]">
+          <span>Add secondary muscles...</span>
+          <span class="material-symbols-outlined text-lg text-[#988d9f]">add</span>
+        </button>
+      </div>
+
+      <!-- Equipment -->
+      <div>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Equipment</span>
+        <button type="button" class="w-full h-11 bg-[#18181b] border border-white/15 rounded-xl px-3.5 flex items-center justify-between text-sm text-[#64748b]">
+          <span>Select equipment...</span>
+          <span class="material-symbols-outlined text-lg text-[#988d9f]">expand_more</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Tracking Type -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">Tracking Type</span>
+        <span class="text-[11px] text-[#22D3EE]">Default</span>
+      </div>
+      <button type="button" class="w-full bg-[#18181b] border border-white/15 rounded-xl p-3 flex items-center justify-between gap-2 text-left">
+        <div>
+          <div class="text-sm font-semibold text-white">Weight + Repetitions</div>
+          <div class="text-[11px] text-[#988d9f] mt-0.5">Standard strength tracking (kg / lbs × reps)</div>
+        </div>
+        <span class="material-symbols-outlined text-lg text-[#988d9f]">chevron_right</span>
+      </button>
+    </section>
+
+    <!-- Optional Instructions & Notes -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3.5">
+      <div>
+        <label for="ex-instructions" class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Execution Instructions <span class="text-[#64748b]">(Optional)</span></label>
+        <textarea id="ex-instructions" rows="3" placeholder="Setup cues, range of motion, or tempo notes..." class="w-full bg-[#18181b] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#64748b] focus:border-[#A855F7] focus:ring-0"></textarea>
+      </div>
+      <div>
+        <label for="ex-notes" class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Personal Notes <span class="text-[#64748b]">(Optional)</span></label>
+        <input id="ex-notes" type="text" placeholder="e.g., Bench height pin 3" class="w-full h-10 bg-[#18181b] border border-white/15 rounded-xl px-3.5 text-xs text-white placeholder-[#64748b] focus:border-[#A855F7] focus:ring-0">
+      </div>
+    </section>
+  </main>
+
+</body></html>

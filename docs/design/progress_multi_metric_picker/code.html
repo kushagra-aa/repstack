@@ -1,0 +1,182 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Progress (Multi-Metric Selection)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Dimmed Background Progress Graph -->
+  <div class="opacity-35 pointer-events-none select-none">
+    <header class="bg-[#0d0d0d] border-b border-white/10 px-4 pt-4 pb-3 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Progress</h1>
+        <span class="h-8 px-2.5 rounded-lg bg-[#18181b] tactical-border text-[11px] font-medium text-[#cfc2d6] flex items-center gap-1">Month</span>
+      </div>
+      <div class="bg-[#141417] tactical-border rounded-xl p-1 grid grid-cols-3 gap-1">
+        <div class="h-8 rounded-lg bg-[#7E22CE]/30 border border-[#A855F7]/50 text-white text-xs font-semibold flex items-center justify-center">Graph</div>
+        <div class="h-8 rounded-lg text-[#988d9f] text-xs font-medium flex items-center justify-center">List</div>
+        <div class="h-8 rounded-lg text-[#988d9f] text-xs font-medium flex items-center justify-center">Calendar</div>
+      </div>
+    </header>
+    <main class="px-4 pt-4">
+      <div class="bg-[#111113] tactical-border rounded-2xl p-4 h-56"></div>
+    </main>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="fixed inset-0 bg-black/70 backdrop-blur-[2px] z-30"></div>
+
+  <!-- Multi-Metric Selection Bottom Sheet -->
+  <section aria-label="Compare metrics" class="fixed inset-x-0 bottom-0 z-40 bg-[#111113] border-t border-white/15 rounded-t-3xl px-4 pt-3 pb-6 space-y-4 max-h-[724px] flex flex-col" data-stitch-vh="max-h-[724px]===max-h-[82vh]">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto shrink-0"></div>
+
+    <div class="flex items-center justify-between gap-2 shrink-0">
+      <div>
+        <h2 class="font-anton text-xl uppercase tracking-wide text-white leading-none">Compare Metrics</h2>
+        <p class="text-[11px] text-[#988d9f] mt-1">Select up to 3 metrics to overlay on the graph</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-lg bg-[#7E22CE]/25 border border-[#A855F7]/40 text-[11px] font-semibold text-[#e4c6ff] tabular-nums">2 / 3 selected</span>
+    </div>
+
+    <!-- Selected Chips Strip -->
+    <div class="flex flex-wrap gap-2 shrink-0">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161619] border border-[#22D3EE]/40 text-xs font-medium text-white">
+        <span class="w-2 h-2 rounded-full bg-[#22D3EE]"></span>
+        <span>Body Weight (kg)</span>
+        <button type="button" class="text-[#988d9f] hover:text-white ml-0.5" aria-label="Remove Body Weight">
+          <span class="material-symbols-outlined text-sm leading-none">close</span>
+        </button>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161619] border border-[#A855F7]/45 text-xs font-medium text-white">
+        <span class="w-2 h-2 rounded-full bg-[#A855F7]"></span>
+        <span>Body Fat (%)</span>
+        <button type="button" class="text-[#988d9f] hover:text-white ml-0.5" aria-label="Remove Body Fat">
+          <span class="material-symbols-outlined text-sm leading-none">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Metric Groups -->
+    <div class="space-y-4 overflow-y-auto pr-0.5 flex-1">
+      <!-- Body Metrics -->
+      <div class="space-y-2">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#22D3EE]">Body Metrics</div>
+        <div class="space-y-1.5">
+          <button type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#161619] border border-[#22D3EE]/50 flex items-center justify-between text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#22D3EE]"></span>
+              <div>
+                <div class="text-sm font-semibold text-white">Body Weight</div>
+                <div class="text-[11px] text-[#988d9f]">Kilograms (kg) • Left axis</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[#22D3EE] text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          </button>
+
+          <button type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#161619] border border-[#A855F7]/50 flex items-center justify-between text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#A855F7]"></span>
+              <div>
+                <div class="text-sm font-semibold text-white">Body Fat Percentage</div>
+                <div class="text-[11px] text-[#988d9f]">Percent (%) • Right axis</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[#A855F7] text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          </button>
+
+          <button type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141417] tactical-border flex items-center justify-between text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#3f3f46]"></span>
+              <div>
+                <div class="text-sm font-medium text-[#e4d9e8]">Muscle Mass</div>
+                <div class="text-[11px] text-[#988d9f]">Kilograms (kg)</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[#52525b] text-xl">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141417] tactical-border flex items-center justify-between text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#3f3f46]"></span>
+              <div>
+                <div class="text-sm font-medium text-[#e4d9e8]">Waist Circumference</div>
+                <div class="text-[11px] text-[#988d9f]">Centimeters (cm)</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[#52525b] text-xl">radio_button_unchecked</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Workout Metrics -->
+      <div class="space-y-2">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#FF5C00]">Workout Metrics</div>
+        <div class="space-y-1.5">
+          <button type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141417] tactical-border flex items-center justify-between text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#3f3f46]"></span>
+              <div>
+                <div class="text-sm font-medium text-[#e4d9e8]">Training Volume</div>
+                <div class="text-[11px] text-[#988d9f]">Total kg lifted per session</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[#52525b] text-xl">radio_button_unchecked</span>
+          </button>
+
+          <button type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141417] tactical-border flex items-center justify-between text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#3f3f46]"></span>
+              <div>
+                <div class="text-sm font-medium text-[#e4d9e8]">Bench Press • Est. 1RM</div>
+                <div class="text-[11px] text-[#988d9f]">Kilograms (kg)</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[#52525b] text-xl">radio_button_unchecked</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit Scale Notice & Primary CTA -->
+    <div class="space-y-2.5 pt-1 shrink-0">
+      <div class="px-3 py-2 rounded-xl bg-[#161619] border border-white/5 flex items-center gap-2 text-[11px] text-[#988d9f]">
+        <span class="material-symbols-outlined text-sm text-[#A855F7]">tune</span>
+        <span>Mixed units (kg &amp; %) use dual axes or % change view.</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" class="h-12 rounded-xl bg-[#18181b] tactical-border text-sm font-semibold text-[#cfc2d6]">Cancel</button>
+        <button type="button" class="col-span-2 h-12 rounded-xl bg-[#7E22CE] text-white text-sm font-semibold shadow-[0_0_20px_rgba(126,34,206,0.35)]">Compare 2 Metrics</button>
+      </div>
+    </div>
+  </section>
+
+</body></html>

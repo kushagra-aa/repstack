@@ -1,0 +1,101 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Completed Superset</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+    <button type="button" aria-label="Minimize workout" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+      <span class="material-symbols-outlined text-xl">keyboard_arrow_down</span>
+    </button>
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-1.5">
+        <span class="font-anton text-lg tracking-wide text-white truncate">Dec 15 • 05:56</span>
+        <button type="button" aria-label="Rename workout" class="text-[#988d9f] p-1 rounded shrink-0">
+          <span class="material-symbols-outlined text-[15px]">edit</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[#988d9f] tabular-nums">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+        <span>36:10 elapsed</span>
+      </div>
+    </div>
+    <button type="button" class="bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/40 rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wide shrink-0">
+      Finish
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-3">
+    <!-- Standard Completed Exercise -->
+    <section class="bg-[#101010] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[#10B981] text-lg">check</span>
+        </div>
+        <div class="min-w-0">
+          <h2 class="font-anton text-base tracking-wide text-[#cfc2d6] truncate">Incline Dumbbell Press</h2>
+          <p class="text-xs text-[#988d9f] tabular-nums mt-0.5">3 sets • Top 18 kg × 12</p>
+        </div>
+      </div>
+      <button type="button" aria-label="Expand Incline Dumbbell Press" class="text-[#988d9f] hover:text-white p-2 rounded-lg shrink-0">
+        <span class="material-symbols-outlined text-lg">expand_more</span>
+      </button>
+    </section>
+
+    <!-- Collapsed Completed Superset Group -->
+    <section class="bg-[#101214] tactical-border border-l-2 border-l-[#22D3EE]/60 rounded-xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[#10B981] text-lg">check</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-[#22D3EE]/15 border border-[#22D3EE]/35 text-[#22D3EE] text-[10px] font-semibold shrink-0">Superset</span>
+            <span class="text-xs text-[#988d9f] tabular-nums">4 rounds</span>
+          </div>
+          <h2 class="font-anton text-base tracking-wide text-[#cfc2d6] truncate mt-1">Bench Press + Bent-Over Row</h2>
+        </div>
+      </div>
+      <button type="button" aria-label="Expand Superset" class="text-[#988d9f] hover:text-white p-2 rounded-lg shrink-0">
+        <span class="material-symbols-outlined text-lg">expand_more</span>
+      </button>
+    </section>
+
+    <!-- Start Exercise Revealed Once Superset Ends -->
+    <button type="button" class="w-full py-4 rounded-xl bg-[#7E22CE] hover:bg-[#6B21A8] border border-[#A855F7]/50 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(168,85,247,0.3)] active:scale-[0.99] transition-transform">
+      <span class="material-symbols-outlined text-xl">add</span>
+      <span>Start Exercise</span>
+    </button>
+  </main>
+
+</body></html>

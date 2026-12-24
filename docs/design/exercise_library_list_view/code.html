@@ -1,0 +1,227 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Exercise Library (List View)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="0684ffb539dbf785===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Exercise Library</h1>
+        <p class="text-[11px] text-[#988d9f] tabular-nums mt-1">142 exercises • Offline catalogue</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- List / Grid View Toggle -->
+        <div class="bg-[#18181b] tactical-border rounded-xl p-0.5 flex items-center" role="group" aria-label="View mode">
+          <button type="button" aria-label="List view" class="w-8 h-8 rounded-lg bg-[#7E22CE]/30 border border-[#A855F7]/40 text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg">view_list</span>
+          </button>
+          <button type="button" aria-label="Grid view" class="w-8 h-8 rounded-lg text-[#988d9f] flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg">grid_view</span>
+          </button>
+        </div>
+        <!-- Add Custom Exercise -->
+        <button type="button" class="h-9 px-3 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-base">add</span>
+          <span>Custom</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Prominent Search + Filter Trigger -->
+    <div class="flex items-center gap-2">
+      <div class="relative flex-1">
+        <span class="material-symbols-outlined text-[#988d9f] text-lg absolute left-3 top-1/2 -translate-y-1/2">search</span>
+        <input type="search" placeholder="Search exercises, muscles, equipment..." aria-label="Search exercises" class="w-full h-10 bg-[#151518] border border-white/10 rounded-xl pl-9 pr-3 text-xs text-white placeholder-[#64748b] focus:border-[#A855F7] focus:ring-0">
+      </div>
+      <button type="button" aria-label="Open filters" class="h-10 px-3 rounded-xl bg-[#151518] tactical-border text-[#cfc2d6] text-xs font-medium flex items-center gap-1.5 shrink-0">
+        <span class="material-symbols-outlined text-base">tune</span>
+        <span>Filter</span>
+      </button>
+    </div>
+
+    <!-- Quick Filter Chips -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+      <button type="button" class="h-7 px-3 rounded-lg bg-[#7E22CE]/25 border border-[#A855F7]/50 text-white text-[11px] font-semibold shrink-0">All</button>
+      <button type="button" class="h-7 px-3 rounded-lg bg-[#151518] border border-white/10 text-[#988d9f] text-[11px] font-medium flex items-center gap-1 shrink-0">
+        <span class="material-symbols-outlined text-xs text-[#22D3EE]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        <span>Favourites</span>
+      </button>
+      <button type="button" class="h-7 px-3 rounded-lg bg-[#151518] border border-white/10 text-[#988d9f] text-[11px] font-medium shrink-0">Chest</button>
+      <button type="button" class="h-7 px-3 rounded-lg bg-[#151518] border border-white/10 text-[#988d9f] text-[11px] font-medium shrink-0">Back</button>
+      <button type="button" class="h-7 px-3 rounded-lg bg-[#151518] border border-white/10 text-[#988d9f] text-[11px] font-medium shrink-0">Legs</button>
+      <button type="button" class="h-7 px-3 rounded-lg bg-[#151518] border border-white/10 text-[#988d9f] text-[11px] font-medium shrink-0">Custom</button>
+    </div>
+  </header>
+
+  <!-- Compact List Rows -->
+  <main class="px-4 pt-3 space-y-2">
+    <div class="bg-[#111113] tactical-border rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Bench Press</h2>
+        </div>
+        <p class="text-[11px] text-[#988d9f] mt-0.5">Chest • Barbell</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Favourite Bench Press" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#22D3EE]">
+          <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        </button>
+        <span class="material-symbols-outlined text-[#64748b] text-lg">chevron_right</span>
+      </div>
+    </div>
+
+    <div class="bg-[#111113] tactical-border rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Bent-Over Row</h2>
+        </div>
+        <p class="text-[11px] text-[#988d9f] mt-0.5">Back • Barbell</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Favourite Bent-Over Row" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#22D3EE]">
+          <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        </button>
+        <span class="material-symbols-outlined text-[#64748b] text-lg">chevron_right</span>
+      </div>
+    </div>
+
+    <div class="bg-[#111113] tactical-border rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Cable Chest Fly (Low)</h2>
+          <span class="px-1.5 py-0.5 rounded bg-[#A855F7]/15 border border-[#A855F7]/35 text-[#e4c6ff] text-[9px] font-semibold uppercase tracking-wider shrink-0">Custom</span>
+        </div>
+        <p class="text-[11px] text-[#988d9f] mt-0.5">Chest • Cable</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Favourite Cable Chest Fly" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748b]">
+          <span class="material-symbols-outlined text-lg">star</span>
+        </button>
+        <span class="material-symbols-outlined text-[#64748b] text-lg">chevron_right</span>
+      </div>
+    </div>
+
+    <div class="bg-[#111113] tactical-border rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="font-anton text-base tracking-wide text-white truncate">Incline Dumbbell Press</h2>
+        <p class="text-[11px] text-[#988d9f] mt-0.5">Chest • Dumbbell</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Favourite Incline Dumbbell Press" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748b]">
+          <span class="material-symbols-outlined text-lg">star</span>
+        </button>
+        <span class="material-symbols-outlined text-[#64748b] text-lg">chevron_right</span>
+      </div>
+    </div>
+
+    <div class="bg-[#111113] tactical-border rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h2 class="font-anton text-base tracking-wide text-white truncate">Pull-Up</h2>
+        <p class="text-[11px] text-[#988d9f] mt-0.5">Back • Bodyweight</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Favourite Pull-Up" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#22D3EE]">
+          <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        </button>
+        <span class="material-symbols-outlined text-[#64748b] text-lg">chevron_right</span>
+      </div>
+    </div>
+
+    <div class="bg-[#111113] tactical-border rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Romanian Deadlift</h2>
+        </div>
+        <p class="text-[11px] text-[#988d9f] mt-0.5">Hamstrings • Barbell</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Favourite Romanian Deadlift" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748b]">
+          <span class="material-symbols-outlined text-lg">star</span>
+        </button>
+        <span class="material-symbols-outlined text-[#64748b] text-lg">chevron_right</span>
+      </div>
+    </div>
+
+    <div class="bg-[#111113] tactical-border rounded-xl px-3.5 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Tempo Split Squat</h2>
+          <span class="px-1.5 py-0.5 rounded bg-[#A855F7]/15 border border-[#A855F7]/35 text-[#e4c6ff] text-[9px] font-semibold uppercase tracking-wider shrink-0">Custom</span>
+        </div>
+        <p class="text-[11px] text-[#988d9f] mt-0.5">Quads • Dumbbell</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" aria-label="Favourite Tempo Split Squat" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#64748b]">
+          <span class="material-symbols-outlined text-lg">star</span>
+        </button>
+        <span class="material-symbols-outlined text-[#64748b] text-lg">chevron_right</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Bottom Navigation Dock -->
+  <nav class="fixed bottom-6 left-0 right-0 z-40 flex justify-around items-center mx-auto px-6 pointer-events-none">
+    <div class="bg-[#1a1a1a]/95 backdrop-blur-md border border-white/5 shadow-2xl w-full max-w-md rounded-full px-5 py-2 flex justify-around items-center pointer-events-auto tactical-border">
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Home">
+        <span class="material-symbols-outlined">grid_view</span>
+      </button>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Workouts">
+        <span class="material-symbols-outlined">assignment</span>
+      </button>
+      <div class="relative -top-4">
+        <button type="button" class="w-14 h-14 bg-[#A855F7] text-white rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)] flex items-center justify-center" aria-label="Quick Log">
+          <span class="material-symbols-outlined text-2xl font-bold">add</span>
+        </button>
+      </div>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Body">
+        <span class="material-symbols-outlined">accessibility_new</span>
+      </button>
+      <button type="button" class="p-2 flex items-center justify-center" aria-label="More">
+        <div class="nav-active-highlight rounded-full p-2 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#A855F7]" style="font-variation-settings: &#39;FILL&#39; 1;">more_vert</span>
+        </div>
+      </button>
+    </div>
+  </nav>
+
+</body></html>

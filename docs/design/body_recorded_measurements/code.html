@@ -1,0 +1,305 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Body &amp; Measurements</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="0684ffb539dbf785===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 flex items-center justify-between gap-2">
+    <div>
+      <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Body</h1>
+      <p class="text-[11px] text-[#988d9f] tabular-nums mt-1">Last logged Dec 15 • 06:10</p>
+    </div>
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0">
+      <span class="material-symbols-outlined text-base">add</span>
+      <span>Log Session</span>
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-6">
+    <!-- Section 1: Body Composition -->
+    <section aria-label="Body Composition" class="space-y-2.5">
+      <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Body Composition</h2>
+
+      <!-- Body Weight (Primary Featured Card) -->
+      <article class="bg-[#111113] tactical-border rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[#cfc2d6]">Body Weight</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span class="font-anton text-3xl text-white tabular-nums leading-none">79.2 <span class="text-base text-[#988d9f]">kg</span></span>
+            <span class="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">south_east</span>
+              <span>-0.4 kg</span>
+            </span>
+          </div>
+          <div class="text-[10px] text-[#988d9f] tabular-nums mt-1">Dec 15, 2026</div>
+        </div>
+        <!-- Compact Cyan Trend Sparkline -->
+        <svg viewBox="0 0 96 36" class="w-24 h-9 shrink-0" aria-hidden="true">
+          <polyline fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="4,10 22,12 40,16 58,14 76,20 92,24"></polyline>
+          <circle cx="92" cy="24" r="3" fill="#22D3EE"></circle>
+        </svg>
+      </article>
+
+      <!-- Body Fat % & Muscle Mass -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-[#cfc2d6]">Body Fat</span>
+            <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 12</span>
+          </div>
+          <div class="font-anton text-2xl text-white tabular-nums leading-none">14.8<span class="text-sm text-[#988d9f] ml-0.5">%</span></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-0.5 text-[11px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">south_east</span>
+              <span>-0.3%</span>
+            </span>
+            <svg viewBox="0 0 48 18" class="w-12 h-4 shrink-0" aria-hidden="true">
+              <polyline fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" points="2,4 16,6 32,10 46,13"></polyline>
+            </svg>
+          </div>
+        </article>
+
+        <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-[#cfc2d6]">Muscle Mass</span>
+            <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 12</span>
+          </div>
+          <div class="font-anton text-2xl text-white tabular-nums leading-none">64.1 <span class="text-sm text-[#988d9f]">kg</span></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-0.5 text-[11px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">north_east</span>
+              <span>+0.2 kg</span>
+            </span>
+            <svg viewBox="0 0 48 18" class="w-12 h-4 shrink-0" aria-hidden="true">
+              <polyline fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" points="2,14 16,12 32,9 46,5"></polyline>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Body Measurements -->
+    <section aria-label="Body Measurements" class="space-y-2.5">
+      <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Body Measurements</h2>
+
+      <!-- Single Measurements Grid -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-[#cfc2d6]">Chest</span>
+            <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 10</span>
+          </div>
+          <div class="font-anton text-2xl text-white tabular-nums leading-none">104.5 <span class="text-xs text-[#988d9f]">cm</span></div>
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-0.5 text-[11px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">north_east</span>
+              <span>+0.5 cm</span>
+            </span>
+            <svg viewBox="0 0 44 16" class="w-11 h-4" aria-hidden="true">
+              <polyline fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" points="2,12 16,10 30,8 42,4"></polyline>
+            </svg>
+          </div>
+        </article>
+
+        <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-[#cfc2d6]">Waist</span>
+            <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 10</span>
+          </div>
+          <div class="font-anton text-2xl text-white tabular-nums leading-none">81.0 <span class="text-xs text-[#988d9f]">cm</span></div>
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-0.5 text-[11px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">south_east</span>
+              <span>-0.5 cm</span>
+            </span>
+            <svg viewBox="0 0 44 16" class="w-11 h-4" aria-hidden="true">
+              <polyline fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" points="2,4 16,6 30,9 42,12"></polyline>
+            </svg>
+          </div>
+        </article>
+
+        <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-[#cfc2d6]">Shoulders</span>
+            <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 10</span>
+          </div>
+          <div class="font-anton text-2xl text-white tabular-nums leading-none">121.0 <span class="text-xs text-[#988d9f]">cm</span></div>
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-0.5 text-[11px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">north_east</span>
+              <span>+0.4 cm</span>
+            </span>
+            <svg viewBox="0 0 44 16" class="w-11 h-4" aria-hidden="true">
+              <polyline fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" points="2,13 16,11 30,7 42,5"></polyline>
+            </svg>
+          </div>
+        </article>
+
+        <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-[#cfc2d6]">Hips • Neck</span>
+            <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 10</span>
+          </div>
+          <div class="font-anton text-xl text-white tabular-nums leading-none">96.0 <span class="text-xs text-[#988d9f]">/</span> 39.5 <span class="text-xs text-[#988d9f]">cm</span></div>
+          <div class="text-[11px] text-[#988d9f] tabular-nums">No change</div>
+        </article>
+      </div>
+
+      <!-- Paired Bilateral Cards (Independent L/R values & histories) -->
+      <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-[#cfc2d6]">Biceps (L / R)</span>
+          <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 10</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-[#161619] rounded-xl p-2.5 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-[#988d9f] uppercase">Left</span>
+              <div class="font-anton text-xl text-white tabular-nums leading-tight">38.2 <span class="text-xs text-[#988d9f]">cm</span></div>
+            </div>
+            <span class="inline-flex items-center gap-0.5 text-[10px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">north_east</span>+0.2
+            </span>
+          </div>
+          <div class="bg-[#161619] rounded-xl p-2.5 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-[#988d9f] uppercase">Right</span>
+              <div class="font-anton text-xl text-white tabular-nums leading-tight">38.5 <span class="text-xs text-[#988d9f]">cm</span></div>
+            </div>
+            <span class="inline-flex items-center gap-0.5 text-[10px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">north_east</span>+0.3
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-[#cfc2d6]">Thighs (L / R)</span>
+          <span class="text-[10px] text-[#988d9f] tabular-nums">Dec 10</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-[#161619] rounded-xl p-2.5 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-[#988d9f] uppercase">Left</span>
+              <div class="font-anton text-xl text-white tabular-nums leading-tight">59.0 <span class="text-xs text-[#988d9f]">cm</span></div>
+            </div>
+            <span class="text-[10px] text-[#988d9f] tabular-nums">0.0</span>
+          </div>
+          <div class="bg-[#161619] rounded-xl p-2.5 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-[#988d9f] uppercase">Right</span>
+              <div class="font-anton text-xl text-white tabular-nums leading-tight">59.4 <span class="text-xs text-[#988d9f]">cm</span></div>
+            </div>
+            <span class="inline-flex items-center gap-0.5 text-[10px] text-[#cfc2d6] tabular-nums">
+              <span class="material-symbols-outlined text-xs text-[#22D3EE]">north_east</span>+0.2
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-[#cfc2d6]">Forearms &amp; Calves (L / R)</span>
+          <span class="text-[10px] text-[#64748b]">Insufficient trend data</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs tabular-nums">
+          <div class="bg-[#161619] rounded-xl px-3 py-2 flex items-center justify-between">
+            <span class="text-[#988d9f]">Forearms</span>
+            <span class="font-anton text-sm text-white">30.5 / 30.8</span>
+          </div>
+          <div class="bg-[#161619] rounded-xl px-3 py-2 flex items-center justify-between">
+            <span class="text-[#988d9f]">Calves</span>
+            <span class="font-anton text-sm text-white">37.2 / 37.4</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 3: Custom Measurements -->
+    <section aria-label="Custom Measurements" class="space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Custom Measurements</h2>
+        <button type="button" class="text-[11px] font-semibold text-[#A855F7]">Manage</button>
+      </div>
+
+      <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-medium text-[#cfc2d6]">Grip Strength (Right)</div>
+          <div class="text-[11px] text-[#64748b] mt-0.5">No entries yet</div>
+        </div>
+        <button type="button" class="h-8 px-3 rounded-lg bg-[#18181b] border border-white/10 text-xs font-medium text-[#e4c6ff]">Log</button>
+      </article>
+
+      <button type="button" class="w-full h-11 rounded-xl bg-[#161619] border border-[#A855F7]/35 text-[#e4c6ff] text-xs font-semibold flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-base">add</span>
+        <span>Add Custom Measurement</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Navigation Dock (Body Active) -->
+  <nav class="fixed bottom-6 left-0 right-0 z-40 flex justify-around items-center mx-auto px-6 pointer-events-none">
+    <div class="bg-[#1a1a1a]/95 backdrop-blur-md border border-white/5 shadow-2xl w-full max-w-md rounded-full px-5 py-2 flex justify-around items-center pointer-events-auto tactical-border">
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Home">
+        <span class="material-symbols-outlined">grid_view</span>
+      </button>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Workouts">
+        <span class="material-symbols-outlined">assignment</span>
+      </button>
+      <div class="relative -top-4">
+        <button type="button" class="w-14 h-14 bg-[#A855F7] text-white rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)] flex items-center justify-center" aria-label="Quick Log">
+          <span class="material-symbols-outlined text-2xl font-bold">add</span>
+        </button>
+      </div>
+      <button type="button" class="p-2 flex items-center justify-center" aria-label="Body">
+        <div class="nav-active-highlight rounded-full p-2 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#A855F7]" style="font-variation-settings: &#39;FILL&#39; 1;">accessibility_new</span>
+        </div>
+      </button>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="More">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </div>
+  </nav>
+
+</body></html>

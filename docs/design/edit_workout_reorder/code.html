@@ -1,0 +1,122 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Reorder Exercises</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#181818] tactical-border text-[#cfc2d6] text-xs font-semibold shrink-0">
+      Cancel
+    </button>
+    <h1 class="font-anton text-lg tracking-wide text-white truncate">Reorder Exercises</h1>
+    <button type="button" class="h-9 px-3.5 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold shrink-0">
+      Done
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-3">
+    <!-- Reorder Instruction Banner -->
+    <div class="bg-[#16111b] border border-[#A855F7]/30 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-[#e4c6ff]">
+      <span class="material-symbols-outlined text-[#A855F7] text-base shrink-0">swap_vert</span>
+      <span>Drag handles or tap arrows to change exercise order.</span>
+    </div>
+
+    <!-- Position 1 -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#18181b] flex items-center justify-center text-[#988d9f] shrink-0">
+          <span class="material-symbols-outlined text-xl">drag_indicator</span>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">Position 1</div>
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Bench Press</h2>
+          <p class="text-xs text-[#988d9f] tabular-nums">4 sets • 34 reps</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" disabled aria-label="Move up" class="w-9 h-9 rounded-lg bg-[#18181b] text-[#4a4452] flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg">arrow_upward</span>
+        </button>
+        <button type="button" aria-label="Move down" class="w-9 h-9 rounded-lg bg-[#18181b] border border-white/10 text-[#cfc2d6] flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg">arrow_downward</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Dragged / Elevated Card -->
+    <section class="bg-[#1b1424] border-2 border-[#A855F7] rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-[0_14px_34px_rgba(126,34,206,0.32)] scale-[1.01]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#7E22CE]/30 border border-[#A855F7]/50 flex items-center justify-center text-[#e4c6ff] shrink-0">
+          <span class="material-symbols-outlined text-xl">drag_indicator</span>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[#A855F7]">Moving • Position 2</div>
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Cable Fly</h2>
+          <p class="text-xs text-[#cfc2d6] tabular-nums">4 sets • 40 reps</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" aria-label="Move up" class="w-9 h-9 rounded-lg bg-[#7E22CE]/25 border border-[#A855F7]/40 text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg">arrow_upward</span>
+        </button>
+        <button type="button" aria-label="Move down" class="w-9 h-9 rounded-lg bg-[#7E22CE]/25 border border-[#A855F7]/40 text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg">arrow_downward</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Position 3 -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#18181b] flex items-center justify-center text-[#988d9f] shrink-0">
+          <span class="material-symbols-outlined text-xl">drag_indicator</span>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">Position 3</div>
+          <h2 class="font-anton text-base tracking-wide text-white truncate">Incline Dumbbell Press</h2>
+          <p class="text-xs text-[#988d9f] tabular-nums">4 sets • 44 reps</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" aria-label="Move up" class="w-9 h-9 rounded-lg bg-[#18181b] border border-white/10 text-[#cfc2d6] flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg">arrow_upward</span>
+        </button>
+        <button type="button" disabled aria-label="Move down" class="w-9 h-9 rounded-lg bg-[#18181b] text-[#4a4452] flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg">arrow_downward</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+</body></html>

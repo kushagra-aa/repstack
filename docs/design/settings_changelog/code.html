@@ -1,0 +1,128 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Changelog &amp; Document Layout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] tactical-border flex items-center justify-center text-[#cfc2d6]" aria-label="Back to About">
+          <span class="material-symbols-outlined text-lg">arrow_back</span>
+        </button>
+        <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Changelog</h1>
+      </div>
+      <span class="text-[11px] text-[#10B981] font-medium">Available Offline</span>
+    </div>
+
+    <!-- Reusable Document Switcher -->
+    <div class="bg-[#141417] tactical-border rounded-xl p-1 grid grid-cols-3 gap-1" role="tablist" aria-label="Information document">
+      <button type="button" role="tab" aria-selected="true" class="h-8 rounded-lg bg-[#7E22CE]/30 border border-[#A855F7]/50 text-white text-xs font-semibold">Changelog</button>
+      <button type="button" role="tab" aria-selected="false" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">Privacy</button>
+      <button type="button" role="tab" aria-selected="false" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">Licenses</button>
+    </div>
+  </header>
+
+  <main class="px-4 pt-4 space-y-4">
+    <!-- Release 2.4.0 -->
+    <article class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-[#7E22CE]/30 border border-[#A855F7]/50 text-xs font-bold text-white tabular-nums">v2.4.0</span>
+          <span class="text-xs font-semibold text-white">Progress &amp; Vault</span>
+        </div>
+        <span class="text-[11px] text-[#988d9f] tabular-nums">Dec 17, 2026</span>
+      </div>
+
+      <ul class="space-y-1.5 text-xs text-[#cfc2d6] leading-relaxed">
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A855F7] mt-1.5 shrink-0"></span>
+          <span>Added unified Progress graphs, multi-metric comparison, and activity calendar.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#22D3EE] mt-1.5 shrink-0"></span>
+          <span>Introduced Vault with encrypted .repstack backups and JSON/CSV export.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] mt-1.5 shrink-0"></span>
+          <span>Added Light theme with industrial concrete contrast.</span>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Release 2.3.0 -->
+    <article class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-[#18181b] tactical-border text-xs font-bold text-[#cfc2d6] tabular-nums">v2.3.0</span>
+          <span class="text-xs font-semibold text-white">Body Tracking</span>
+        </div>
+        <span class="text-[11px] text-[#988d9f] tabular-nums">Nov 28, 2026</span>
+      </div>
+
+      <ul class="space-y-1.5 text-xs text-[#988d9f] leading-relaxed">
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#52525b] mt-1.5 shrink-0"></span>
+          <span>Added paired bilateral measurement cards and multi-metric check-in logging.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#52525b] mt-1.5 shrink-0"></span>
+          <span>Support for custom body measurement types with canonical unit conversion.</span>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Release 2.2.0 -->
+    <article class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-[#18181b] tactical-border text-xs font-bold text-[#cfc2d6] tabular-nums">v2.2.0</span>
+          <span class="text-xs font-semibold text-white">Supersets &amp; Drop Sets</span>
+        </div>
+        <span class="text-[11px] text-[#988d9f] tabular-nums">Nov 04, 2026</span>
+      </div>
+
+      <ul class="space-y-1.5 text-xs text-[#988d9f] leading-relaxed">
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#52525b] mt-1.5 shrink-0"></span>
+          <span>Inline set-level drop-set conversion without losing logged weight or reps.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#52525b] mt-1.5 shrink-0"></span>
+          <span>Compact two-exercise superset pairing with automatic round rest timer.</span>
+        </li>
+      </ul>
+    </article>
+  </main>
+
+</body></html>

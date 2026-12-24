@@ -1,0 +1,199 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Progress (Multi-Metric Graph)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="0684ffb539dbf785===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Progress</h1>
+      <button type="button" class="h-8 px-2.5 rounded-lg bg-[#18181b] tactical-border text-[11px] font-medium text-[#cfc2d6] flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm text-[#A855F7]">date_range</span>
+        <span>Quarter</span>
+      </button>
+    </div>
+
+    <div class="bg-[#141417] tactical-border rounded-xl p-1 grid grid-cols-3 gap-1" role="tablist" aria-label="Progress view">
+      <button type="button" role="tab" aria-selected="true" class="h-8 rounded-lg bg-[#7E22CE]/30 border border-[#A855F7]/50 text-white text-xs font-semibold">Graph</button>
+      <button type="button" role="tab" aria-selected="false" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">List</button>
+      <button type="button" role="tab" aria-selected="false" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">Calendar</button>
+    </div>
+
+    <div class="grid grid-cols-6 gap-1 bg-[#121214] rounded-xl p-1 border border-white/5">
+      <button type="button" class="h-7 rounded-lg text-[11px] font-medium text-[#988d9f]">W</button>
+      <button type="button" class="h-7 rounded-lg text-[11px] font-medium text-[#988d9f]">M</button>
+      <button type="button" class="h-7 rounded-lg bg-[#7E22CE]/25 border border-[#A855F7]/40 text-[11px] font-semibold text-white">Q</button>
+      <button type="button" class="h-7 rounded-lg text-[11px] font-medium text-[#988d9f]">Y</button>
+      <button type="button" class="h-7 rounded-lg text-[11px] font-medium text-[#988d9f]">All</button>
+      <button type="button" class="h-7 rounded-lg text-[10px] font-medium text-[#988d9f]">Custom</button>
+    </div>
+  </header>
+
+  <main class="px-4 pt-4 space-y-4">
+    <!-- Comparison Toolbar -->
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 bg-[#111113] tactical-border rounded-xl p-1">
+        <button type="button" class="h-8 px-2.5 rounded-lg bg-[#7E22CE]/30 border border-[#A855F7]/45 text-[11px] font-semibold text-white">Dual Axis</button>
+        <button type="button" class="h-8 px-2.5 rounded-lg text-[11px] font-medium text-[#988d9f]">% Change</button>
+      </div>
+      <button type="button" class="h-10 px-3 rounded-xl bg-[#161619] border border-[#A855F7]/35 text-[#e4c6ff] text-xs font-semibold flex items-center gap-1">
+        <span class="material-symbols-outlined text-base">add</span>
+        <span>Add Metric</span>
+      </button>
+    </div>
+
+    <!-- Dual-Axis Comparison Graph -->
+    <section aria-label="Multi-metric comparison graph" class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#22D3EE]"></span>
+          <span class="font-semibold text-[#22D3EE]">Body Weight (kg)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="font-semibold text-[#A855F7]">Body Fat (%)</span>
+          <span class="w-2 h-2 rounded-full bg-[#A855F7]"></span>
+        </div>
+      </div>
+
+      <div class="h-52 bg-[#0c0c0f] rounded-xl border border-white/5 p-3">
+        <svg viewBox="0 0 300 150" class="w-full h-full" aria-label="Body weight vs body fat dual axis chart">
+          <line x1="34" y1="22" x2="266" y2="22" stroke="#27272a" stroke-dasharray="3 3" stroke-width="1"></line>
+          <line x1="34" y1="70" x2="266" y2="70" stroke="#27272a" stroke-dasharray="3 3" stroke-width="1"></line>
+          <line x1="34" y1="118" x2="266" y2="118" stroke="#27272a" stroke-dasharray="3 3" stroke-width="1"></line>
+
+          <!-- Left Y-Axis (kg) -->
+          <text x="28" y="26" text-anchor="end" fill="#22D3EE" font-size="9">84</text>
+          <text x="28" y="74" text-anchor="end" fill="#22D3EE" font-size="9">82</text>
+          <text x="28" y="122" text-anchor="end" fill="#22D3EE" font-size="9">80</text>
+
+          <!-- Right Y-Axis (%) -->
+          <text x="272" y="26" text-anchor="start" fill="#A855F7" font-size="9">16%</text>
+          <text x="272" y="74" text-anchor="start" fill="#A855F7" font-size="9">14%</text>
+          <text x="272" y="122" text-anchor="start" fill="#A855F7" font-size="9">12%</text>
+
+          <!-- Body Weight Series (Cyan) -->
+          <polyline fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linejoin="round" points="42,42 78,48 114,58 150,62 186,74 222,78 258,86"></polyline>
+          <circle cx="42" cy="42" r="2.8" fill="#0c0c0f" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="114" cy="58" r="2.8" fill="#0c0c0f" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="186" cy="74" r="2.8" fill="#0c0c0f" stroke="#22D3EE" stroke-width="2"></circle>
+          <circle cx="258" cy="86" r="4" fill="#22D3EE" stroke="#080808" stroke-width="2"></circle>
+
+          <!-- Body Fat Series (Purple) -->
+          <polyline fill="none" stroke="#A855F7" stroke-width="2.4" stroke-dasharray="5 3" stroke-linejoin="round" points="42,36 78,46 114,52 150,66 186,82 222,94 258,104"></polyline>
+          <circle cx="42" cy="36" r="2.8" fill="#0c0c0f" stroke="#A855F7" stroke-width="2"></circle>
+          <circle cx="114" cy="52" r="2.8" fill="#0c0c0f" stroke="#A855F7" stroke-width="2"></circle>
+          <circle cx="186" cy="82" r="2.8" fill="#0c0c0f" stroke="#A855F7" stroke-width="2"></circle>
+          <circle cx="258" cy="104" r="4" fill="#A855F7" stroke="#080808" stroke-width="2"></circle>
+
+          <text x="42" y="138" text-anchor="start" fill="#64748b" font-size="9">Sep 20</text>
+          <text x="150" y="138" text-anchor="middle" fill="#64748b" font-size="9">Nov 02</text>
+          <text x="258" y="138" text-anchor="end" fill="#64748b" font-size="9">Dec 15</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Interactive Legend with Visibility & Remove Controls -->
+    <section aria-label="Active metrics legend" class="space-y-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] px-1">Active Metrics</div>
+
+      <div class="bg-[#111113] tactical-border rounded-xl p-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-3 h-3 rounded-full bg-[#22D3EE] shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-white truncate">Body Weight</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">81.4 kg • <span class="text-[#10B981]">-2.1 kg</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] text-[#22D3EE] flex items-center justify-center" aria-label="Toggle Body Weight visibility">
+            <span class="material-symbols-outlined text-lg">visibility</span>
+          </button>
+          <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] text-[#988d9f] flex items-center justify-center" aria-label="Remove Body Weight">
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-xl p-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-3 h-3 rounded-full bg-[#A855F7] shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-white truncate">Body Fat Percentage</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">12.6% • <span class="text-[#10B981]">-2.8%</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] text-[#A855F7] flex items-center justify-center" aria-label="Toggle Body Fat visibility">
+            <span class="material-symbols-outlined text-lg">visibility</span>
+          </button>
+          <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] text-[#988d9f] flex items-center justify-center" aria-label="Remove Body Fat">
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="fixed bottom-6 left-0 right-0 z-40 flex justify-around items-center mx-auto px-6 pointer-events-none">
+    <div class="bg-[#1a1a1a]/95 backdrop-blur-md border border-white/5 shadow-2xl w-full max-w-md rounded-full px-5 py-2 flex justify-around items-center pointer-events-auto tactical-border">
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Home">
+        <span class="material-symbols-outlined">grid_view</span>
+      </button>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Workouts">
+        <span class="material-symbols-outlined">assignment</span>
+      </button>
+      <div class="relative -top-4">
+        <button type="button" class="w-14 h-14 bg-[#A855F7] text-white rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)] flex items-center justify-center" aria-label="Quick Log">
+          <span class="material-symbols-outlined text-2xl font-bold">add</span>
+        </button>
+      </div>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Body">
+        <span class="material-symbols-outlined">accessibility_new</span>
+      </button>
+      <button type="button" class="p-2 flex items-center justify-center" aria-label="More">
+        <div class="nav-active-highlight rounded-full p-2 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#A855F7]" style="font-variation-settings: &#39;FILL&#39; 1;">more_vert</span>
+        </div>
+      </button>
+    </div>
+  </nav>
+
+</body></html>

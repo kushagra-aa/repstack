@@ -1,0 +1,177 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Exercise Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="d452e2fc0b5243e3===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Selection Sheet Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 space-y-3">
+    <div class="flex items-center justify-between">
+      <h1 class="font-anton text-2xl tracking-wide text-white">Select Exercise</h1>
+      <button type="button" aria-label="Close exercise selection" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#988d9f] hover:text-white">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <!-- Prominent Search Field -->
+    <div class="relative">
+      <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#988d9f] text-xl">search</span>
+      <input id="exercise-search" type="search" placeholder="Search exercises..." class="w-full bg-[#161616] border border-white/10 focus:border-[#A855F7] rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-[#988d9f] focus:outline-none focus:ring-0">
+    </div>
+
+    <!-- Mode Selector (Standard default, Superset option) -->
+    <div class="grid grid-cols-2 gap-1.5 bg-[#121212] p-1 rounded-xl tactical-border">
+      <button type="button" data-mode="standard" class="mode-btn bg-[#7E22CE] text-white rounded-lg py-2 text-xs font-semibold tracking-wide transition-colors">
+        Standard
+      </button>
+      <button type="button" data-mode="superset" class="mode-btn text-[#988d9f] hover:text-white rounded-lg py-2 text-xs font-medium tracking-wide transition-colors">
+        Superset
+      </button>
+    </div>
+
+    <!-- Muscle Group Filters -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+      <button type="button" class="shrink-0 bg-[#A855F7]/20 text-[#ddb7ff] border border-[#A855F7]/40 rounded-lg px-3 py-1.5 text-xs font-semibold">All</button>
+      <button type="button" class="shrink-0 bg-[#161616] text-[#988d9f] hover:text-white tactical-border rounded-lg px-3 py-1.5 text-xs font-medium">Chest</button>
+      <button type="button" class="shrink-0 bg-[#161616] text-[#988d9f] hover:text-white tactical-border rounded-lg px-3 py-1.5 text-xs font-medium">Back</button>
+      <button type="button" class="shrink-0 bg-[#161616] text-[#988d9f] hover:text-white tactical-border rounded-lg px-3 py-1.5 text-xs font-medium">Legs</button>
+      <button type="button" class="shrink-0 bg-[#161616] text-[#988d9f] hover:text-white tactical-border rounded-lg px-3 py-1.5 text-xs font-medium">Shoulders</button>
+      <button type="button" class="shrink-0 bg-[#161616] text-[#988d9f] hover:text-white tactical-border rounded-lg px-3 py-1.5 text-xs font-medium">Arms</button>
+    </div>
+  </header>
+
+  <main class="px-4 pt-4 space-y-6">
+    <!-- Recently Performed -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-semibold tracking-wider text-[#988d9f] uppercase">Recently Performed</h2>
+        <span class="text-[11px] text-[#988d9f]">Tap to start</span>
+      </div>
+
+      <div class="space-y-2">
+        <button type="button" class="w-full bg-[#131313] hover:bg-[#1a1a1a] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Bench Press</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Chest • Last: 40 kg × 12</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#7E22CE]/20 border border-[#A855F7]/40 flex items-center justify-center text-[#ddb7ff] shrink-0">
+            <span class="material-symbols-outlined text-lg">play_arrow</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-full bg-[#131313] hover:bg-[#1a1a1a] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Incline Dumbbell Press</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Chest • Last: 18 kg × 12</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#7E22CE]/20 border border-[#A855F7]/40 flex items-center justify-center text-[#ddb7ff] shrink-0">
+            <span class="material-symbols-outlined text-lg">play_arrow</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-full bg-[#131313] hover:bg-[#1a1a1a] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Weighted Pull-Up</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Back • Last: +10 kg × 8</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#7E22CE]/20 border border-[#A855F7]/40 flex items-center justify-center text-[#ddb7ff] shrink-0">
+            <span class="material-symbols-outlined text-lg">play_arrow</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Exercise Library -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-semibold tracking-wider text-[#988d9f] uppercase">Exercise Library</h2>
+        <span class="text-[11px] text-[#988d9f] tabular-nums">142 exercises</span>
+      </div>
+
+      <div class="space-y-2">
+        <button type="button" class="w-full bg-[#111111] hover:bg-[#181818] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Barbell Back Squat</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Legs • Barbell</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#1a1a1a] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-full bg-[#111111] hover:bg-[#181818] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Cable Fly</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Chest • Cable</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#1a1a1a] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-full bg-[#111111] hover:bg-[#181818] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Overhead Press</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Shoulders • Barbell</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#1a1a1a] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-full bg-[#111111] hover:bg-[#181818] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Romanian Deadlift</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Legs • Barbell</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#1a1a1a] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-full bg-[#111111] hover:bg-[#181818] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-transform">
+          <div class="min-w-0">
+            <p class="font-anton text-base tracking-wide text-white truncate">Seated Cable Row</p>
+            <p class="text-xs text-[#988d9f] mt-0.5">Back • Cable</p>
+          </div>
+          <span class="w-9 h-9 rounded-lg bg-[#1a1a1a] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+            <span class="material-symbols-outlined text-lg">add</span>
+          </span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+</body></html>

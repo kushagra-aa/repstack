@@ -1,0 +1,101 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Hidden Exercises</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+    <button type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+      <span class="material-symbols-outlined text-xl">arrow_back</span>
+    </button>
+    <div class="min-w-0 flex-1">
+      <h1 class="font-anton text-lg tracking-wide text-white truncate">Hidden Exercises</h1>
+      <p class="text-[11px] text-[#988d9f] tabular-nums">3 exercises hidden</p>
+    </div>
+  </header>
+
+  <main class="px-4 pt-4 space-y-4">
+    <!-- Info Banner -->
+    <div class="bg-[#111113] tactical-border rounded-xl p-3.5 flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-[#988d9f] text-lg shrink-0 mt-0.5">info</span>
+      <p class="text-xs text-[#cfc2d6] leading-relaxed">
+        Hidden exercises are excluded from library browsing and workout selection. Existing workout history is preserved, and built-in exercises can be restored anytime.
+      </p>
+    </div>
+
+    <!-- Hidden Exercise Rows -->
+    <section aria-label="Hidden exercise list" class="space-y-2.5">
+      <article class="bg-[#111113] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="font-anton text-base tracking-wide text-white truncate">Behind-the-Neck Press</h2>
+          </div>
+          <p class="text-[11px] text-[#988d9f] mt-0.5">Shoulders • Barbell • Built-in</p>
+        </div>
+        <button type="button" class="h-9 px-3 rounded-lg bg-[#7E22CE]/20 border border-[#A855F7]/40 text-[#e4c6ff] text-xs font-semibold flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-sm">visibility</span>
+          <span>Restore</span>
+        </button>
+      </article>
+
+      <article class="bg-[#111113] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="font-anton text-base tracking-wide text-white truncate">Smith Machine Squat</h2>
+          </div>
+          <p class="text-[11px] text-[#988d9f] mt-0.5">Quads • Machine • Built-in</p>
+        </div>
+        <button type="button" class="h-9 px-3 rounded-lg bg-[#7E22CE]/20 border border-[#A855F7]/40 text-[#e4c6ff] text-xs font-semibold flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-sm">visibility</span>
+          <span>Restore</span>
+        </button>
+      </article>
+
+      <article class="bg-[#111113] tactical-border rounded-xl p-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="font-anton text-base tracking-wide text-white truncate">Band Pull-Apart</h2>
+            <span class="px-1.5 py-0.5 rounded bg-[#A855F7]/15 border border-[#A855F7]/35 text-[#e4c6ff] text-[9px] font-semibold uppercase shrink-0">Custom</span>
+          </div>
+          <p class="text-[11px] text-[#988d9f] mt-0.5">Back • Band • Custom</p>
+        </div>
+        <button type="button" class="h-9 px-3 rounded-lg bg-[#7E22CE]/20 border border-[#A855F7]/40 text-[#e4c6ff] text-xs font-semibold flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-sm">visibility</span>
+          <span>Restore</span>
+        </button>
+      </article>
+    </section>
+  </main>
+
+</body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Workout Complete with PRs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="00b7ba146da8a6c4===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500, &#39;GRAD&#39; 0, &#39;opsz&#39; 24;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] flex flex-col justify-between px-5 pt-10 pb-7" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <main class="flex-1 flex flex-col justify-center space-y-5">
+    <!-- Completion Header -->
+    <div class="flex flex-col items-center text-center">
+      <div class="relative w-20 h-20 flex items-center justify-center mb-4">
+        <div class="absolute inset-0 rounded-full border border-[#10B981]/30"></div>
+        <div class="absolute inset-1.5 rounded-full border border-[#22D3EE]/40 bg-[#10B981]/10"></div>
+        <span class="material-symbols-outlined text-[#10B981] text-3xl">check</span>
+      </div>
+
+      <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#10B981] mb-1.5">Session Logged</span>
+      <h1 class="font-anton text-4xl tracking-wide text-white uppercase leading-none">Workout Completed</h1>
+      <p class="text-xs text-[#988d9f] mt-2">Dec 15 • 05:56</p>
+    </div>
+
+    <!-- Compact Stats Grid -->
+    <section aria-label="Workout summary" class="grid grid-cols-2 gap-2.5">
+      <div class="bg-[#111113] tactical-border rounded-xl p-3.5">
+        <div class="text-[11px] text-[#988d9f]">Total Duration</div>
+        <div class="font-anton text-2xl text-white tabular-nums mt-1 leading-none">42:18</div>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-xl p-3.5">
+        <div class="text-[11px] text-[#988d9f]">Exercises</div>
+        <div class="font-anton text-2xl text-white tabular-nums mt-1 leading-none">3 <span class="font-sans text-xs font-normal text-[#988d9f]">completed</span></div>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-xl p-3.5">
+        <div class="text-[11px] text-[#988d9f]">Sets &amp; Reps</div>
+        <div class="font-anton text-2xl text-white tabular-nums mt-1 leading-none">12 <span class="text-base text-[#988d9f]">• 118</span></div>
+      </div>
+
+      <div class="bg-[#111113] tactical-border rounded-xl p-3.5">
+        <div class="text-[11px] text-[#988d9f]">Total Volume</div>
+        <div class="font-anton text-2xl text-white tabular-nums mt-1 leading-none">4,860 <span class="text-base text-[#988d9f]">kg</span></div>
+      </div>
+    </section>
+
+    <!-- Restrained Personal Records Celebration -->
+    <section aria-label="Personal records achieved" class="bg-[#0d1619] border border-[#22D3EE]/35 rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[#22D3EE] text-lg">military_tech</span>
+          <span class="font-anton text-base tracking-wide text-white uppercase">Personal Records</span>
+        </div>
+        <span class="px-2 py-0.5 rounded bg-[#22D3EE]/15 border border-[#22D3EE]/35 text-[#22D3EE] text-[11px] font-semibold tabular-nums">2 New</span>
+      </div>
+
+      <div class="space-y-2">
+        <div class="bg-[#111c20] border border-[#22D3EE]/20 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-white truncate">Bench Press</div>
+            <div class="text-[11px] text-[#22D3EE]">Weight PR • +2.5 kg</div>
+          </div>
+          <div class="font-anton text-lg text-white tabular-nums shrink-0">85 kg × 6</div>
+        </div>
+
+        <div class="bg-[#111c20] border border-[#22D3EE]/20 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-white truncate">Incline Dumbbell Press</div>
+            <div class="text-[11px] text-[#22D3EE]">Volume PR • 1,056 kg</div>
+          </div>
+          <div class="font-anton text-lg text-white tabular-nums shrink-0">22 kg × 12</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Actions -->
+  <footer class="space-y-2.5 pt-5">
+    <button type="button" class="w-full h-12 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-sm font-semibold flex items-center justify-center shadow-[0_0_24px_rgba(168,85,247,0.3)]">
+      Done
+    </button>
+    <button type="button" class="w-full h-12 rounded-xl bg-[#161618] tactical-border text-[#eadfed] text-sm font-semibold flex items-center justify-center gap-1.5">
+      <span>View Details</span>
+      <span class="material-symbols-outlined text-base">arrow_forward</span>
+    </button>
+  </footer>
+
+</body></html>

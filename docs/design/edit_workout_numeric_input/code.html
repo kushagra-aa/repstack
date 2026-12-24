@@ -1,0 +1,130 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Edit Set Numeric Input</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Top Edit Context -->
+  <div>
+    <header class="bg-[#0d0d0d] border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+      <button type="button" class="h-9 px-3 rounded-xl bg-[#181818] tactical-border text-[#cfc2d6] text-xs font-semibold shrink-0">
+        Cancel
+      </button>
+      <h1 class="font-anton text-lg tracking-wide text-white truncate">Edit Workout</h1>
+      <button type="button" class="h-9 px-3.5 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold shrink-0">
+        Save Changes
+      </button>
+    </header>
+
+    <main class="px-4 pt-4">
+      <section class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-anton text-base tracking-wide text-white">Bench Press</h2>
+          <span class="text-[11px] text-[#988d9f] tabular-nums">Editing Set 3</span>
+        </div>
+
+        <div class="grid grid-cols-[26px_1fr_56px_62px_28px] gap-1.5 px-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">
+          <span class="text-center">Set</span>
+          <span class="text-center">kg</span>
+          <span class="text-center">Reps</span>
+          <span class="text-center text-[#FF5C00]">Rest</span>
+          <span></span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="grid grid-cols-[26px_1fr_56px_62px_28px] gap-1.5 items-center opacity-70">
+            <span class="font-anton text-sm text-[#988d9f] text-center">2</span>
+            <div class="h-9 bg-[#18181b] border border-white/15 rounded-lg flex items-center justify-center font-anton text-sm text-white tabular-nums">80</div>
+            <div class="h-9 bg-[#18181b] border border-white/15 rounded-lg flex items-center justify-center font-anton text-sm text-white tabular-nums">10</div>
+            <div class="h-9 bg-[#18181b] border border-[#FF5C00]/30 rounded-lg flex items-center justify-center text-xs font-medium text-[#ffb59a] tabular-nums">1:45</div>
+            <span></span>
+          </div>
+
+          <!-- Active Focused Set 3 -->
+          <div class="grid grid-cols-[26px_1fr_56px_62px_28px] gap-1.5 items-center bg-[#16111b] border border-[#A855F7]/45 rounded-xl p-1">
+            <span class="font-anton text-sm text-[#22D3EE] text-center">3</span>
+            <div class="h-9 bg-[#1b1424] border-2 border-[#A855F7] rounded-lg flex items-center justify-center font-anton text-base text-white tabular-nums">
+              <span>87.5</span><span class="w-0.5 h-4 bg-[#A855F7] ml-0.5"></span>
+            </div>
+            <div class="h-9 bg-[#18181b] border border-white/15 rounded-lg flex items-center justify-center font-anton text-sm text-white tabular-nums">6</div>
+            <div class="h-9 bg-[#18181b] border border-[#FF5C00]/30 rounded-lg flex items-center justify-center text-xs font-medium text-[#ffb59a] tabular-nums">2:00</div>
+            <button type="button" aria-label="Remove Set 3" class="h-9 flex items-center justify-center text-[#988d9f]">
+              <span class="material-symbols-outlined text-base">close</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-[26px_1fr_56px_62px_28px] gap-1.5 items-center opacity-70">
+            <span class="font-anton text-sm text-[#988d9f] text-center">4</span>
+            <div class="h-9 bg-[#18181b] border border-white/15 rounded-lg flex items-center justify-center font-anton text-sm text-white tabular-nums">75</div>
+            <div class="h-9 bg-[#18181b] border border-white/15 rounded-lg flex items-center justify-center font-anton text-sm text-white tabular-nums">6</div>
+            <div class="h-9 bg-[#18181b] border border-white/10 rounded-lg flex items-center justify-center text-xs text-[#64748b] tabular-nums">—</div>
+            <span></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- RepStack Numeric Keypad -->
+  <section aria-label="Numeric keypad" class="bg-[#0e0e10] border-t border-white/15 pt-2.5 pb-6 px-3 space-y-2.5">
+    <div class="flex items-center justify-between gap-2 px-1">
+      <div class="text-xs font-medium truncate">
+        <span class="text-[#22D3EE] font-semibold">Bench Press</span>
+        <span class="text-white"> • Set 3</span>
+        <span class="text-[#A855F7]"> • Weight (kg)</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="h-8 px-2.5 rounded-lg bg-[#1c1c1f] border border-white/10 text-[11px] font-medium text-[#cfc2d6] tabular-nums">Prev (85)</button>
+        <button type="button" class="h-8 px-3.5 rounded-lg bg-[#7E22CE] text-white text-xs font-semibold">Done</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2">
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">1</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">2</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">3</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">4</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">5</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">6</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">7</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">8</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">9</button>
+      <button type="button" class="h-12 rounded-xl bg-[#141416] border border-white/10 font-anton text-2xl text-white">.</button>
+      <button type="button" class="h-12 rounded-xl bg-[#1a1a1d] border border-white/10 font-anton text-2xl text-white">0</button>
+      <button type="button" aria-label="Backspace" class="h-12 rounded-xl bg-[#141416] border border-white/10 text-white flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl">backspace</span>
+      </button>
+    </div>
+  </section>
+
+</body></html>

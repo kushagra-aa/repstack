@@ -1,0 +1,120 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Exercise Management Overflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Dimmed Exercise Details Background -->
+  <div class="opacity-30 pointer-events-none select-none">
+    <header class="bg-[#0d0d0d] border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-[#181818] tactical-border"></div>
+      <div class="flex-1">
+        <div class="font-anton text-lg text-white">Cable Chest Fly (Low)</div>
+        <div class="text-[11px] text-[#988d9f]">Custom • Cable</div>
+      </div>
+      <div class="w-9 h-9 rounded-xl bg-[#181818] tactical-border"></div>
+    </header>
+    <main class="px-4 pt-4 space-y-3">
+      <div class="h-32 rounded-2xl bg-[#111113] tactical-border"></div>
+      <div class="h-44 rounded-2xl bg-[#111113] tactical-border"></div>
+    </main>
+  </div>
+
+  <!-- Scrim -->
+  <div class="fixed inset-0 bg-black/65 z-40"></div>
+
+  <!-- Exercise Management Action Sheet -->
+  <section role="dialog" aria-modal="true" aria-labelledby="manage-title" class="fixed bottom-0 inset-x-0 z-50 bg-[#121214] border-t border-white/15 rounded-t-3xl px-4 pt-3 pb-7 shadow-[0_-20px_50px_rgba(0,0,0,0.85)] space-y-3">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto"></div>
+
+    <div class="flex items-center justify-between px-1 pb-1">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 id="manage-title" class="font-anton text-xl tracking-wide text-white">Cable Chest Fly (Low)</h1>
+          <span class="px-1.5 py-0.5 rounded bg-[#A855F7]/20 border border-[#A855F7]/40 text-[#e4c6ff] text-[9px] font-semibold uppercase">Custom</span>
+        </div>
+        <p class="text-[11px] text-[#988d9f]">Exercise Management</p>
+      </div>
+      <button type="button" aria-label="Close" class="w-9 h-9 rounded-xl bg-[#18181b] flex items-center justify-center text-[#988d9f]">
+        <span class="material-symbols-outlined text-lg">close</span>
+      </button>
+    </div>
+
+    <div class="space-y-2">
+      <!-- Edit (Custom Only) -->
+      <button type="button" class="w-full bg-[#18181b] tactical-border rounded-xl p-3.5 flex items-center gap-3 text-left">
+        <div class="w-9 h-9 rounded-lg bg-[#A855F7]/15 border border-[#A855F7]/35 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[#A855F7] text-lg">edit</span>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-white">Edit Exercise</div>
+          <div class="text-[11px] text-[#988d9f]">Modify name, muscles, equipment, or cues</div>
+        </div>
+      </button>
+
+      <!-- Duplicate (Built-in & Custom) -->
+      <button type="button" class="w-full bg-[#18181b] tactical-border rounded-xl p-3.5 flex items-center gap-3 text-left">
+        <div class="w-9 h-9 rounded-lg bg-[#22D3EE]/15 border border-[#22D3EE]/35 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[#22D3EE] text-lg">content_copy</span>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-white">Duplicate as Custom</div>
+          <div class="text-[11px] text-[#988d9f]">Prefill a new custom exercise from this template</div>
+        </div>
+      </button>
+
+      <!-- Hide Exercise -->
+      <button type="button" class="w-full bg-[#18181b] tactical-border rounded-xl p-3.5 flex items-center gap-3 text-left">
+        <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[#cfc2d6] text-lg">visibility_off</span>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-white">Hide Exercise</div>
+          <div class="text-[11px] text-[#988d9f]">Remove from browsing &amp; picker; keeps history</div>
+        </div>
+      </button>
+
+      <!-- Delete (Custom Only) -->
+      <button type="button" class="w-full bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl p-3.5 flex items-center gap-3 text-left">
+        <div class="w-9 h-9 rounded-lg bg-[#ef4444]/15 border border-[#ef4444]/35 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[#ef4444] text-lg">delete_forever</span>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-[#ef4444]">Delete Exercise</div>
+          <div class="text-[11px] text-[#fca5a5]/80">Permanently remove this custom exercise</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+</body></html>

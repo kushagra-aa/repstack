@@ -1,0 +1,129 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Units &amp; Formats</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 flex items-center gap-2.5">
+    <button type="button" class="w-8 h-8 rounded-lg bg-[#18181b] tactical-border flex items-center justify-center text-[#cfc2d6]" aria-label="Back to Settings">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+    </button>
+    <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Units &amp; Formats</h1>
+  </header>
+
+  <main class="px-4 pt-4 space-y-4">
+    <!-- Measurement Units -->
+    <section aria-label="Measurement units" class="bg-[#111113] tactical-border rounded-2xl divide-y divide-white/5 overflow-hidden">
+      <div class="p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-semibold text-white">Workout Weight</div>
+          <div class="text-[11px] text-[#988d9f]">Barbells, plates, and dumbbells</div>
+        </div>
+        <div class="bg-[#161619] tactical-border rounded-xl p-1 grid grid-cols-2 gap-1 w-28">
+          <button type="button" class="h-8 rounded-lg bg-[#7E22CE] text-white text-xs font-semibold">kg</button>
+          <button type="button" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">lb</button>
+        </div>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-semibold text-white">Body Weight</div>
+          <div class="text-[11px] text-[#988d9f]">Scale weight and lean mass</div>
+        </div>
+        <div class="bg-[#161619] tactical-border rounded-xl p-1 grid grid-cols-2 gap-1 w-28">
+          <button type="button" class="h-8 rounded-lg bg-[#7E22CE] text-white text-xs font-semibold">kg</button>
+          <button type="button" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">lb</button>
+        </div>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-semibold text-white">Body Circumference</div>
+          <div class="text-[11px] text-[#988d9f]">Waist, chest, arms, and legs</div>
+        </div>
+        <div class="bg-[#161619] tactical-border rounded-xl p-1 grid grid-cols-2 gap-1 w-28">
+          <button type="button" class="h-8 rounded-lg bg-[#7E22CE] text-white text-xs font-semibold">cm</button>
+          <button type="button" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">in</button>
+        </div>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-semibold text-white">Distance</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-[9px] font-semibold uppercase tracking-wider text-[#22D3EE]">Future</span>
+          </div>
+          <div class="text-[11px] text-[#988d9f]">Cardio &amp; conditioning tracking</div>
+        </div>
+        <div class="bg-[#161619] tactical-border rounded-xl p-1 grid grid-cols-2 gap-1 w-28">
+          <button type="button" class="h-8 rounded-lg bg-[#7E22CE] text-white text-xs font-semibold">km</button>
+          <button type="button" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">mi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date & Time Formats -->
+    <section aria-label="Date and time formats" class="bg-[#111113] tactical-border rounded-2xl divide-y divide-white/5 overflow-hidden">
+      <button type="button" class="w-full p-4 flex items-center justify-between text-left">
+        <div>
+          <div class="text-sm font-semibold text-white">Date Format</div>
+          <div class="text-[11px] text-[#988d9f] tabular-nums">Dec 17, 2026</div>
+        </div>
+        <div class="flex items-center gap-1 text-xs font-semibold text-[#A855F7]">
+          <span>MMM DD, YYYY</span>
+          <span class="material-symbols-outlined text-base text-[#988d9f]">chevron_right</span>
+        </div>
+      </button>
+
+      <div class="p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-semibold text-white">Time Format</div>
+          <div class="text-[11px] text-[#988d9f] tabular-nums">14:30 vs 2:30 PM</div>
+        </div>
+        <div class="bg-[#161619] tactical-border rounded-xl p-1 grid grid-cols-2 gap-1 w-32">
+          <button type="button" class="h-8 rounded-lg text-[#988d9f] text-xs font-medium">12h</button>
+          <button type="button" class="h-8 rounded-lg bg-[#7E22CE] text-white text-xs font-semibold">24h</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canonical Storage Guarantee -->
+    <div class="p-3.5 rounded-2xl bg-[#111113] tactical-border flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-lg text-[#22D3EE] shrink-0 mt-0.5">database</span>
+      <p class="text-xs text-[#988d9f] leading-relaxed">
+        Display-only conversion. Underlying records remain stored in canonical units so switching units never alters historical data.
+      </p>
+    </div>
+  </main>
+
+</body></html>

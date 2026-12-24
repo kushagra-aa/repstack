@@ -1,0 +1,169 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Log Multiple Measurements</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#181818] tactical-border text-[#cfc2d6] text-xs font-semibold shrink-0">
+      Cancel
+    </button>
+    <div class="text-center min-w-0">
+      <h1 class="font-anton text-lg tracking-wide text-white truncate">Log Measurements</h1>
+      <p class="text-[10px] text-[#22D3EE] tabular-nums">3 entered • Blank fields skipped</p>
+    </div>
+    <button type="button" class="h-9 px-3.5 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold shrink-0">
+      Save (3)
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-5">
+    <!-- Shared Session Metadata -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">Session Date &amp; Time</span>
+        <button type="button" class="text-xs font-medium text-[#e4c6ff] flex items-center gap-1 tabular-nums">
+          <span class="material-symbols-outlined text-sm">schedule</span>
+          <span>Dec 15, 2026 • 06:10 AM</span>
+        </button>
+      </div>
+      <input type="text" placeholder="Optional session notes (e.g., morning fasted check-in)" aria-label="Session notes" class="w-full h-9 bg-[#161619] border border-white/10 rounded-xl px-3 text-xs text-white placeholder-[#64748b] focus:border-[#A855F7] focus:ring-0">
+    </section>
+
+    <!-- Body Composition -->
+    <section aria-label="Body Composition" class="space-y-2">
+      <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Body Composition</h2>
+      <div class="bg-[#111113] tactical-border rounded-2xl divide-y divide-white/5">
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Body Weight</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">Prev: 79.4 kg</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" value="79.2" aria-label="Body Weight" class="w-20 h-10 bg-[#18181b] border border-[#A855F7] rounded-xl text-center font-anton text-lg text-white tabular-nums focus:ring-0">
+            <span class="text-xs text-[#988d9f] w-6">kg</span>
+          </div>
+        </div>
+
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Body Fat</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">Prev: 14.8%</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" placeholder="—" aria-label="Body Fat" class="w-20 h-10 bg-[#18181b] border border-white/10 rounded-xl text-center font-anton text-lg text-white placeholder-[#4a4452] tabular-nums focus:border-[#A855F7] focus:ring-0">
+            <span class="text-xs text-[#988d9f] w-6">%</span>
+          </div>
+        </div>
+
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Muscle Mass</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">Prev: 64.1 kg</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" placeholder="—" aria-label="Muscle Mass" class="w-20 h-10 bg-[#18181b] border border-white/10 rounded-xl text-center font-anton text-lg text-white placeholder-[#4a4452] tabular-nums focus:border-[#A855F7] focus:ring-0">
+            <span class="text-xs text-[#988d9f] w-6">kg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body Measurements -->
+    <section aria-label="Body Measurements" class="space-y-2">
+      <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Body Measurements</h2>
+      <div class="bg-[#111113] tactical-border rounded-2xl divide-y divide-white/5">
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Chest</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">Prev: 104.5 cm</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" value="105.0" aria-label="Chest" class="w-20 h-10 bg-[#18181b] border border-[#A855F7] rounded-xl text-center font-anton text-lg text-white tabular-nums focus:ring-0">
+            <span class="text-xs text-[#988d9f] w-6">cm</span>
+          </div>
+        </div>
+
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Waist</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">Prev: 81.5 cm</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" value="81.0" aria-label="Waist" class="w-20 h-10 bg-[#18181b] border border-[#A855F7] rounded-xl text-center font-anton text-lg text-white tabular-nums focus:ring-0">
+            <span class="text-xs text-[#988d9f] w-6">cm</span>
+          </div>
+        </div>
+
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Left Bicep</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">Prev: 38.2 cm</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" placeholder="—" aria-label="Left Bicep" class="w-20 h-10 bg-[#18181b] border border-white/10 rounded-xl text-center font-anton text-lg text-white placeholder-[#4a4452] tabular-nums focus:border-[#A855F7] focus:ring-0">
+            <span class="text-xs text-[#988d9f] w-6">cm</span>
+          </div>
+        </div>
+
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Right Bicep</div>
+            <div class="text-[11px] text-[#988d9f] tabular-nums">Prev: 38.5 cm</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="text" placeholder="—" aria-label="Right Bicep" class="w-20 h-10 bg-[#18181b] border border-white/10 rounded-xl text-center font-anton text-lg text-white placeholder-[#4a4452] tabular-nums focus:border-[#A855F7] focus:ring-0">
+            <span class="text-xs text-[#988d9f] w-6">cm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Measurements -->
+    <section aria-label="Custom Measurements" class="space-y-2">
+      <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Custom Measurements</h2>
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-sm font-medium text-white">Grip Strength (Right)</div>
+          <div class="text-[11px] text-[#64748b]">No previous entry</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <input type="text" placeholder="—" aria-label="Grip Strength" class="w-20 h-10 bg-[#18181b] border border-white/10 rounded-xl text-center font-anton text-lg text-white placeholder-[#4a4452] tabular-nums focus:border-[#A855F7] focus:ring-0">
+          <span class="text-xs text-[#988d9f] w-6">kg</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body></html>

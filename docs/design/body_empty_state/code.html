@@ -1,0 +1,122 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Body Empty State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="0684ffb539dbf785===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .nav-active-highlight {
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+  }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] flex flex-col justify-between pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="bg-[#0d0d0d] border-b border-white/10 px-4 pt-4 pb-3 flex items-center justify-between gap-2">
+    <div>
+      <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Body</h1>
+      <p class="text-[11px] text-[#988d9f] mt-1">No measurements recorded</p>
+    </div>
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#18181b] tactical-border text-[#e4c6ff] text-xs font-semibold flex items-center gap-1 shrink-0">
+      <span class="material-symbols-outlined text-base">add</span>
+      <span>Custom</span>
+    </button>
+  </header>
+
+  <!-- Intentional Empty State -->
+  <main class="flex-1 px-5 flex flex-col justify-center space-y-5">
+    <div class="bg-[#111113] tactical-border rounded-3xl p-6 text-center space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-[#22D3EE]/10 border border-[#22D3EE]/30 flex items-center justify-center mx-auto">
+        <span class="material-symbols-outlined text-[#22D3EE] text-3xl">straighten</span>
+      </div>
+      <div class="space-y-1.5">
+        <h2 class="font-anton text-2xl tracking-wide text-white uppercase">Track Your Baseline</h2>
+        <p class="text-xs text-[#988d9f] leading-relaxed">
+          Log body weight, composition, or tape measurements to build your personal progress history over time.
+        </p>
+      </div>
+
+      <div class="space-y-2.5 pt-2">
+        <button type="button" class="w-full h-12 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(168,85,247,0.3)]">
+          <span class="material-symbols-outlined text-lg">monitor_weight</span>
+          <span>Log Body Weight</span>
+        </button>
+        <button type="button" class="w-full h-12 rounded-xl bg-[#18181b] tactical-border text-[#eadfed] text-sm font-semibold flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-lg">playlist_add</span>
+          <span>Log Multiple Measurements</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Unlogged Metric Categories Preview -->
+    <div class="grid grid-cols-2 gap-2.5">
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3.5">
+        <div class="text-xs font-medium text-[#cfc2d6]">Body Weight</div>
+        <div class="font-anton text-xl text-[#4a4452] mt-1">— —</div>
+        <div class="text-[10px] text-[#64748b] mt-1">No entries yet</div>
+      </div>
+      <div class="bg-[#111113] tactical-border rounded-2xl p-3.5">
+        <div class="text-xs font-medium text-[#cfc2d6]">Waist</div>
+        <div class="font-anton text-xl text-[#4a4452] mt-1">— —</div>
+        <div class="text-[10px] text-[#64748b] mt-1">No entries yet</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Bottom Navigation Dock (Body Active) -->
+  <nav class="fixed bottom-6 left-0 right-0 z-40 flex justify-around items-center mx-auto px-6 pointer-events-none">
+    <div class="bg-[#1a1a1a]/95 backdrop-blur-md border border-white/5 shadow-2xl w-full max-w-md rounded-full px-5 py-2 flex justify-around items-center pointer-events-auto tactical-border">
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Home">
+        <span class="material-symbols-outlined">grid_view</span>
+      </button>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="Workouts">
+        <span class="material-symbols-outlined">assignment</span>
+      </button>
+      <div class="relative -top-4">
+        <button type="button" class="w-14 h-14 bg-[#A855F7] text-white rounded-full shadow-[0_0_20px_rgba(168,85,247,0.5)] flex items-center justify-center" aria-label="Quick Log">
+          <span class="material-symbols-outlined text-2xl font-bold">add</span>
+        </button>
+      </div>
+      <button type="button" class="p-2 flex items-center justify-center" aria-label="Body">
+        <div class="nav-active-highlight rounded-full p-2 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#A855F7]" style="font-variation-settings: &#39;FILL&#39; 1;">accessibility_new</span>
+        </div>
+      </button>
+      <button type="button" class="text-[#988d9f] p-2 flex items-center justify-center" aria-label="More">
+        <span class="material-symbols-outlined">more_vert</span>
+      </button>
+    </div>
+  </nav>
+
+</body></html>

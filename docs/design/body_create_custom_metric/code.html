@@ -1,0 +1,76 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Create Custom Measurement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#181818] tactical-border text-[#cfc2d6] text-xs font-semibold shrink-0">
+      Cancel
+    </button>
+    <h1 class="font-anton text-lg tracking-wide text-white truncate">New Measurement</h1>
+    <button type="button" class="h-9 px-4 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold shrink-0">
+      Save
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-4">
+    <!-- Name & Description -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-3.5">
+      <div>
+        <label for="meas-name" class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Measurement Name</label>
+        <input id="meas-name" type="text" placeholder="e.g., Grip Strength (Right)" class="w-full h-11 bg-[#18181b] border border-white/15 rounded-xl px-3.5 text-sm text-white placeholder-[#64748b] focus:border-[#A855F7] focus:ring-0">
+      </div>
+
+      <div>
+        <label for="meas-desc" class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f] mb-1.5">Description <span class="text-[#64748b]">(Optional)</span></label>
+        <textarea id="meas-desc" rows="2" placeholder="Reference point or how you measure it..." class="w-full bg-[#18181b] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#64748b] focus:border-[#A855F7] focus:ring-0"></textarea>
+      </div>
+    </section>
+
+    <!-- Measurement Unit Selector -->
+    <section class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-2.5">
+      <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">Measurement Unit</span>
+      <div class="grid grid-cols-5 gap-2">
+        <button type="button" class="h-11 rounded-xl bg-[#7E22CE]/30 border-2 border-[#A855F7] font-anton text-base text-white">kg</button>
+        <button type="button" class="h-11 rounded-xl bg-[#18181b] border border-white/10 font-anton text-base text-[#988d9f]">lb</button>
+        <button type="button" class="h-11 rounded-xl bg-[#18181b] border border-white/10 font-anton text-base text-[#988d9f]">cm</button>
+        <button type="button" class="h-11 rounded-xl bg-[#18181b] border border-white/10 font-anton text-base text-[#988d9f]">in</button>
+        <button type="button" class="h-11 rounded-xl bg-[#18181b] border border-white/10 font-anton text-base text-[#988d9f]">%</button>
+      </div>
+      <p class="text-[11px] text-[#988d9f]">Custom measurements support full logging, trends, history, and editing.</p>
+    </section>
+  </main>
+
+</body></html>

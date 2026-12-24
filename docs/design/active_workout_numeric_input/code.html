@@ -1,0 +1,154 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Active Workout (Numeric Input)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="a31916f8397d15d2===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .industrial-surface {
+    background: linear-gradient(145deg, #161616, #0f0f0f);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+  .industrial-surface {
+    background: linear-gradient(145deg, #161616, #0f0f0f);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div>
+    <!-- 01 — Compact Persistent Workout Header -->
+    <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+      <button type="button" aria-label="Minimize workout" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+        <span class="material-symbols-outlined text-xl">keyboard_arrow_down</span>
+      </button>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5">
+          <span class="font-anton text-lg tracking-wide text-white truncate">Dec 15 • 05:56</span>
+          <button type="button" aria-label="Rename workout" class="text-[#988d9f] p-1 rounded shrink-0">
+            <span class="material-symbols-outlined text-[15px]">edit</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-[#988d9f] tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+          <span>16:05 elapsed</span>
+        </div>
+      </div>
+      <button type="button" class="bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/40 rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wide shrink-0">
+        Finish
+      </button>
+    </header>
+
+    <main class="px-4 pt-4">
+      <section class="industrial-surface tactical-border border-l-2 border-l-[#A855F7] rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="font-anton text-2xl tracking-wide text-white">Bench Press</h1>
+          <span class="text-[11px] font-medium text-[#ddb7ff] bg-[#A855F7]/15 border border-[#A855F7]/30 px-2.5 py-1 rounded-lg">Active</span>
+        </div>
+
+        <div class="grid grid-cols-[44px_1fr_72px_72px_48px] gap-2 items-center px-1 text-[11px] font-medium text-[#988d9f]">
+          <span>Set</span>
+          <span>Previous</span>
+          <span class="text-center">kg</span>
+          <span class="text-center">Reps</span>
+          <span class="text-center">Done</span>
+        </div>
+
+        <div class="space-y-2">
+          <div class="grid grid-cols-[44px_1fr_72px_72px_48px] gap-2 items-center bg-[#10B981]/10 border border-[#10B981]/25 rounded-xl p-1.5">
+            <span class="h-10 rounded-lg bg-[#181818]/80 text-white font-anton text-base flex items-center justify-center tabular-nums">1</span>
+            <span class="text-xs text-[#cfc2d6] tabular-nums pl-1">40 × 12</span>
+            <div class="h-11 bg-[#121212] border border-white/10 rounded-lg flex items-center justify-center font-anton text-lg text-white tabular-nums">40</div>
+            <div class="h-11 bg-[#121212] border border-white/10 rounded-lg flex items-center justify-center font-anton text-lg text-white tabular-nums">12</div>
+            <div class="h-11 w-12 rounded-xl bg-[#10B981] text-[#052e16] flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl font-bold">check</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[44px_1fr_72px_72px_48px] gap-2 items-center bg-[#10B981]/10 border border-[#10B981]/25 rounded-xl p-1.5">
+            <span class="h-10 rounded-lg bg-[#181818]/80 text-white font-anton text-base flex items-center justify-center tabular-nums">2</span>
+            <span class="text-xs text-[#cfc2d6] tabular-nums pl-1">40 × 10</span>
+            <div class="h-11 bg-[#121212] border border-white/10 rounded-lg flex items-center justify-center font-anton text-lg text-white tabular-nums">40</div>
+            <div class="h-11 bg-[#121212] border border-white/10 rounded-lg flex items-center justify-center font-anton text-lg text-white tabular-nums">10</div>
+            <div class="h-11 w-12 rounded-xl bg-[#10B981] text-[#052e16] flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl font-bold">check</span>
+            </div>
+          </div>
+
+          <!-- Set 3 (Actively Focused Reps Field) -->
+          <div class="grid grid-cols-[44px_1fr_72px_72px_48px] gap-2 items-center bg-[#18141f] border border-[#A855F7]/50 rounded-xl p-1.5">
+            <span class="h-10 rounded-lg bg-[#231e27] text-white font-anton text-base flex items-center justify-center tabular-nums">3</span>
+            <span class="text-xs text-[#cfc2d6] tabular-nums pl-1">40 × 8</span>
+            <div class="h-11 bg-[#1a1a1a] border border-white/15 rounded-lg flex items-center justify-center font-anton text-lg text-white tabular-nums">42.5</div>
+            <div class="h-11 bg-[#22192e] border-2 border-[#A855F7] rounded-lg flex items-center justify-center font-anton text-lg text-white tabular-nums shadow-[0_0_12px_rgba(168,85,247,0.3)]">
+              <span>9</span><span class="w-0.5 h-5 bg-[#A855F7] ml-0.5 animate-pulse"></span>
+            </div>
+            <button type="button" class="h-11 w-12 rounded-xl bg-[#1e1e1e] border border-white/15 text-[#988d9f] flex items-center justify-center" aria-label="Complete set 3">
+              <span class="material-symbols-outlined text-xl">check</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Numeric Keyboard Open During Set Entry -->
+  <section class="bg-[#121214] border-t border-white/10 pt-2 pb-6 px-2.5 space-y-2">
+    <!-- Input Accessory Toolbar -->
+    <div class="flex items-center justify-between px-2 pb-1">
+      <div class="flex items-center gap-2 text-xs text-[#988d9f]">
+        <span class="text-[#ddb7ff] font-medium">Set 3 • Reps</span>
+        <span>(Prev: 8)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="px-3 py-1.5 rounded-lg bg-[#1d1d21] text-xs font-medium text-[#cfc2d6]">Prev (kg)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-lg bg-[#7E22CE] text-xs font-semibold text-white">Done</button>
+      </div>
+    </div>
+
+    <!-- Keypad Grid -->
+    <div class="grid grid-cols-3 gap-1.5 font-anton text-2xl text-white">
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">1</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">2</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">3</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">4</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">5</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">6</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">7</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">8</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">9</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#18181b] text-[#cfc2d6] active:scale-95 transition-transform">.</button>
+      <button type="button" class="h-13 py-3 rounded-xl bg-[#222226] hover:bg-[#2c2c32] active:scale-95 transition-transform">0</button>
+      <button type="button" aria-label="Backspace" class="h-13 py-3 rounded-xl bg-[#18181b] text-[#cfc2d6] flex items-center justify-center active:scale-95 transition-transform">
+        <span class="material-symbols-outlined text-2xl">backspace</span>
+      </button>
+    </div>
+  </section>
+
+</body></html>

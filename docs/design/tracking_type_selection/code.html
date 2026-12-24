@@ -1,0 +1,113 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Tracking Type Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center gap-3">
+    <button type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+      <span class="material-symbols-outlined text-xl">arrow_back</span>
+    </button>
+    <div class="min-w-0 flex-1">
+      <h1 class="font-anton text-lg tracking-wide text-white truncate">Tracking Type</h1>
+      <p class="text-[11px] text-[#988d9f]">Choose how sets &amp; PRs are recorded</p>
+    </div>
+  </header>
+
+  <main class="px-4 pt-4 space-y-5">
+    <!-- Core Strength Tracking Types -->
+    <section aria-label="Standard tracking types" class="space-y-2.5">
+      <h2 class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">Core Tracking Types</h2>
+
+      <!-- Selected: Weight + Repetitions -->
+      <button type="button" class="w-full bg-[#16111b] border-2 border-[#A855F7] rounded-2xl p-4 flex items-start justify-between gap-3 text-left">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-anton text-base tracking-wide text-white">Weight + Repetitions</span>
+          </div>
+          <p class="text-xs text-[#cfc2d6] leading-relaxed">Log external load and reps per set. Ideal for barbell, dumbbell, cable, and machine lifts.</p>
+          <p class="text-[11px] text-[#22D3EE] tabular-nums pt-0.5">Example: 80 kg × 8 reps</p>
+        </div>
+        <span class="material-symbols-outlined text-[#A855F7] text-xl shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">radio_button_checked</span>
+      </button>
+
+      <!-- Bodyweight + Repetitions -->
+      <button type="button" class="w-full bg-[#111113] tactical-border rounded-2xl p-4 flex items-start justify-between gap-3 text-left">
+        <div class="space-y-1">
+          <div class="font-anton text-base tracking-wide text-white">Bodyweight + Repetitions</div>
+          <p class="text-xs text-[#988d9f] leading-relaxed">Track reps with optional added weight (belt, vest). Great for pull-ups, dips, and push-ups.</p>
+          <p class="text-[11px] text-[#988d9f] tabular-nums pt-0.5">Example: BW (+10 kg) × 10 reps</p>
+        </div>
+        <span class="material-symbols-outlined text-[#64748b] text-xl shrink-0">radio_button_unchecked</span>
+      </button>
+
+      <!-- Assisted Weight + Repetitions -->
+      <button type="button" class="w-full bg-[#111113] tactical-border rounded-2xl p-4 flex items-start justify-between gap-3 text-left">
+        <div class="space-y-1">
+          <div class="font-anton text-base tracking-wide text-white">Assisted Weight + Repetitions</div>
+          <p class="text-xs text-[#988d9f] leading-relaxed">Record counterweight assistance and reps. Lower assistance over time marks progress.</p>
+          <p class="text-[11px] text-[#988d9f] tabular-nums pt-0.5">Example: -20 kg assist × 12 reps</p>
+        </div>
+        <span class="material-symbols-outlined text-[#64748b] text-xl shrink-0">radio_button_unchecked</span>
+      </button>
+    </section>
+
+    <!-- Future-State Concepts -->
+    <section aria-label="Future tracking types" class="space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[10px] font-semibold uppercase tracking-wider text-[#988d9f]">Future-State Concepts</h2>
+        <span class="px-2 py-0.5 rounded bg-[#18181b] border border-white/10 text-[10px] text-[#988d9f]">Planned</span>
+      </div>
+
+      <div class="w-full bg-[#111113]/70 tactical-border rounded-2xl p-4 flex items-start justify-between gap-3 opacity-75">
+        <div class="space-y-1">
+          <div class="font-anton text-base tracking-wide text-[#cfc2d6]">Duration</div>
+          <p class="text-xs text-[#988d9f] leading-relaxed">Track hold or effort time per set for planks, dead hangs, and isometric holds.</p>
+          <p class="text-[11px] text-[#988d9f] tabular-nums pt-0.5">Example: 01:15 hold</p>
+        </div>
+        <span class="material-symbols-outlined text-[#64748b] text-xl shrink-0">schedule</span>
+      </div>
+
+      <div class="w-full bg-[#111113]/70 tactical-border rounded-2xl p-4 flex items-start justify-between gap-3 opacity-75">
+        <div class="space-y-1">
+          <div class="font-anton text-base tracking-wide text-[#cfc2d6]">Distance + Duration</div>
+          <p class="text-xs text-[#988d9f] leading-relaxed">Record distance and time for sled pushes, farmer&#39;s carries, and ergometer intervals.</p>
+          <p class="text-[11px] text-[#988d9f] tabular-nums pt-0.5">Example: 40 m in 00:28</p>
+        </div>
+        <span class="material-symbols-outlined text-[#64748b] text-xl shrink-0">straighten</span>
+      </div>
+    </section>
+  </main>
+
+</body></html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Backup Progress &amp; Success</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-8 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 pt-4 pb-3 flex items-center justify-between">
+    <h1 class="font-anton text-2xl tracking-wide text-white uppercase leading-none">Backup Status</h1>
+    <span class="px-2.5 py-1 rounded-lg bg-[#10B981]/15 border border-[#10B981]/35 text-[10px] font-semibold uppercase tracking-wider text-[#10B981]">Complete</span>
+  </header>
+
+  <main class="px-4 pt-5 space-y-4 flex-1">
+    <!-- Success Hero Card -->
+    <section aria-label="Backup created successfully" class="bg-[#111113] border border-[#10B981]/40 rounded-2xl p-5 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] flex items-center justify-center mx-auto">
+        <span class="material-symbols-outlined text-3xl">check_circle</span>
+      </div>
+      <div>
+        <h2 class="font-anton text-2xl uppercase tracking-wide text-white">Backup Ready</h2>
+        <p class="text-xs text-[#988d9f] mt-1">All local records and settings packaged</p>
+      </div>
+      <div class="px-3 py-2 rounded-xl bg-[#0c0c0f] border border-white/5 text-xs font-medium text-[#22D3EE] tabular-nums break-all">
+        repstack-backup-2026-12-17.repstack
+      </div>
+    </section>
+
+    <!-- Completed Progress Checklist -->
+    <section aria-label="Backup generation steps" class="bg-[#111113] tactical-border rounded-2xl p-4 space-y-2.5 text-xs">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 text-white">
+          <span class="material-symbols-outlined text-base text-[#10B981]">check</span>
+          <span>Exported 42 workouts &amp; 128 measurements</span>
+        </div>
+        <span class="text-[#10B981] font-medium">100%</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 text-white">
+          <span class="material-symbols-outlined text-base text-[#10B981]">check</span>
+          <span>Bundled custom exercises &amp; preferences</span>
+        </div>
+        <span class="text-[#10B981] font-medium">100%</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2 text-white">
+          <span class="material-symbols-outlined text-base text-[#10B981]">check</span>
+          <span>Verified integrity &amp; encryption</span>
+        </div>
+        <span class="text-[#10B981] font-medium tabular-nums">4.8 MB</span>
+      </div>
+    </section>
+
+    <!-- Native OS Save / Share Actions -->
+    <section aria-label="Save or share backup" class="grid grid-cols-2 gap-3">
+      <button type="button" class="h-12 rounded-xl bg-[#7E22CE] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(126,34,206,0.3)]">
+        <span class="material-symbols-outlined text-lg">save_alt</span>
+        <span>Save to Files</span>
+      </button>
+      <button type="button" class="h-12 rounded-xl bg-[#161619] tactical-border text-white text-sm font-semibold flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-lg text-[#22D3EE]">ios_share</span>
+        <span>Share</span>
+      </button>
+    </section>
+  </main>
+
+  <footer class="px-4 pt-4">
+    <button type="button" class="w-full h-11 rounded-xl bg-[#18181b] tactical-border text-sm font-semibold text-[#cfc2d6]">Done</button>
+  </footer>
+
+</body></html>

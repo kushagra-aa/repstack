@@ -1,0 +1,114 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Manage Custom Measurements</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between gap-2.5">
+    <button type="button" aria-label="Back" class="w-10 h-10 rounded-xl bg-[#181818] tactical-border flex items-center justify-center text-[#cfc2d6] shrink-0">
+      <span class="material-symbols-outlined text-xl">arrow_back</span>
+    </button>
+    <div class="min-w-0 flex-1">
+      <h1 class="font-anton text-lg tracking-wide text-white truncate">Custom Measurements</h1>
+      <p class="text-[11px] text-[#988d9f]">Rename, hide, or delete custom metrics</p>
+    </div>
+    <button type="button" class="h-9 px-3 rounded-xl bg-[#7E22CE] border border-[#A855F7]/50 text-white text-xs font-semibold flex items-center gap-1 shrink-0">
+      <span class="material-symbols-outlined text-base">add</span>
+      <span>New</span>
+    </button>
+  </header>
+
+  <main class="px-4 pt-4 space-y-5">
+    <!-- Active Custom Measurements -->
+    <section aria-label="Active custom measurements" class="space-y-2.5">
+      <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Active (2)</h2>
+
+      <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="font-anton text-base tracking-wide text-white truncate">Grip Strength (Right)</div>
+          <p class="text-[11px] text-[#988d9f] tabular-nums mt-0.5">Unit: kg • 6 entries</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" aria-label="Rename Grip Strength" class="w-9 h-9 rounded-lg bg-[#18181b] border border-white/10 flex items-center justify-center text-[#cfc2d6]">
+            <span class="material-symbols-outlined text-base">edit</span>
+          </button>
+          <button type="button" aria-label="Hide Grip Strength" class="w-9 h-9 rounded-lg bg-[#18181b] border border-white/10 flex items-center justify-center text-[#cfc2d6]">
+            <span class="material-symbols-outlined text-base">visibility_off</span>
+          </button>
+          <button type="button" aria-label="Delete Grip Strength" class="w-9 h-9 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30 flex items-center justify-center text-[#ef4444]">
+            <span class="material-symbols-outlined text-base">delete_outline</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="bg-[#111113] tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="font-anton text-base tracking-wide text-white truncate">Skinfold — Suprailiac</div>
+          <p class="text-[11px] text-[#988d9f] tabular-nums mt-0.5">Unit: cm • 0 entries</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" aria-label="Rename Skinfold" class="w-9 h-9 rounded-lg bg-[#18181b] border border-white/10 flex items-center justify-center text-[#cfc2d6]">
+            <span class="material-symbols-outlined text-base">edit</span>
+          </button>
+          <button type="button" aria-label="Hide Skinfold" class="w-9 h-9 rounded-lg bg-[#18181b] border border-white/10 flex items-center justify-center text-[#cfc2d6]">
+            <span class="material-symbols-outlined text-base">visibility_off</span>
+          </button>
+          <button type="button" aria-label="Delete Skinfold" class="w-9 h-9 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30 flex items-center justify-center text-[#ef4444]">
+            <span class="material-symbols-outlined text-base">delete_outline</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Hidden Custom Measurements (History Preserved) -->
+    <section aria-label="Hidden custom measurements" class="space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#988d9f]">Hidden (1)</h2>
+        <span class="text-[10px] text-[#64748b]">History preserved</span>
+      </div>
+
+      <article class="bg-[#111113]/70 tactical-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="font-anton text-base tracking-wide text-[#cfc2d6] truncate">Resting Heart Rate</div>
+          <p class="text-[11px] text-[#64748b] tabular-nums mt-0.5">Hidden • 12 historical entries kept</p>
+        </div>
+        <button type="button" class="h-9 px-3 rounded-lg bg-[#7E22CE]/20 border border-[#A855F7]/40 text-[#e4c6ff] text-xs font-semibold flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-sm">visibility</span>
+          <span>Restore</span>
+        </button>
+      </article>
+    </section>
+  </main>
+
+</body></html>

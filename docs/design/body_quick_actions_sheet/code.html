@@ -1,0 +1,109 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RepStack — Body Quick Actions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-stitch-css-vh="cece6cb87403aaa8===
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: &#39;Geist&#39;, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 100dvh);
+  }
+  .font-anton { font-family: &#39;Anton&#39;, sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+">
+  body {
+    background-color: #080808;
+    color: #eadfed;
+    font-family: 'Geist', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: max(884px, 884px);
+  }
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+  .tactical-border { border: 1px solid rgba(152, 141, 159, 0.16); }
+</style>
+</head>
+<body class="bg-[#080808] min-h-[884px] relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Dimmed Body Background -->
+  <div class="opacity-30 pointer-events-none select-none px-4 pt-4 space-y-3">
+    <div class="font-anton text-2xl text-white uppercase">Body</div>
+    <div class="h-24 rounded-2xl bg-[#111113] tactical-border"></div>
+    <div class="grid grid-cols-2 gap-2.5">
+      <div class="h-24 rounded-2xl bg-[#111113] tactical-border"></div>
+      <div class="h-24 rounded-2xl bg-[#111113] tactical-border"></div>
+    </div>
+  </div>
+
+  <!-- Scrim -->
+  <div class="fixed inset-0 bg-black/65 z-40"></div>
+
+  <!-- Quick Actions Bottom Sheet -->
+  <section role="dialog" aria-modal="true" aria-labelledby="body-quick-title" class="fixed bottom-0 inset-x-0 z-50 bg-[#121214] border-t border-white/15 rounded-t-3xl px-4 pt-3 pb-8 shadow-[0_-20px_50px_rgba(0,0,0,0.85)] space-y-3">
+    <div class="w-10 h-1 rounded-full bg-white/20 mx-auto"></div>
+
+    <div class="flex items-center justify-between px-1 pb-1">
+      <div>
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-[#22D3EE]">Quick Log</span>
+        <h1 id="body-quick-title" class="font-anton text-xl tracking-wide text-white uppercase">Record Body Data</h1>
+      </div>
+      <button type="button" aria-label="Close" class="w-9 h-9 rounded-xl bg-[#18181b] flex items-center justify-center text-[#988d9f]">
+        <span class="material-symbols-outlined text-lg">close</span>
+      </button>
+    </div>
+
+    <div class="space-y-2.5">
+      <!-- Log Weight (Fastest Primary) -->
+      <button type="button" class="w-full bg-[#7E22CE] border border-[#A855F7]/50 rounded-2xl p-4 flex items-center justify-between gap-3 text-left shadow-[0_0_24px_rgba(168,85,247,0.3)]">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-black/25 border border-white/20 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-white text-xl">monitor_weight</span>
+          </div>
+          <div>
+            <div class="font-anton text-lg tracking-wide text-white uppercase leading-tight">Log Weight</div>
+            <div class="text-[11px] text-white/80 tabular-nums">Last: 79.2 kg • Dec 15</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-white">arrow_forward</span>
+      </button>
+
+      <!-- Log Measurement -->
+      <button type="button" class="w-full bg-[#18181b] tactical-border rounded-2xl p-4 flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#22D3EE]/15 border border-[#22D3EE]/35 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[#22D3EE] text-xl">straighten</span>
+          </div>
+          <div>
+            <div class="font-anton text-lg tracking-wide text-white uppercase leading-tight">Log Measurement</div>
+            <div class="text-[11px] text-[#988d9f]">Pick any composition, tape, or custom metric</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[#988d9f]">arrow_forward</span>
+      </button>
+
+      <!-- Log Multiple Measurements -->
+      <button type="button" class="w-full bg-[#18181b] tactical-border rounded-2xl p-4 flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[#cfc2d6] text-xl">playlist_add</span>
+          </div>
+          <div>
+            <div class="font-anton text-lg tracking-wide text-white uppercase leading-tight">Log Multiple Measurements</div>
+            <div class="text-[11px] text-[#988d9f]">Record a full check-in session at once</div>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[#988d9f]">arrow_forward</span>
+      </button>
+    </div>
+  </section>
+
+</body></html>
