@@ -1,0 +1,144 @@
+import { and, eq, sql } from "drizzle-orm";
+
+import { readStarterCatalogue } from "@/features/exercises/catalogue";
+import { db } from "@/db/client";
+import { exercises, sets, workoutExercises, workouts } from "@/db/models";
+
+type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+// SQLite supplies randomness on every supported platform without a native dependency.
+function newId(tx: Transaction): string {
+  const row = tx.get<{ id: string }>(sql`select lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-8' || substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6))) as id`);
+  if (!row?.id) throw new Error("Could not generate an identifier.");
+  return row.id;
+}
+
+export function seedExercises() {
+  const catalogue = readStarterCatalogue();
+  db.transaction((tx) => {
+    for (const item of catalogue.exercises) {
+      tx.insert(exercises).values({ ...item, catalogueVersion: catalogue.version })
+        .onConflictDoUpdate({
+          target: exercises.id,
+          set: { name: item.name, muscle: item.muscle, equipment: item.equipment,
+            trackingType: item.trackingType, catalogueVersion: catalogue.version },
+          setWhere: sql`${exercises.catalogueVersion} < ${catalogue.version}`,
+        }).run();
+    }
+  });
+}
+
+export function getCatalogue() {
+  return db.select().from(exercises).orderBy(exercises.name).all();
+}
+
+export function getActiveWorkout() {
+  const workout = db.select().from(workouts).where(eq(workouts.status, "active")).get();
+  if (!workout) return null;
+  const entries = db.select({ entry: workoutExercises, exercise: exercises })
+    .from(workoutExercises).innerJoin(exercises, eq(workoutExercises.exerciseId, exercises.id))
+    .where(eq(workoutExercises.workoutId, workout.id)).orderBy(workoutExercises.position).all();
+  return {
+    ...workout,
+    entries: entries.map(({ entry, exercise }) => ({
+      ...entry, exercise,
+      sets: db.select().from(sets).where(eq(sets.workoutExerciseId, entry.id)).orderBy(sets.position).all(),
+    })),
+  };
+}
+
+function requireActive(tx: Transaction, workoutId: string) {
+  const workout = tx.select().from(workouts).where(and(eq(workouts.id, workoutId), eq(workouts.status, "active"))).get();
+  if (!workout) throw new Error("This workout is no longer active.");
+  return workout;
+}
+
+function requireEntry(tx: Transaction, workoutId: string, entryId: string) {
+  requireActive(tx, workoutId);
+  const entry = tx.select().from(workoutExercises)
+    .where(and(eq(workoutExercises.id, entryId), eq(workoutExercises.workoutId, workoutId))).get();
+  if (!entry) throw new Error("Exercise is no longer in this workout.");
+  return entry;
+}
+
+function touch(tx: Transaction, workoutId: string) {
+  tx.update(workouts).set({ updatedAt: Date.now() }).where(eq(workouts.id, workoutId)).run();
+}
+
+export function startWorkout() {
+  return db.transaction((tx) => {
+    const active = tx.select().from(workouts).where(eq(workouts.status, "active")).get();
+    if (active) return active.id;
+    const id = newId(tx);
+    const now = Date.now();
+    const date = new Date(now);
+    const name = `Workout · ${date.toLocaleDateString()}`;
+    tx.insert(workouts).values({ id, name, status: "active", startedAt: now, createdAt: now, updatedAt: now }).run();
+    return id;
+  }, { behavior: "immediate" });
+}
+
+export function addExercise(workoutId: string, exerciseId: string) {
+  db.transaction((tx) => {
+    requireActive(tx, workoutId);
+    const exercise = tx.select().from(exercises).where(eq(exercises.id, exerciseId)).get();
+    if (!exercise) throw new Error("Exercise was not found.");
+    const last = tx.select().from(workoutExercises).where(eq(workoutExercises.workoutId, workoutId))
+      .orderBy(sql`${workoutExercises.position} desc`).get();
+    const id = newId(tx);
+    const now = Date.now();
+    tx.insert(workoutExercises).values({ id, workoutId, exerciseId, position: (last?.position ?? -1) + 1, createdAt: now, updatedAt: now }).run();
+    tx.insert(sets).values({ id: newId(tx), workoutExerciseId: id, position: 0, createdAt: now, updatedAt: now }).run();
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function addSet(workoutId: string, entryId: string) {
+  db.transaction((tx) => {
+    requireEntry(tx, workoutId, entryId);
+    const last = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId))
+      .orderBy(sql`${sets.position} desc`).get();
+    const now = Date.now();
+    tx.insert(sets).values({ id: newId(tx), workoutExerciseId: entryId, position: (last?.position ?? -1) + 1,
+      weightKg: last?.weightKg ?? null, reps: last?.reps ?? null, createdAt: now, updatedAt: now }).run();
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function updateSet(workoutId: string, entryId: string, setId: string,
+  values: { weightKg: number | null; reps: number | null; completed: boolean }) {
+  db.transaction((tx) => {
+    requireEntry(tx, workoutId, entryId);
+    const result = tx.update(sets).set({ ...values, updatedAt: Date.now() })
+      .where(and(eq(sets.id, setId), eq(sets.workoutExerciseId, entryId))).run();
+    if (!result.changes) throw new Error("Set was not found.");
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function removeSet(workoutId: string, entryId: string, setId: string) {
+  db.transaction((tx) => {
+    requireEntry(tx, workoutId, entryId);
+    const result = tx.delete(sets).where(and(eq(sets.id, setId), eq(sets.workoutExerciseId, entryId))).run();
+    if (!result.changes) throw new Error("Set was not found.");
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function removeExercise(workoutId: string, entryId: string) {
+  db.transaction((tx) => {
+    requireEntry(tx, workoutId, entryId);
+    tx.delete(sets).where(eq(sets.workoutExerciseId, entryId)).run();
+    tx.delete(workoutExercises).where(eq(workoutExercises.id, entryId)).run();
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function finishWorkout(workoutId: string, discard: boolean) {
+  db.transaction((tx) => {
+    requireActive(tx, workoutId);
+    const now = Date.now();
+    tx.update(workouts).set({ status: discard ? "discarded" : "completed", endedAt: now, updatedAt: now })
+      .where(eq(workouts.id, workoutId)).run();
+  }, { behavior: "immediate" });
+}

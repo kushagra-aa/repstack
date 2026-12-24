@@ -2,8 +2,10 @@ import { DarkTheme, ThemeProvider } from "@react-navigation/native";
 import { Stack } from "expo-router";
 import { View } from "lucide-react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { useEffect, useState } from "react";
 
 import { Text } from "@/components/ui/Text";
+import { seedExercises } from "@/features/workouts/repositories/workout.repository";
 import useDrizzleMigrations from "@/hooks/useDrizzleMigrations";
 import "../global.css";
 
@@ -37,6 +39,23 @@ export default function RootLayout() {
       </View>
     );
   }
+
+  return <InitializedApp />;
+}
+
+function InitializedApp() {
+  const [ready, setReady] = useState(false);
+  const [seedError, setSeedError] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      seedExercises();
+      setReady(true);
+    } catch (cause) {
+      setSeedError(cause instanceof Error ? cause.message : "Could not initialize exercises.");
+    }
+  }, []);
+  if (seedError) return <Text>Catalogue initialization failed: {seedError}</Text>;
+  if (!ready) return <Text>Loading exercises...</Text>;
 
   return (
     <ThemeProvider value={navTheme}>

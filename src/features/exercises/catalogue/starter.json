@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "id": "2b670bf2-cb8a-5525-8da0-28bac3010eb9",
+      "name": "Barbell Bench Press",
+      "muscle": "Chest",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "345b32a4-3b3a-50eb-ab6a-5e1a17c9b92d",
+      "name": "Incline Dumbbell Press",
+      "muscle": "Chest",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "71d275f6-7db7-586c-9190-4e00dfb4a939",
+      "name": "Dumbbell Bench Press",
+      "muscle": "Chest",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "96d881fb-2859-5337-8145-2d9935c451a1",
+      "name": "Machine Chest Press",
+      "muscle": "Chest",
+      "equipment": "Machine",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "a0de9aec-75e5-5b08-a3b3-46413222c812",
+      "name": "Cable Fly",
+      "muscle": "Chest",
+      "equipment": "Cable",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "f408b055-dd78-5d5c-a81b-fa3f8cb92185",
+      "name": "Barbell Row",
+      "muscle": "Back",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "6f636b4c-d2cd-5a8e-94bd-6565fc04bc92",
+      "name": "Seated Cable Row",
+      "muscle": "Back",
+      "equipment": "Cable",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "7515994e-4c56-5a72-ba07-31fce75ffc8d",
+      "name": "Lat Pulldown",
+      "muscle": "Back",
+      "equipment": "Cable",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "0087781d-9ac1-543d-ad09-87fa978a461a",
+      "name": "Chest-Supported Dumbbell Row",
+      "muscle": "Back",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "934690b3-fe89-5444-81cc-4e132e07a54c",
+      "name": "Single-Arm Dumbbell Row",
+      "muscle": "Back",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "9d939c3d-d4a1-5da3-8dd5-7956c46e19de",
+      "name": "Back Squat",
+      "muscle": "Legs",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "7c76ce0c-6f1b-5d97-9d3a-358bfd3b15f2",
+      "name": "Front Squat",
+      "muscle": "Legs",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "ef524ebb-3395-5b95-a3a0-f3b52f26e693",
+      "name": "Leg Press",
+      "muscle": "Legs",
+      "equipment": "Machine",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "a2c38303-b4fd-5105-b965-0d28bdde6c52",
+      "name": "Leg Extension",
+      "muscle": "Legs",
+      "equipment": "Machine",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "baa866d3-0eb3-5c43-b5e8-5b7fc8aa6a12",
+      "name": "Seated Leg Curl",
+      "muscle": "Legs",
+      "equipment": "Machine",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "9749cd35-b294-5a9a-b1ec-f6e18b91d652",
+      "name": "Romanian Deadlift",
+      "muscle": "Legs",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "15cea596-4624-5169-bb63-e14efa4096b8",
+      "name": "Dumbbell Lunge",
+      "muscle": "Legs",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "2ea1541d-3697-530d-954c-77e98f0f3389",
+      "name": "Standing Calf Raise",
+      "muscle": "Legs",
+      "equipment": "Machine",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "06e6a2a9-8130-5e49-94a9-08cc92a6c21c",
+      "name": "Overhead Press",
+      "muscle": "Shoulders",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "0a3140e8-bf7c-58ac-b70a-94351d5c1464",
+      "name": "Dumbbell Shoulder Press",
+      "muscle": "Shoulders",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "d7472ac7-5fa3-56fa-ad9d-f733d27fc657",
+      "name": "Dumbbell Lateral Raise",
+      "muscle": "Shoulders",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "56ff7adb-d1f5-5855-9493-ad3c7df86efd",
+      "name": "Reverse Cable Fly",
+      "muscle": "Shoulders",
+      "equipment": "Cable",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "cbb0bb04-774a-5a95-ab68-a22bb9c3c478",
+      "name": "Dumbbell Curl",
+      "muscle": "Arms",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "dc95823d-682c-5ce2-a923-8bb84efa8fa8",
+      "name": "Barbell Curl",
+      "muscle": "Arms",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "b1e093ba-8b6c-5273-bc22-4e3ac679e184",
+      "name": "Cable Triceps Pushdown",
+      "muscle": "Arms",
+      "equipment": "Cable",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "71f551ef-156e-560d-a303-f4e0b71e07df",
+      "name": "Dumbbell Triceps Extension",
+      "muscle": "Arms",
+      "equipment": "Dumbbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "5dd978f5-0546-5a61-a1aa-75e5b17f4393",
+      "name": "Barbell Hip Thrust",
+      "muscle": "Glutes",
+      "equipment": "Barbell",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "f070d004-1564-5f24-a191-9c3c7ef7a35f",
+      "name": "Cable Kickback",
+      "muscle": "Glutes",
+      "equipment": "Cable",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "7d2ba0eb-e0a9-57d6-b9a9-2e76b510dde4",
+      "name": "Cable Crunch",
+      "muscle": "Core",
+      "equipment": "Cable",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "de4bae6c-4f3a-5040-b642-b883fbfed0c8",
+      "name": "Machine Crunch",
+      "muscle": "Core",
+      "equipment": "Machine",
+      "trackingType": "weight_reps"
+    }
+  ]
+}

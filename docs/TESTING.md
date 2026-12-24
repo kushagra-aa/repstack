@@ -6,7 +6,7 @@ Test data integrity and critical workout behavior before visual details. Offline
 
 ## Current state
 
-No automated test suite is configured. TypeScript and ESLint are the current static checks.
+Run `python3 -m unittest discover -s tests -v` for SQLite migration and catalogue checks. Run `pnpm exec tsc --noEmit` and `pnpm lint` for static checks. The SQLite tests use the Python standard library and do not exercise React Native repository code. ESLint has a known tooling incompatibility documented in PROJECT_STATUS.md.
 
 ## Target coverage
 

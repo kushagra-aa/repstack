@@ -2,7 +2,9 @@
 
 ## Current schema
 
-The current database is `repstack.db`. It contains one `measurements` table with an auto-increment integer ID, measurement type, numeric value, measured-at timestamp, and created-at timestamp. Drizzle migrations run during application startup.
+The database is `repstack.db`. It contains the existing `measurements` table with integer IDs and the P1 `exercises`, `workouts`, `workout_exercises` and `sets` tables with UUID text IDs. Drizzle migrations run during application startup. Workout timestamps use UTC epoch milliseconds; the existing measurement timestamps retain their original representation.
+
+The P1 migration is additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values.
 
 The current data is disposable development data. Because the app is not being used in production, P0 may recreate the current schema. Once P1 begins storing user data, migrations must preserve records and must not use destructive resets.
 

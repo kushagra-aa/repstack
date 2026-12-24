@@ -6,7 +6,13 @@ Enable fast, reliable workout creation, logging, completion, history, and correc
 
 ## Status
 
-Not implemented. This is the highest-priority P1 module.
+Active logging and recovery are implemented. Minimal finish/discard is available. History, summaries, editing and previous performance remain planned.
+
+## Active logging
+
+Home starts or resumes the single active workout. The picker searches the bundled catalogue and filters by muscle and equipment. Adding an exercise creates a blank set. Additional sets copy the last set's values and start incomplete. Weight is entered in kilograms and repetitions must be positive integers. Editing a completed set makes it incomplete until checked again. Changes are saved to SQLite as valid input is entered. Sets and exercises can be removed after confirmation.
+
+Finish records the end time when at least one set is complete. Incomplete sets are retained after confirmation. A workout with no completed sets can be discarded after confirmation. Restarting the app exposes Resume on Home.
 
 ## P1 scope
 

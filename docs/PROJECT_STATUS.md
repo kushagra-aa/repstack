@@ -10,7 +10,7 @@
 
 ## Current phase
 
-P0 — foundation and project upgrade, in progress.
+P1 — Gym Ready, in progress. P0 tooling issues remain open.
 
 ## Implemented
 
@@ -20,6 +20,7 @@ P0 — foundation and project upgrade, in progress.
 - Zod measurement validation.
 - NativeWind styling and basic dark visual direction.
 - TypeScript and ESLint configuration.
+- Bundled exercise catalogue and active workout logging, including start, resume, set editing, completion and minimal finish/discard.
 
 ## Verified
 
@@ -31,6 +32,8 @@ P0 — foundation and project upgrade, in progress.
 - Android ADB and the `Pixel_10a` emulator are working.
 - A local Android development APK builds successfully and launches on the emulator.
 - The existing Home and Measurements routes render on Android.
+- Workout creation, set entry, completion, addition, removal and force-stop/resume checked on the Pixel 10a emulator.
+- SQLite migration and catalogue checks pass with Python unittest.
 
 ## Planned for P0/P1
 
@@ -39,7 +42,7 @@ P0 — foundation and project upgrade, in progress.
 - Improved persistence error handling.
 - Test infrastructure.
 - Android local APK workflow and later EAS evaluation.
-- Workout, exercise, history, progression, settings, and Vault modules.
+- History, summaries, previous performance, progression, settings, and Vault modules.
 - Versioned JSON import/export.
 
 ## P0 completed so far
@@ -68,7 +71,7 @@ The generated Android package ID is currently `com.anonymous.repstack` and is pr
 - Debug text remains in the measurement form.
 - `expo-calendar` and Zustand appear unused.
 - The configured scheme appears to contain a typo (`respstack`).
-- No automated test suite exists; setup documentation is still incomplete.
+- Automated coverage is limited to SQLite migration and catalogue checks.
 
 ## Current priority
 

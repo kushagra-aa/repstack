@@ -1,0 +1,94 @@
+import { useCallback, useState } from "react";
+import { Alert, ScrollView, Text, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { SetRow } from "../components/SetRow";
+import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
+import * as repository from "../repositories/workout.repository";
+import { saveSet } from "../services/workout.service";
+
+export function ActiveWorkoutScreen() {
+  const router = useRouter();
+  const [workout, setWorkout] = useState<ReturnType<typeof repository.getActiveWorkout>>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const reload = useCallback(() => {
+    try { setWorkout(repository.getActiveWorkout()); setError(null); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load workout."); }
+  }, []);
+
+  useFocusEffect(useCallback(() => { reload(); }, [reload]));
+
+  function mutate(action: () => void) {
+    try {
+      action();
+      setWorkout(repository.getActiveWorkout());
+      setError(null);
+      return true;
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not save workout.");
+      return false;
+    }
+  }
+
+  function finish() {
+    if (!workout) return;
+    const allSets = workout.entries.flatMap((entry) => entry.sets);
+    const hasCompleted = allSets.some((set) => set.completed);
+    const incomplete = allSets.some((set) => !set.completed);
+    const discard = !hasCompleted;
+    const complete = () => {
+      if (mutate(() => repository.finishWorkout(workout.id, discard))) router.replace("/");
+    };
+    Alert.alert(
+      discard ? "Discard workout?" : "Finish workout?",
+      discard ? "There are no completed sets. This workout will be discarded." :
+        incomplete ? "Incomplete sets will be kept but excluded from completed totals." : "Save this workout as completed?",
+      [{ text: "Cancel", style: "cancel" }, { text: discard ? "Discard" : "Finish", style: discard ? "destructive" : "default", onPress: complete }],
+    );
+  }
+
+  function confirmRemove(title: string, message: string, action: () => void) {
+    Alert.alert(title, message, [{ text: "Cancel", style: "cancel" },
+      { text: "Remove", style: "destructive", onPress: () => { mutate(action); } }]);
+  }
+
+  return <SafeAreaView style={ui.screen}>
+    <View style={ui.header}>
+      <Action title="Minimize" secondary onPress={() => router.replace("/")} />
+      <View style={{ flex: 1 }}>
+        <Text style={[ui.text, { fontWeight: "700" }]} numberOfLines={1}>{workout?.name ?? "Workout"}</Text>
+        <Text style={ui.subtitle}>Active workout</Text>
+      </View>
+      <Action title="Finish" onPress={finish} disabled={!workout} />
+    </View>
+    <ErrorMessage message={error} />
+    {!workout ? <View style={ui.content}>
+      <Text style={ui.subtitle}>No active workout.</Text>
+      <Action title="Back to Home" onPress={() => router.replace("/")} />
+    </View> : <ScrollView contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
+      {workout.entries.length === 0 && <View style={[ui.card, { alignItems: "center", paddingVertical: 32 }]}>
+        <Text style={ui.title}>Ready to lift</Text>
+        <Text style={ui.subtitle}>Add your first exercise to start logging sets.</Text>
+      </View>}
+      {workout.entries.map((entry) => <View key={entry.id} style={ui.card}>
+        <View style={ui.row}>
+          <View style={{ flex: 1 }}>
+            <Text style={ui.title}>{entry.exercise.name}</Text>
+            <Text style={ui.subtitle}>{entry.exercise.equipment} · {entry.exercise.muscle}</Text>
+          </View>
+          <Action title="Remove" secondary onPress={() => confirmRemove("Remove exercise?",
+            "This removes the exercise and its sets from this workout.", () => repository.removeExercise(workout.id, entry.id))} />
+        </View>
+        <Text style={ui.subtitle}>Set · Weight (kg) · Reps · Complete</Text>
+        {entry.sets.map((set, index) => <SetRow key={set.id} record={set} index={index}
+          save={(values) => mutate(() => saveSet(workout.id, entry.id, set.id, values))}
+          remove={() => confirmRemove("Remove set?", "This set will be removed from the workout.",
+            () => repository.removeSet(workout.id, entry.id, set.id))} />)}
+        <Action title="+ Add set" secondary onPress={() => { mutate(() => repository.addSet(workout.id, entry.id)); }} />
+      </View>)}
+      <Action title="+ Add exercise" onPress={() => router.push("/exercise-picker")} />
+    </ScrollView>}
+  </SafeAreaView>;
+}

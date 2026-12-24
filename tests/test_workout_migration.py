@@ -1,0 +1,59 @@
+"""SQLite migration and bundled catalogue checks. Run with python3 -m unittest discover -s tests."""
+import json
+import sqlite3
+import unittest
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class WorkoutMigrationTest(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.db.execute("PRAGMA foreign_keys = ON")
+        self.db.executescript((ROOT / "drizzle/0000_wealthy_vance_astro.sql").read_text())
+        self.db.execute("INSERT INTO measurements (type, value, measured_at, created_at) VALUES ('weight', 80, 123, 456)")
+        self.db.commit()
+        self.db.executescript((ROOT / "drizzle/0001_slippery_fat_cobra.sql").read_text())
+        self.db.execute("INSERT INTO exercises VALUES ('e', 'Bench', 'Chest', 'Barbell', 'weight_reps', 1)")
+        self.db.execute("INSERT INTO workouts VALUES ('w', 'Workout', 'active', 1, NULL, 1, 1)")
+        self.db.execute("INSERT INTO workout_exercises VALUES ('we', 'w', 'e', 0, 1, 1)")
+
+    def tearDown(self):
+        self.db.close()
+
+    def test_preserves_measurements(self):
+        self.assertEqual(self.db.execute("SELECT type, value, measured_at, created_at FROM measurements").fetchall(),
+                         [("weight", 80, 123, 456)])
+
+    def test_one_active_workout(self):
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("INSERT INTO workouts VALUES ('w2', 'Other', 'active', 2, NULL, 2, 2)")
+
+    def test_set_constraints_and_foreign_keys(self):
+        for entry, weight, reps, completed in [
+            ("missing", 10, 5, 0), ("we", -1, 5, 0), ("we", 10, 0, 0), ("we", None, 5, 1)
+        ]:
+            with self.subTest(entry=entry, weight=weight, reps=reps, completed=completed):
+                with self.assertRaises(sqlite3.IntegrityError):
+                    self.db.execute("INSERT INTO sets VALUES ('s', ?, 0, ?, ?, ?, 1, 1)",
+                                    (entry, weight, reps, completed))
+        self.db.execute("INSERT INTO sets VALUES ('s', 'we', 0, 60.5, 10, 1, 1, 1)")
+        self.assertEqual(self.db.execute("SELECT weight_kg, reps, completed FROM sets").fetchone(), (60.5, 10, 1))
+
+    def test_catalogue_ids_and_metadata(self):
+        catalogue = json.loads((ROOT / "src/features/exercises/catalogue/starter.json").read_text())
+        self.assertGreater(catalogue["version"], 0)
+        ids = set()
+        for exercise in catalogue["exercises"]:
+            self.assertEqual(str(uuid.UUID(exercise["id"])), exercise["id"])
+            self.assertNotIn(exercise["id"], ids)
+            ids.add(exercise["id"])
+            self.assertTrue(all(exercise[key].strip() for key in ("name", "muscle", "equipment")))
+            self.assertEqual(exercise["trackingType"], "weight_reps")
+        self.assertTrue(ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

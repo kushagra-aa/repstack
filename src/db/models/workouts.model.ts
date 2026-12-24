@@ -1,0 +1,49 @@
+import { sql } from "drizzle-orm";
+import { check, index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+
+export const exercises = sqliteTable("exercises", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  muscle: text("muscle").notNull(),
+  equipment: text("equipment").notNull(),
+  trackingType: text("tracking_type", { enum: ["weight_reps"] }).notNull(),
+  catalogueVersion: integer("catalogue_version").notNull(),
+});
+
+export const workouts = sqliteTable("workouts", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  status: text("status", { enum: ["active", "completed", "discarded"] }).notNull(),
+  startedAt: integer("started_at").notNull(),
+  endedAt: integer("ended_at"),
+  createdAt: integer("created_at").notNull(),
+  updatedAt: integer("updated_at").notNull(),
+}, (t) => [
+  uniqueIndex("one_active_workout").on(t.status).where(sql`${t.status} = 'active'`),
+  check("workout_status", sql`${t.status} in ('active','completed','discarded')`),
+]);
+
+export const workoutExercises = sqliteTable("workout_exercises", {
+  id: text("id").primaryKey(),
+  workoutId: text("workout_id").notNull().references(() => workouts.id),
+  exerciseId: text("exercise_id").notNull().references(() => exercises.id),
+  position: integer("position").notNull(),
+  createdAt: integer("created_at").notNull(),
+  updatedAt: integer("updated_at").notNull(),
+}, (t) => [index("workout_exercises_workout_idx").on(t.workoutId), index("workout_exercises_exercise_idx").on(t.exerciseId)]);
+
+export const sets = sqliteTable("sets", {
+  id: text("id").primaryKey(),
+  workoutExerciseId: text("workout_exercise_id").notNull().references(() => workoutExercises.id),
+  position: integer("position").notNull(),
+  weightKg: real("weight_kg"),
+  reps: integer("reps"),
+  completed: integer("completed", { mode: "boolean" }).notNull().default(false),
+  createdAt: integer("created_at").notNull(),
+  updatedAt: integer("updated_at").notNull(),
+}, (t) => [
+  index("sets_workout_exercise_idx").on(t.workoutExerciseId),
+  check("sets_weight_nonnegative", sql`${t.weightKg} is null or ${t.weightKg} >= 0`),
+  check("sets_reps_positive", sql`${t.reps} is null or ${t.reps} > 0`),
+  check("sets_complete_values", sql`${t.completed} = 0 or (${t.weightKg} is not null and ${t.reps} is not null)`),
+]);
