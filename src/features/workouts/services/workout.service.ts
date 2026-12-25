@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { saveWorkoutHistory, type HistoryDraft } from "../repositories/history.repository";
 import { updateSet } from "../repositories/workout.repository";
 
 const setValues = z.object({
@@ -12,4 +13,22 @@ const setValues = z.object({
 export function saveSet(workoutId: string, entryId: string, setId: string,
   values: z.input<typeof setValues>) {
   updateSet(workoutId, entryId, setId, setValues.parse(values));
+}
+
+const historySchema = z.object({
+  name: z.string().trim().min(1, "Enter a workout name.").max(120),
+  startedAt: z.number().int().nonnegative(),
+  endedAt: z.number().int().nonnegative(),
+  entries: z.array(z.object({
+    id: z.string(), exerciseId: z.string(), name: z.string(),
+    sets: z.array(setValues.extend({ id: z.string() })),
+  })),
+}).refine((value) => value.endedAt >= value.startedAt, "End must be at or after start.")
+  .refine((value) => value.entries.some((entry) => entry.sets.some((set) => set.completed)),
+    "Keep at least one completed set.");
+
+export function saveHistory(id: string, draft: HistoryDraft) {
+  const result = historySchema.safeParse(draft);
+  if (!result.success) throw new Error(result.error.issues[0]?.message ?? "Check the workout values.");
+  saveWorkoutHistory(id, result.data);
 }

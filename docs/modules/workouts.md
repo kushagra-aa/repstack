@@ -6,13 +6,17 @@ Enable fast, reliable workout creation, logging, completion, history, and correc
 
 ## Status
 
-Active logging and recovery are implemented. Minimal finish/discard is available. History, summaries, editing and previous performance remain planned.
+Active logging, recovery, completion summaries, history, editing, soft deletion and previous performance are implemented.
 
 ## Active logging
 
-Home starts or resumes the single active workout. The picker searches the bundled catalogue and filters by muscle and equipment. Adding an exercise creates a blank set. Additional sets copy the last set's values and start incomplete. Weight is entered in kilograms and repetitions must be positive integers. Editing a completed set makes it incomplete until checked again. Changes are saved to SQLite as valid input is entered. Sets and exercises can be removed after confirmation.
+Home starts or resumes the single active workout. The picker searches the bundled catalogue and filters by muscle and equipment. Adding an exercise creates a set prefilled from the most recent completed performance when available. Additional sets use the corresponding previous set, falling back to the last current set. Previous values are displayed alongside each matching set. New sets start incomplete. Weight is entered in kilograms and repetitions must be positive integers. Editing a completed set makes it incomplete until checked again. Changes are saved to SQLite as valid input is entered. Sets and exercises can be removed after confirmation.
 
 Finish records the end time when at least one set is complete. Incomplete sets are retained after confirmation. A workout with no completed sets can be discarded after confirmation. Restarting the app exposes Resume on Home.
+
+## History
+
+The completion screen and workout details show duration, completed sets, repetitions and volume. Home links to newest-first history. Historical edits include the name, start/end times, exercises and sets. Edits are saved atomically after validation and require at least one completed set. Changing a completed set requires checking it again. Confirmed deletion marks the workout as deleted and excludes it from history and previous performance. Previous performance uses the latest non-deleted completed workout containing completed sets for the exercise.
 
 ## P1 scope
 

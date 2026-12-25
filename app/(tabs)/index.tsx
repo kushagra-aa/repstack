@@ -30,6 +30,7 @@ export default function HomeScreen() {
         <Text style={ui.subtitle}>{active ? active.name : "Log exercises and sets on your device."}</Text>
         <Action title={active ? "Resume workout" : "Start workout"} onPress={openWorkout} />
       </View>
+      <Action title="Workout history" secondary onPress={() => router.push("/workouts")} />
     </View>
   </View>;
 }

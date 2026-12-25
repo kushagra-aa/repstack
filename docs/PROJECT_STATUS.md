@@ -21,6 +21,7 @@ P1 — Gym Ready, in progress. P0 tooling issues remain open.
 - NativeWind styling and basic dark visual direction.
 - TypeScript and ESLint configuration.
 - Bundled exercise catalogue and active workout logging, including start, resume, set editing, completion and minimal finish/discard.
+- Workout history, summaries, historical editing, soft deletion and previous-performance prefill.
 
 ## Verified
 
@@ -34,6 +35,7 @@ P1 — Gym Ready, in progress. P0 tooling issues remain open.
 - The existing Home and Measurements routes render on Android.
 - Workout creation, set entry, completion, addition, removal and force-stop/resume checked on the Pixel 10a emulator.
 - SQLite migration and catalogue checks pass with Python unittest.
+- Pixel 10a checked completion summary, details, name editing, previous-performance prefill and soft deletion.
 
 ## Planned for P0/P1
 
@@ -42,7 +44,7 @@ P1 — Gym Ready, in progress. P0 tooling issues remain open.
 - Improved persistence error handling.
 - Test infrastructure.
 - Android local APK workflow and later EAS evaluation.
-- History, summaries, previous performance, progression, settings, and Vault modules.
+- Progression, settings, and Vault modules.
 - Versioned JSON import/export.
 
 ## P0 completed so far

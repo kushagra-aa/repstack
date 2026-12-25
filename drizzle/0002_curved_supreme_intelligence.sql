@@ -1,0 +1,1 @@
+ALTER TABLE `workouts` ADD `deleted_at` integer;

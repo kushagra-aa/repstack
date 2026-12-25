@@ -31,6 +31,16 @@ class WorkoutMigrationTest(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO workouts VALUES ('w2', 'Other', 'active', 2, NULL, 2, 2)")
 
+    def test_history_migration_preserves_existing_workout(self):
+        self.db.execute("INSERT INTO sets VALUES ('s', 'we', 0, 60.5, 10, 1, 1, 1)")
+        self.db.commit()
+        self.db.executescript((ROOT / "drizzle/0002_curved_supreme_intelligence.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT id, status, deleted_at FROM workouts").fetchone(),
+                         ("w", "active", None))
+        self.db.execute("UPDATE workouts SET status = 'completed', ended_at = 5, deleted_at = 6 WHERE id = 'w'")
+        self.assertEqual(self.db.execute("SELECT weight_kg, reps FROM sets WHERE id = 's'").fetchone(), (60.5, 10))
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
     def test_set_constraints_and_foreign_keys(self):
         for entry, weight, reps, completed in [
             ("missing", 10, 5, 0), ("we", -1, 5, 0), ("we", 10, 0, 0), ("we", None, 5, 1)

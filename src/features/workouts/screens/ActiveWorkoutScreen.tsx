@@ -7,6 +7,7 @@ import { SetRow } from "../components/SetRow";
 import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
 import * as repository from "../repositories/workout.repository";
 import { saveSet } from "../services/workout.service";
+import { formatDuration, formatVolume, workoutTotals } from "../services/workout.metrics";
 
 export function ActiveWorkoutScreen() {
   const router = useRouter();
@@ -38,13 +39,18 @@ export function ActiveWorkoutScreen() {
     const hasCompleted = allSets.some((set) => set.completed);
     const incomplete = allSets.some((set) => !set.completed);
     const discard = !hasCompleted;
+    const totals = workoutTotals(workout.startedAt, Date.now(), allSets);
     const complete = () => {
-      if (mutate(() => repository.finishWorkout(workout.id, discard))) router.replace("/");
+      if (mutate(() => repository.finishWorkout(workout.id, discard))) {
+        if (discard) router.replace("/");
+        else router.replace({ pathname: "/workout-complete", params: { id: workout.id } });
+      }
     };
     Alert.alert(
       discard ? "Discard workout?" : "Finish workout?",
       discard ? "There are no completed sets. This workout will be discarded." :
-        incomplete ? "Incomplete sets will be kept but excluded from completed totals." : "Save this workout as completed?",
+        `${formatDuration(totals.durationSeconds)} · ${totals.sets} sets · ${totals.reps} reps · ${formatVolume(totals.volume)} kg` +
+          (incomplete ? "\nIncomplete sets will be kept but excluded from totals." : ""),
       [{ text: "Cancel", style: "cancel" }, { text: discard ? "Discard" : "Finish", style: discard ? "destructive" : "default", onPress: complete }],
     );
   }
@@ -82,10 +88,15 @@ export function ActiveWorkoutScreen() {
             "This removes the exercise and its sets from this workout.", () => repository.removeExercise(workout.id, entry.id))} />
         </View>
         <Text style={ui.subtitle}>Set · Weight (kg) · Reps · Complete</Text>
-        {entry.sets.map((set, index) => <SetRow key={set.id} record={set} index={index}
+        {entry.sets.map((set, index) => <View key={set.id}>
+          {entry.previous?.sets[index] && <Text style={ui.subtitle}>
+            Previous · {entry.previous.sets[index].weightKg} kg × {entry.previous.sets[index].reps}
+          </Text>}
+          <SetRow record={set} index={index}
           save={(values) => mutate(() => saveSet(workout.id, entry.id, set.id, values))}
           remove={() => confirmRemove("Remove set?", "This set will be removed from the workout.",
-            () => repository.removeSet(workout.id, entry.id, set.id))} />)}
+            () => repository.removeSet(workout.id, entry.id, set.id))} />
+        </View>)}
         <Action title="+ Add set" secondary onPress={() => { mutate(() => repository.addSet(workout.id, entry.id)); }} />
       </View>)}
       <Action title="+ Add exercise" onPress={() => router.push("/exercise-picker")} />

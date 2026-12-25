@@ -3,11 +3,12 @@ import { and, eq, sql } from "drizzle-orm";
 import { readStarterCatalogue } from "@/features/exercises/catalogue";
 import { db } from "@/db/client";
 import { exercises, sets, workoutExercises, workouts } from "@/db/models";
+import { getPreviousSets } from "./previous.repository";
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 // SQLite supplies randomness on every supported platform without a native dependency.
-function newId(tx: Transaction): string {
+export function newId(tx: Transaction): string {
   const row = tx.get<{ id: string }>(sql`select lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-8' || substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6))) as id`);
   if (!row?.id) throw new Error("Could not generate an identifier.");
   return row.id;
@@ -41,7 +42,7 @@ export function getActiveWorkout() {
   return {
     ...workout,
     entries: entries.map(({ entry, exercise }) => ({
-      ...entry, exercise,
+      ...entry, exercise, previous: getPreviousSets(exercise.id),
       sets: db.select().from(sets).where(eq(sets.workoutExerciseId, entry.id)).orderBy(sets.position).all(),
     })),
   };
@@ -87,20 +88,24 @@ export function addExercise(workoutId: string, exerciseId: string) {
       .orderBy(sql`${workoutExercises.position} desc`).get();
     const id = newId(tx);
     const now = Date.now();
+    const previous = getPreviousSets(exerciseId)?.sets[0];
     tx.insert(workoutExercises).values({ id, workoutId, exerciseId, position: (last?.position ?? -1) + 1, createdAt: now, updatedAt: now }).run();
-    tx.insert(sets).values({ id: newId(tx), workoutExerciseId: id, position: 0, createdAt: now, updatedAt: now }).run();
+    tx.insert(sets).values({ id: newId(tx), workoutExerciseId: id, position: 0,
+      weightKg: previous?.weightKg ?? null, reps: previous?.reps ?? null, createdAt: now, updatedAt: now }).run();
     touch(tx, workoutId);
   }, { behavior: "immediate" });
 }
 
 export function addSet(workoutId: string, entryId: string) {
   db.transaction((tx) => {
-    requireEntry(tx, workoutId, entryId);
+    const entry = requireEntry(tx, workoutId, entryId);
     const last = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId))
       .orderBy(sql`${sets.position} desc`).get();
+    const count = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId)).all().length;
+    const previous = getPreviousSets(entry.exerciseId)?.sets[count];
     const now = Date.now();
     tx.insert(sets).values({ id: newId(tx), workoutExerciseId: entryId, position: (last?.position ?? -1) + 1,
-      weightKg: last?.weightKg ?? null, reps: last?.reps ?? null, createdAt: now, updatedAt: now }).run();
+      weightKg: previous?.weightKg ?? last?.weightKg ?? null, reps: previous?.reps ?? last?.reps ?? null, createdAt: now, updatedAt: now }).run();
     touch(tx, workoutId);
   }, { behavior: "immediate" });
 }

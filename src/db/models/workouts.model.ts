@@ -16,6 +16,7 @@ export const workouts = sqliteTable("workouts", {
   status: text("status", { enum: ["active", "completed", "discarded"] }).notNull(),
   startedAt: integer("started_at").notNull(),
   endedAt: integer("ended_at"),
+  deletedAt: integer("deleted_at"),
   createdAt: integer("created_at").notNull(),
   updatedAt: integer("updated_at").notNull(),
 }, (t) => [

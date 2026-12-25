@@ -6,7 +6,7 @@ Test data integrity and critical workout behavior before visual details. Offline
 
 ## Current state
 
-Run `python3 -m unittest discover -s tests -v` for SQLite migration and catalogue checks. Run `pnpm exec tsc --noEmit` and `pnpm lint` for static checks. The SQLite tests use the Python standard library and do not exercise React Native repository code. ESLint has a known tooling incompatibility documented in PROJECT_STATUS.md.
+Run `python3 -m unittest discover -s tests -v` for SQLite migration and catalogue checks. Run `node --test tests/test_workout_metrics.cjs` for workout calculations. Run `pnpm exec tsc --noEmit` and `pnpm lint` for static checks. The SQLite tests use the Python standard library and do not exercise React Native repository code. ESLint has a known tooling incompatibility documented in PROJECT_STATUS.md.
 
 ## Target coverage
 

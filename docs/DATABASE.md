@@ -4,9 +4,9 @@
 
 The database is `repstack.db`. It contains the existing `measurements` table with integer IDs and the P1 `exercises`, `workouts`, `workout_exercises` and `sets` tables with UUID text IDs. Drizzle migrations run during application startup. Workout timestamps use UTC epoch milliseconds; the existing measurement timestamps retain their original representation.
 
-The P1 migration is additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values.
+The P1 migrations are additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values. The nullable workout `deleted_at` field records soft deletion in UTC epoch milliseconds.
 
-The current data is disposable development data. Because the app is not being used in production, P0 may recreate the current schema. Once P1 begins storing user data, migrations must preserve records and must not use destructive resets.
+P1 migrations must preserve existing records and must not use destructive resets.
 
 ## Target entities
 
@@ -29,7 +29,7 @@ Measurements remain independent. Settings represent user preferences, not workou
 - Display conversion uses the device-local timezone.
 - SQLite is the durable source of truth.
 - Values use canonical units; display-unit conversion occurs at input and presentation boundaries.
-- Soft deletion is planned for user records after P1.
+- Completed workouts use a deletion timestamp for soft deletion.
 - Related writes use transactions.
 - Foreign keys, appropriate indexes, and non-null constraints are required in the final schema.
 
