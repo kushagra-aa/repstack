@@ -4,6 +4,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useEffect, useState } from "react";
 
 import { Text } from "@/components/ui/Text";
+import { AppDialogProvider } from "@/components/overlays/AppDialog";
 import { seedExercises } from "@/features/workouts/repositories/workout.repository";
 import useDrizzleMigrations from "@/hooks/useDrizzleMigrations";
 import "../global.css";
@@ -59,14 +60,14 @@ function InitializedApp() {
   return (
     <ThemeProvider value={navTheme}>
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <Stack
+        <AppDialogProvider><Stack
           screenOptions={{
             headerStyle: { backgroundColor: "#0D0D0D" },
             headerTintColor: "#F8F8F8",
             headerShadowVisible: false,
             headerShown: false,
           }}
-        />
+        /></AppDialogProvider>
       </GestureHandlerRootView>
     </ThemeProvider>
   );

@@ -36,3 +36,9 @@ Start an empty workout immediately, assign a default date-based name, add exerci
 
 Supersets, drop sets, rest timers, custom exercises, and advanced set relationships belong to P2.
 
+
+## Gym interaction updates
+
+Set rows provide labeled Complete and Done states. The weight keyboard advances to repetitions and the repetitions keyboard dismisses. Exercise cards collapse automatically when another exercise is added and can be expanded by tapping the heading. Add exercise remains visible at the bottom of the screen.
+
+Workout history uses RepStack date and time modals. Destructive and completion actions use the shared confirmation dialog. Set completion and adding sets or exercises provide optional haptic feedback.

@@ -1,12 +1,14 @@
+import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useRouter } from "expo-router";
 import { Tabs, type BottomTabBarProps } from "expo-router/js-tabs";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { House, Dumbbell, Plus, Ruler, Menu } from "lucide-react-native";
 
 import { startWorkout } from "@/features/workouts/repositories/workout.repository";
 import { colors } from "@/features/workouts/components/WorkoutUI";
 
 function Dock({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
+  const alert = useAppDialog();
   const router = useRouter();
   const items = [
     { name: "index", label: "Home", Icon: House },
@@ -18,7 +20,7 @@ function Dock({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
   function press(name: string) {
     if (name === "quick") {
       try { startWorkout(); router.push("/workout"); }
-      catch (cause) { Alert.alert("Could not open workout", cause instanceof Error ? cause.message : "Please try again."); }
+      catch (cause) { alert("Could not open workout", cause instanceof Error ? cause.message : "Please try again."); }
       return;
     }
     const route = state.routes.find((item) => item.name === name);

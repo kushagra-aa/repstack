@@ -20,3 +20,5 @@ Fix filtering, error propagation, validation, loading/error states, deletion, no
 
 Pre-P1 development data may be rewritten. After P1, measurement data must be preserved by migrations and included in portable JSON export.
 
+
+Measurement dates use the shared RepStack calendar modal.

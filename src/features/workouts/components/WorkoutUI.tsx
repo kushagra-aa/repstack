@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
+import type { ReactNode } from "react";
 
 export const colors = {
   background: "#0A0A0A", surface: "#161616", border: "#303034", text: "#F8F8F8",
@@ -18,12 +19,12 @@ export const ui = StyleSheet.create({
   error: { color: colors.danger, padding: 12 },
 });
 
-export function Action({ title, onPress, secondary = false, style, disabled = false }: {
-  title: string; onPress: () => void; secondary?: boolean; style?: ViewStyle; disabled?: boolean;
+export function Action({ title, onPress, secondary = false, style, disabled = false, icon }: {
+  title: string; onPress: () => void; icon?: ReactNode; secondary?: boolean; style?: ViewStyle; disabled?: boolean;
 }) {
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
     style={[styles.action, secondary && styles.secondary, disabled && { opacity: 0.5 }, style]}>
-    <Text style={[styles.label, secondary && { color: colors.text }]}>{title}</Text>
+    {icon}<Text style={[styles.label, secondary && { color: colors.text }]}>{title}</Text>
   </Pressable>;
 }
 
@@ -32,7 +33,7 @@ export function ErrorMessage({ message }: { message: string | null }) {
 }
 
 const styles = StyleSheet.create({
-  action: { minHeight: 48, borderRadius: 12, backgroundColor: "#7E22CE", alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  action: { minHeight: 48, borderRadius: 12, backgroundColor: "#7E22CE", alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8, paddingHorizontal: 16 },
   secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   label: { color: colors.text, fontWeight: "700", fontSize: 15 },
 });

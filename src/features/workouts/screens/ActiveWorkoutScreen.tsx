@@ -1,20 +1,39 @@
-import { useCallback, useState } from "react";
-import { Alert, ScrollView, Text, View } from "react-native";
+import { ChevronDown, ChevronRight, Plus } from "lucide-react-native";
+import { useAppDialog } from "@/components/overlays/AppDialog";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
 import { SetRow } from "../components/SetRow";
-import { Action, ErrorMessage, ui } from "../components/WorkoutUI";
+import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
 import * as repository from "../repositories/workout.repository";
 import { saveSet } from "../services/workout.service";
 import { formatDuration, workoutTotals } from "../services/workout.metrics";
 
 export function ActiveWorkoutScreen() {
+  const alert = useAppDialog();
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
   const [workout, setWorkout] = useState<ReturnType<typeof repository.getActiveWorkout>>(null);
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const known = useRef<string[]>([]);
+  function feedback() {
+    if (preferences.haptics) void import("expo-haptics").then((h) => h.selectionAsync()).catch(() => {});
+  }
+  useEffect(() => {
+    if (!workout) return;
+    const ids = workout.entries.map((entry) => entry.id);
+    if (ids.some((id) => !known.current.includes(id))) {
+      setCollapsed(new Set(ids.slice(0, -1)));
+      if (known.current.length) feedback();
+    }
+    known.current = ids;
+    // Track additions by ID so ordinary set edits preserve expansion.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workout]);
   const [error, setError] = useState<string | null>(null);
 
   const reload = useCallback(() => {
@@ -49,7 +68,7 @@ export function ActiveWorkoutScreen() {
         else router.replace({ pathname: "/workout-complete", params: { id: workout.id } });
       }
     };
-    Alert.alert(
+    alert(
       discard ? "Discard workout?" : "Finish workout?",
       discard ? "There are no completed sets. This workout will be discarded." :
         `${formatDuration(totals.durationSeconds)} · ${totals.sets} sets · ${totals.reps} reps · ${formatWeight(totals.volume, preferences.weightUnit)} ${preferences.weightUnit}` +
@@ -59,7 +78,7 @@ export function ActiveWorkoutScreen() {
   }
 
   function confirmRemove(title: string, message: string, action: () => void) {
-    Alert.alert(title, message, [{ text: "Cancel", style: "cancel" },
+    alert(title, message, [{ text: "Cancel", style: "cancel" },
       { text: "Remove", style: "destructive", onPress: () => { mutate(action); } }]);
   }
 
@@ -76,21 +95,27 @@ export function ActiveWorkoutScreen() {
     {!workout ? <View style={ui.content}>
       <Text style={ui.subtitle}>No active workout.</Text>
       <Action title="Back to Home" onPress={() => router.replace("/")} />
-    </View> : <ScrollView contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
+    </View> : <>
+    <ScrollView contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
       {workout.entries.length === 0 && <View style={[ui.card, { alignItems: "center", paddingVertical: 32 }]}>
         <Text style={ui.title}>Ready to lift</Text>
         <Text style={ui.subtitle}>Add your first exercise to start logging sets.</Text>
       </View>}
       {workout.entries.map((entry) => <View key={entry.id} style={ui.card}>
         <View style={ui.row}>
-          <View style={{ flex: 1 }}>
-            <Text style={ui.title}>{entry.exercise.name}</Text>
-            <Text style={ui.subtitle}>{entry.exercise.equipment} · {entry.exercise.muscle}</Text>
-          </View>
+          <Pressable accessibilityRole="button" accessibilityState={{ expanded: !collapsed.has(entry.id) }}
+            onPress={() => setCollapsed((old) => { const next = new Set(old); if (next.has(entry.id)) next.delete(entry.id); else next.add(entry.id); return next; })}
+            style={{ flex: 1, minHeight: 48, justifyContent: "center" }}>
+            <View style={ui.row}>
+              {collapsed.has(entry.id) ? <ChevronRight size={20} color={colors.muted} /> : <ChevronDown size={20} color={colors.muted} />}
+              <Text style={[ui.title, { flex: 1 }]}>{entry.exercise.name}</Text>
+            </View>
+            <Text style={ui.subtitle}>{entry.sets.filter((set) => set.completed).length}/{entry.sets.length} sets complete · {entry.exercise.equipment}</Text>
+          </Pressable>
           <Action title="Remove" secondary onPress={() => confirmRemove("Remove exercise?",
             "This removes the exercise and its sets from this workout.", () => repository.removeExercise(workout.id, entry.id))} />
         </View>
-        <Text style={ui.subtitle}>Set · Weight ({preferences.weightUnit}) · Reps · Complete</Text>
+        {!collapsed.has(entry.id) && <>
         {entry.sets.map((set, index) => <View key={set.id}>
           {entry.previous?.sets[index] && <Text style={ui.subtitle}>
             Previous · {formatWeight(entry.previous.sets[index].weightKg ?? 0, preferences.weightUnit)} {preferences.weightUnit} × {entry.previous.sets[index].reps}
@@ -106,9 +131,12 @@ export function ActiveWorkoutScreen() {
           remove={() => confirmRemove("Remove set?", "This set will be removed from the workout.",
             () => repository.removeSet(workout.id, entry.id, set.id))} />
         </View>)}
-        <Action title="+ Add set" secondary onPress={() => { mutate(() => repository.addSet(workout.id, entry.id)); }} />
+        <Action title="Add set" icon={<Plus size={18} color={colors.text} />} secondary onPress={() => { if (mutate(() => repository.addSet(workout.id, entry.id))) feedback(); }} />
+        </>}
       </View>)}
-      <Action title="+ Add exercise" onPress={() => router.push("/exercise-picker")} />
-    </ScrollView>}
+    </ScrollView>
+    <View style={{ padding: 16, borderTopWidth: 1, borderColor: "#303034" }}>
+      <Action title="Add exercise" icon={<Plus size={18} color={colors.text} />} onPress={() => { feedback(); router.push("/exercise-picker"); }} />
+    </View></>}
   </SafeAreaView>;
 }

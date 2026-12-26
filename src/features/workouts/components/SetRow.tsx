@@ -1,5 +1,7 @@
+import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useRef, useState } from "react";
-import { Alert, Pressable, Text, TextInput, View } from "react-native";
+import { Check, CheckCircle2, Trash2 } from "lucide-react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 
 import { canonicalWeight, displayWeight, type Preferences } from "@/features/settings/services/preferences";
 import { colors, ui } from "./WorkoutUI";
@@ -11,10 +13,12 @@ export function SetRow({ record, index, save, remove, unit = "kg" }: {
   record: SetRecord; index: number; save: (values: Values) => boolean; remove: () => void;
   unit?: Preferences["weightUnit"];
 }) {
+  const alert = useAppDialog();
   const [weight, setWeight] = useState(record.weightKg === null ? "" : Number(displayWeight(record.weightKg, unit).toFixed(3)).toString());
   const [reps, setReps] = useState(record.reps?.toString() ?? "");
   const draft = useRef({ weight, reps });
   const canonical = useRef(record.weightKg);
+  const repsInput = useRef<React.ElementRef<typeof TextInput>>(null);
 
   function values(completed: boolean): Values {
     const r = draft.current.reps;
@@ -35,27 +39,44 @@ export function SetRow({ record, index, save, remove, unit = "kg" }: {
   function toggle() {
     const next = values(!record.completed);
     if (next.completed && (next.weightKg === null || next.reps === null)) {
-      Alert.alert("Incomplete set", "Enter weight and repetitions first.");
+      alert("Incomplete set", "Enter weight and repetitions first.");
       return;
     }
     save(next);
   }
 
-  return <View style={[ui.row, { paddingVertical: 4, borderRadius: 10, backgroundColor: record.completed ? "#103126" : "transparent" }]}>
-    <Text style={[ui.text, { width: 28, textAlign: "center", fontWeight: "700" }]}>{index + 1}</Text>
-    <TextInput accessibilityLabel={`Set ${index + 1} weight in ${unit}`} keyboardType="decimal-pad"
-      style={[ui.input, { flex: 1, textAlign: "center", paddingHorizontal: 4 }]} value={weight}
-      placeholder={unit} placeholderTextColor={colors.muted} onChangeText={(v) => change("weight", v)} />
-    <TextInput accessibilityLabel={`Set ${index + 1} repetitions`} keyboardType="number-pad"
-      style={[ui.input, { flex: 1, textAlign: "center", paddingHorizontal: 4 }]} value={reps}
-      placeholder="Reps" placeholderTextColor={colors.muted} onChangeText={(v) => change("reps", v)} />
-    <Pressable accessibilityRole="checkbox" accessibilityLabel={`Complete set ${index + 1}`} accessibilityState={{ checked: record.completed }}
-      onPress={toggle} style={{ width: 46, height: 48, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: record.completed ? colors.green : colors.surface, alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ color: record.completed ? "#052E16" : colors.text, fontSize: 22 }}>{record.completed ? "✓" : "○"}</Text>
-    </Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel={`Remove set ${index + 1}`} onPress={remove}
-      style={{ width: 40, height: 48, alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ color: colors.muted, fontSize: 22 }}>−</Text>
-    </Pressable>
+  return <View style={{ borderWidth: 1, borderColor: record.completed ? "#216347" : colors.border,
+    borderRadius: 12, padding: 12, gap: 10, backgroundColor: record.completed ? "#103126" : "#121212" }}>
+    <View style={ui.row}>
+      <Text style={[ui.text, { fontWeight: "700", minWidth: 48 }]}>Set {index + 1}</Text>
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={ui.subtitle}>Weight ({unit})</Text>
+        <TextInput accessibilityLabel={`Set ${index + 1} weight in ${unit}`} keyboardType="decimal-pad"
+          returnKeyType="next" submitBehavior="submit" onSubmitEditing={() => repsInput.current?.focus()}
+          style={[ui.input, { textAlign: "center" }]} value={weight}
+          placeholder="0" placeholderTextColor={colors.muted} onChangeText={(v) => change("weight", v)} />
+      </View>
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={ui.subtitle}>Reps</Text>
+        <TextInput ref={repsInput} returnKeyType="done" submitBehavior="blurAndSubmit" accessibilityLabel={`Set ${index + 1} repetitions`} keyboardType="number-pad"
+          style={[ui.input, { textAlign: "center" }]} value={reps}
+          placeholder="0" placeholderTextColor={colors.muted} onChangeText={(v) => change("reps", v)} />
+      </View>
+    </View>
+    <View style={ui.row}>
+      <Pressable accessibilityRole="checkbox" accessibilityLabel={`Complete set ${index + 1}`} accessibilityState={{ checked: record.completed }}
+        onPress={toggle} style={[ui.row, { flex: 1, minHeight: 46, justifyContent: "center", borderRadius: 10,
+          backgroundColor: record.completed ? "#145638" : "#29232F", borderWidth: 1,
+          borderColor: record.completed ? colors.green : "#59377A" }]}>
+        {record.completed ? <CheckCircle2 size={20} color={colors.green} /> : <Check size={20} color={colors.accent} />}
+        <Text style={[ui.text, { fontWeight: "700", color: record.completed ? colors.green : colors.text }]}>
+          {record.completed ? "Completed" : "Complete set"}
+        </Text>
+      </Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Remove set ${index + 1}`} onPress={remove}
+        style={{ width: 46, height: 46, borderRadius: 10, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" }}>
+        <Trash2 size={19} color={colors.muted} />
+      </Pressable>
+    </View>
   </View>;
 }

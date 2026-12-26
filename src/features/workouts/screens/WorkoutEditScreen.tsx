@@ -1,5 +1,6 @@
+import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useRef, useState } from "react";
-import { Alert, FlatList, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { FlatList, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useLocalSearchParams, useRouter, usePreventRemove } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -12,6 +13,7 @@ import { getCatalogue } from "../repositories/workout.repository";
 import { saveHistory } from "../services/workout.service";
 
 export function WorkoutEditScreen() {
+  const alert = useAppDialog();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { preferences } = usePreferences();
@@ -34,7 +36,7 @@ export function WorkoutEditScreen() {
   const [catalogue, setCatalogue] = useState<ReturnType<typeof getCatalogue>>([]);
 
   usePreventRemove(dirty, ({ repeat }) => {
-    Alert.alert("Discard edits?", "Your unsaved changes will be lost.", [
+    alert("Discard edits?", "Your unsaved changes will be lost.", [
       { text: "Cancel", style: "cancel" },
       { text: "Discard", style: "destructive", onPress: () => {
         setDirty(false);
@@ -49,7 +51,7 @@ export function WorkoutEditScreen() {
     if (draft) change({ ...draft, entries: draft.entries.map((entry) => entry.id === entryId ? update(entry) : entry) });
   }
   function removeEntry(entryId: string) {
-    Alert.alert("Remove exercise?", "Its sets will also be removed when you save.", [
+    alert("Remove exercise?", "Its sets will also be removed when you save.", [
       { text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: () => {
         if (draft) change({ ...draft, entries: draft.entries.filter((entry) => entry.id !== entryId) });
       } },
@@ -97,7 +99,7 @@ export function WorkoutEditScreen() {
             updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.map((item) => item.id === set.id ? { ...item, ...values } : item) }));
             return true;
           }}
-          remove={() => Alert.alert("Remove set?", "This set will be removed when you save.", [
+          remove={() => alert("Remove set?", "This set will be removed when you save.", [
             { text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: () =>
               updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.filter((item) => item.id !== set.id) })) },
           ])} />)}

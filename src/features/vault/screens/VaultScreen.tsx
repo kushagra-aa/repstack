@@ -1,5 +1,6 @@
+import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useState } from "react";
-import { Alert, ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -9,6 +10,7 @@ import { pickImport, shareExport } from "../services/vault.files";
 import { importPortableData } from "../services/vault.repository";
 
 export function VaultScreen() {
+  const alert = useAppDialog();
   const router = useRouter();
   const [preview, setPreview] = useState<PortableData | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,7 +31,7 @@ export function VaultScreen() {
         setError(null); setPreview(null);
       } catch (cause) { setError(cause instanceof Error ? cause.message : "Import failed."); }
     };
-    if (mode === "replace") Alert.alert("Replace local data?",
+    if (mode === "replace") alert("Replace local data?",
       "This permanently replaces local workout history and measurements with the selected file. Finish or discard any active workout first.",
       [{ text: "Cancel", style: "cancel" }, { text: "Replace", style: "destructive", onPress: apply }]);
     else apply();

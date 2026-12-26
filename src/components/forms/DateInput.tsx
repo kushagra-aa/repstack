@@ -1,40 +1,14 @@
-import DateTimePicker from "@react-native-community/datetimepicker";
-import { ReactNode, useState } from "react";
+import { useState, type ReactNode } from "react";
+import { Pressable, Text } from "react-native";
 
-import { Button } from "../ui/Button";
+import { DateTimeModal } from "@/components/overlays/DateTimeModal";
 
-export function DateInput({
-  value,
-  onChange,
-  trigger,
-}: {
-  value: Date;
-  onChange: (date: Date) => void;
-  trigger?: (onPress: () => void) => ReactNode;
+export function DateInput({ value, onChange, trigger }: {
+  value: Date; onChange: (date: Date) => void; trigger?: (onPress: () => void) => ReactNode;
 }) {
   const [show, setShow] = useState(false);
-
-  return (
-    <>
-      {trigger ? (
-        trigger(() => setShow((s) => !s))
-      ) : (
-        <Button title="Select Date" onPress={() => setShow((s) => !s)} />
-      )}
-      {show && (
-        <DateTimePicker
-          value={value}
-          mode="date"
-          display="default"
-          onChange={(_, date) => {
-            setShow(false);
-            if (date) onChange(date);
-          }}
-          //   collapsable
-          accentColor="#5AD589"
-          onBlur={() => setShow(false)}
-        />
-      )}
-    </>
-  );
+  const open = () => setShow(true);
+  return <>{trigger ? trigger(open) : <Pressable onPress={open}><Text>Select date</Text></Pressable>}
+    {show && <DateTimeModal value={value} mode="date" onCancel={() => setShow(false)}
+      onConfirm={(date) => { setShow(false); onChange(date); }} />}</>;
 }

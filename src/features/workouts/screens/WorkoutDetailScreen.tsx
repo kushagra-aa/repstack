@@ -1,5 +1,6 @@
+import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useCallback, useState } from "react";
-import { Alert, ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -10,6 +11,7 @@ import { WorkoutSummary } from "../components/WorkoutSummary";
 import { deleteWorkout, getWorkoutDetail } from "../repositories/history.repository";
 
 export function WorkoutDetailScreen() {
+  const alert = useAppDialog();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
@@ -21,7 +23,7 @@ export function WorkoutDetailScreen() {
   }, [id]));
 
   function remove() {
-    Alert.alert("Delete workout?", "This workout will be removed from history.", [
+    alert("Delete workout?", "This workout will be removed from history.", [
       { text: "Cancel", style: "cancel" },
       { text: "Delete", style: "destructive", onPress: () => {
         try { deleteWorkout(id); router.replace("/workouts"); }

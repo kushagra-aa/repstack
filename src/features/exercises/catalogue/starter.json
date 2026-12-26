@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "exercises": [
     {
       "id": "2b670bf2-cb8a-5525-8da0-28bac3010eb9",
@@ -208,6 +208,13 @@
       "id": "de4bae6c-4f3a-5040-b642-b883fbfed0c8",
       "name": "Machine Crunch",
       "muscle": "Core",
+      "equipment": "Machine",
+      "trackingType": "weight_reps"
+    },
+    {
+      "id": "48cee27e-dcff-4cb7-95b4-ce5d3041b663",
+      "name": "Seated Calf Raise",
+      "muscle": "Legs",
       "equipment": "Machine",
       "trackingType": "weight_reps"
     }
