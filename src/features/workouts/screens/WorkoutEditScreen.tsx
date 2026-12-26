@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { Alert, FlatList, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useNavigation, usePreventRemove } from "@react-navigation/native";
+import { useLocalSearchParams, useRouter, usePreventRemove } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
@@ -16,7 +15,6 @@ export function WorkoutEditScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { preferences } = usePreferences();
-  const navigation = useNavigation();
   const counter = useRef(0);
   const [initial] = useState(() => {
     try {
@@ -35,12 +33,12 @@ export function WorkoutEditScreen() {
   const [search, setSearch] = useState("");
   const [catalogue, setCatalogue] = useState<ReturnType<typeof getCatalogue>>([]);
 
-  usePreventRemove(dirty, ({ data }) => {
+  usePreventRemove(dirty, ({ repeat }) => {
     Alert.alert("Discard edits?", "Your unsaved changes will be lost.", [
       { text: "Cancel", style: "cancel" },
       { text: "Discard", style: "destructive", onPress: () => {
         setDirty(false);
-        setTimeout(() => navigation.dispatch(data.action), 0);
+        repeat();
       } },
     ]);
   });

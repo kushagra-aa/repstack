@@ -15,7 +15,7 @@ pnpm exec tsc --noEmit
 pnpm lint
 ```
 
-The Python tests cover migrations and catalogue data. The Node Vault tests use `node:sqlite` and a test adapter for the Expo SQLite driver to exercise the actual repository. Use a Node version with the built-in SQLite module. ESLint currently fails to load; see PROJECT_STATUS.md.
+The Python tests cover migrations and catalogue data. The Node Vault tests use `node:sqlite` and a test adapter for the Expo SQLite driver to exercise the actual repository. Use a Node version with the built-in SQLite module. ESLint uses the SDK 58 compatible TypeScript ESLint toolchain.
 
 ## Target coverage
 

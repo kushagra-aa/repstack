@@ -4,13 +4,13 @@
 
 | Technology | Current version/configuration | Responsibility |
 |---|---|---|
-| Expo | SDK 54 (`expo` ~54.0.32) | Application runtime and native tooling |
-| React Native | 0.81.5 | Mobile UI/runtime |
-| React | 19.1.0 | UI composition |
-| Expo Router | ~6.0.22 | File-based navigation |
-| TypeScript | ~5.9.2 | Static typing |
-| Expo SQLite | ~16.0.10 | Local SQLite database |
-| Expo document picker, file system, sharing, haptics | SDK 54 compatible versions | Vault file handling and set feedback |
+| Expo | SDK 58 (`expo` ~58.1.5) | Application runtime and native tooling |
+| React Native | 0.88.2 | Mobile UI/runtime |
+| React | 19.3.0 | UI composition |
+| Expo Router | 58.1.2 | File-based navigation |
+| TypeScript | ~6.0.3 | Static typing |
+| Expo SQLite | 58.0.20 | Local SQLite database |
+| Expo document picker, file system, sharing, haptics, splash screen | SDK 58 compatible versions | Vault file handling and set feedback |
 | Drizzle ORM | 0.45.1 | Typed database access and migrations |
 | Zod | 4.3.5 | Boundary/form validation |
 | NativeWind | 4.2.1 | Tailwind-style React Native styling |

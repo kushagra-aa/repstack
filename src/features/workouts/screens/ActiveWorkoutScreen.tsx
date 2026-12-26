@@ -6,7 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
 import { SetRow } from "../components/SetRow";
-import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
+import { Action, ErrorMessage, ui } from "../components/WorkoutUI";
 import * as repository from "../repositories/workout.repository";
 import { saveSet } from "../services/workout.service";
 import { formatDuration, workoutTotals } from "../services/workout.metrics";

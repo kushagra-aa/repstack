@@ -1,12 +1,12 @@
-import { Tabs, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
+import { Tabs, type BottomTabBarProps } from "expo-router/js-tabs";
 import { Alert, Pressable, Text, View } from "react-native";
 import { House, Dumbbell, Plus, Ruler, Menu } from "lucide-react-native";
-import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 
 import { startWorkout } from "@/features/workouts/repositories/workout.repository";
 import { colors } from "@/features/workouts/components/WorkoutUI";
 
-function Dock({ state, navigation, insets }: BottomTabBarProps) {
+function Dock({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
   const router = useRouter();
   const items = [
     { name: "index", label: "Home", Icon: House },
@@ -24,8 +24,8 @@ function Dock({ state, navigation, insets }: BottomTabBarProps) {
     const route = state.routes.find((item) => item.name === name);
     if (!route) return;
     const selected = state.routes[state.index].key === route.key;
-    const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-    if (!selected && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+    const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+    if (!selected && !event.defaultPrevented) navigateToTab(route.key);
   }
   return <View style={{ backgroundColor: colors.background, paddingHorizontal: 10, paddingTop: 6, paddingBottom: Math.max(6, insets.bottom) }}>
     <View style={{ flexDirection: "row", backgroundColor: colors.surface, borderRadius: 22, borderWidth: 1, borderColor: colors.border, paddingVertical: 4 }}>

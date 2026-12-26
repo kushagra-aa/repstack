@@ -15,7 +15,7 @@ pnpm lint
 pnpm run db:generate
 ```
 
-TypeScript passes. ESLint currently fails to load with the installed TypeScript ESLint integration. The local Expo CLI and standalone Android build workflow are available.
+TypeScript and ESLint run with the SDK 58 toolchain. Lint may report import-order warnings. The local Expo CLI and standalone Android build workflow are available.
 
 ## Prerequisites
 
@@ -49,3 +49,13 @@ The current application ID is `com.anonymous.repstack` and the release build use
 For an existing installation signed with the same key, `adb install -r app/build/outputs/apk/release/app-release.apk` preserves app data. Android rejects an incompatible signature. Do not uninstall an existing app to work around a signature mismatch without backing up its data.
 
 Verify with the emulator network disabled, including start, resume after force-stop, finish, history editing, settings, Vault import/export and progression.
+
+## Expo SDK 58
+
+Use Node 22.13+, 24.3+, or 26+ as required by React Native 0.88, and pnpm. Start Metro for Expo Go with `pnpm exec expo start --go`. For native development, use `pnpm exec expo run:android`. The standalone build instructions above also apply.
+
+The SDK 58 Android project was compared with an isolated Expo prebuild template. Its application ID and debug signing key were retained. Do not regenerate the native project over an existing signing key without a backup. The splash screen is configured through the `expo-splash-screen` plugin.
+
+The SDK 54 to 58 upgrade was checked through SDK 55, 56 and 57 checkpoints. SDK 56 was intermediate only because of its documented Hermes memory regression. SDK 58 passed Expo Doctor and the Android release and debug builds. Pixel 10a recovery was checked using an existing SDK 54 database installed over with `adb install -r`.
+
+The release APK is universal. The verification debug APK was built for arm64 with `./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a`. A full debug build can omit that flag.

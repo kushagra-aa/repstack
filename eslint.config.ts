@@ -29,6 +29,16 @@ export default [
   // TypeScript rules
   ...tseslint.configs.recommended,
 
+  // Node test helpers use CommonJS.
+  {
+    files: ["**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: { require: "readonly", module: "readonly", process: "readonly", __dirname: "readonly" },
+    },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+
   // React / RN config
   {
     files: ["**/*.ts", "**/*.tsx"],

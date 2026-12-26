@@ -1,5 +1,4 @@
-import { DarkTheme, ThemeProvider } from "@react-navigation/native";
-import { Stack } from "expo-router";
+import { Stack, DarkTheme, ThemeProvider } from "expo-router";
 import { View } from "lucide-react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useEffect, useState } from "react";

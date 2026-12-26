@@ -18,6 +18,11 @@ P1 — Gym Ready is implemented for local Android testing. Public distribution a
 ## Verified
 
 - TypeScript, Python migration/catalogue checks and Node workout, progress and Vault tests pass.
+- Expo SDK 58 dependency validation passes all 20 Expo Doctor checks.
+- SDK 58 Android debug and standalone release APKs build successfully.
+- Pixel 10a verified offline startup, recovery of an SDK 54 active workout, completion, historical editing, Progress, Settings and Vault export/empty merge.
+- Feature tables were compared against the SDK 54 database backup after upgrade. All rows matched, with no foreign-key violations and a successful SQLite integrity check.
+- Metro served an SDK 58 Android Expo Go manifest and built the development bundle. Physical-phone Expo Go verification remains pending.
 - Vault tests exercise SQLite transactions, round trips, duplicate handling and rollback.
 - Pixel 10a development build checked workout logging, recovery, history editing, previous performance and soft deletion.
 - Standalone Android release APK built and installed. Offline workout logging, force-stop recovery and completion verified.
@@ -25,10 +30,10 @@ P1 — Gym Ready is implemented for local Android testing. Public distribution a
 
 ## Open issues
 
-- ESLint 10 fails to load with the installed TypeScript ESLint integration. Lint has not checked source files in the current configuration.
+- ESLint now runs with the SDK 58 compatible tooling. Existing import-order warnings remain.
 - The test APK uses local debug signing and provisional ID `com.anonymous.repstack`. Choose production identity and signing before distribution.
 - Legacy measurement filtering, error handling, loading state, delete UI and form cleanup remain deferred.
-- Android development logs previously reported a deprecated SafeAreaView warning. Its origin remains unconfirmed.
+- Android release logs report deprecated SafeAreaView and ImageBackground warnings. Their origins remain unconfirmed.
 - The configured development URL scheme is `respstack`; changing it requires a separate compatibility decision.
 
 ## Release artifacts
