@@ -1,0 +1,61 @@
+import { z } from "zod";
+
+import { MEASUREMENT_TYPES } from "@/constants/measurements";
+import { preferencesSchema } from "@/features/settings/services/preferences";
+
+const id = z.string().uuid();
+const instant = z.string().datetime().refine((value) => Number.isFinite(Date.parse(value)), "Invalid timestamp.");
+const measurementInstant = instant.refine((value) => Date.parse(value) % 1000 === 0,
+  "Measurement timestamps must use whole seconds.");
+const setSchema = z.object({
+  id, weightKg: z.number().finite().nonnegative().nullable(),
+  reps: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).nullable(), completed: z.boolean(),
+  createdAt: instant, updatedAt: instant,
+}).refine((set) => !set.completed || (set.weightKg !== null && set.reps !== null), "Completed sets need weight and reps.");
+
+const portableSchema = z.object({
+  format: z.literal("repstack"),
+  version: z.literal(1),
+  exportedAt: instant,
+  exercises: z.array(z.object({ id, name: z.string().trim().min(1), muscle: z.string().trim().min(1),
+    equipment: z.string().trim().min(1), trackingType: z.literal("weight_reps"), catalogueVersion: z.number().int().positive() })),
+  workouts: z.array(z.object({
+    id, name: z.string().trim().min(1).max(120), startedAt: instant, endedAt: instant, createdAt: instant, updatedAt: instant,
+    entries: z.array(z.object({ id, exerciseId: id, createdAt: instant, updatedAt: instant, sets: z.array(setSchema) })),
+  }).refine((workout) => Date.parse(workout.endedAt) >= Date.parse(workout.startedAt), "Workout ends before it starts.")
+    .refine((workout) => workout.entries.some((entry) => entry.sets.some((set) => set.completed)), "Workout needs a completed set.")),
+  measurements: z.array(z.object({
+    id, type: z.enum(MEASUREMENT_TYPES), value: z.number().finite().positive(), measuredAt: measurementInstant, createdAt: measurementInstant,
+  })),
+  settings: preferencesSchema.optional(),
+}).superRefine((data, ctx) => {
+  const unique = (ids: string[], path: string) => {
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", path: [path], message: `Duplicate IDs in ${path}.` });
+  };
+  unique(data.exercises.map((item) => item.id), "exercises");
+  unique(data.workouts.map((item) => item.id), "workouts");
+  unique(data.measurements.map((item) => item.id), "measurements");
+  const entries = data.workouts.flatMap((workout) => workout.entries);
+  unique(entries.map((entry) => entry.id), "entries");
+  unique(entries.flatMap((entry) => entry.sets.map((set) => set.id)), "sets");
+  const exerciseIds = new Set(data.exercises.map((exercise) => exercise.id));
+  if (entries.some((entry) => !exerciseIds.has(entry.exerciseId))) {
+    ctx.addIssue({ code: "custom", path: ["workouts"], message: "A workout references a missing exercise." });
+  }
+});
+
+export type PortableData = z.infer<typeof portableSchema>;
+
+export function parsePortableData(input: unknown): PortableData {
+  const result = portableSchema.safeParse(input);
+  if (!result.success) throw new Error(result.error.issues[0]?.message ?? "Invalid RepStack file.");
+  return result.data;
+}
+
+// Legacy chest and waist measurements are entered in inches. The portable format uses centimetres.
+export function portableMeasurementValue(type: (typeof MEASUREMENT_TYPES)[number], value: number) {
+  return type === "chest" || type === "waist" ? value * 2.54 : value;
+}
+export function localMeasurementValue(type: (typeof MEASUREMENT_TYPES)[number], value: number) {
+  return type === "chest" || type === "waist" ? value / 2.54 : value;
+}

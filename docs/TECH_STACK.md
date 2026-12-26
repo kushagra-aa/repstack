@@ -10,6 +10,7 @@
 | Expo Router | ~6.0.22 | File-based navigation |
 | TypeScript | ~5.9.2 | Static typing |
 | Expo SQLite | ~16.0.10 | Local SQLite database |
+| Expo document picker, file system, sharing, haptics | SDK 54 compatible versions | Vault file handling and set feedback |
 | Drizzle ORM | 0.45.1 | Typed database access and migrations |
 | Zod | 4.3.5 | Boundary/form validation |
 | NativeWind | 4.2.1 | Tailwind-style React Native styling |
@@ -23,7 +24,7 @@ Keep Expo, React Native, TypeScript, Expo Router, SQLite, Drizzle, Zod, NativeWi
 
 ## Planned or conditional dependencies
 
-File-system access, document picking/sharing, haptics, testing libraries, and local notifications should be added only when the corresponding approved feature requires them. A graphing library is deferred until P3 reporting requirements are finalized.
+File-system access, document picking/sharing and haptics are installed for P1. Additional testing libraries and local notifications should be added only when an approved feature requires them. A graphing library is deferred until P3 reporting requirements are finalized.
 
 ## Compatibility constraints
 

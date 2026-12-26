@@ -6,7 +6,16 @@ Test data integrity and critical workout behavior before visual details. Offline
 
 ## Current state
 
-Run `python3 -m unittest discover -s tests -v` for SQLite migration and catalogue checks. Run `node --test tests/test_workout_metrics.cjs` for workout calculations. Run `pnpm exec tsc --noEmit` and `pnpm lint` for static checks. The SQLite tests use the Python standard library and do not exercise React Native repository code. ESLint has a known tooling incompatibility documented in PROJECT_STATUS.md.
+Run the following checks from the repository root.
+
+```bash
+python3 -B -m unittest discover -s tests -v
+node --test tests/test_workout_metrics.cjs tests/test_progress.cjs tests/test_vault.cjs
+pnpm exec tsc --noEmit
+pnpm lint
+```
+
+The Python tests cover migrations and catalogue data. The Node Vault tests use `node:sqlite` and a test adapter for the Expo SQLite driver to exercise the actual repository. Use a Node version with the built-in SQLite module. ESLint currently fails to load; see PROJECT_STATUS.md.
 
 ## Target coverage
 

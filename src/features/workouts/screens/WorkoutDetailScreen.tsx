@@ -3,6 +3,8 @@ import { Alert, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { usePreferences } from "@/features/settings/hooks/usePreferences";
+import { formatWeight } from "@/features/settings/services/preferences";
 import { Action, ErrorMessage, ui } from "../components/WorkoutUI";
 import { WorkoutSummary } from "../components/WorkoutSummary";
 import { deleteWorkout, getWorkoutDetail } from "../repositories/history.repository";
@@ -10,6 +12,7 @@ import { deleteWorkout, getWorkoutDetail } from "../repositories/history.reposit
 export function WorkoutDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const { preferences, error: settingsError } = usePreferences();
   const [workout, setWorkout] = useState<ReturnType<typeof getWorkoutDetail>>(null);
   const [error, setError] = useState<string | null>(null);
   useFocusEffect(useCallback(() => {
@@ -31,7 +34,7 @@ export function WorkoutDetailScreen() {
       <Text style={[ui.title, { flex: 1 }]}>Workout details</Text>
       <Action title="Back" secondary onPress={() => router.back()} />
     </View>
-    <ErrorMessage message={error} />
+    <ErrorMessage message={error ?? settingsError} />
     <ScrollView contentContainerStyle={ui.content}>
       {!workout ? <Text style={ui.subtitle}>Workout unavailable.</Text> : <>
         <Text style={ui.title}>{workout.name}</Text>
@@ -40,7 +43,7 @@ export function WorkoutDetailScreen() {
         {workout.entries.map((entry) => <View key={entry.id} style={ui.card}>
           <Text style={ui.title}>{entry.exercise.name}</Text>
           {entry.sets.map((set, index) => <Text key={set.id} style={ui.text}>
-            Set {index + 1} · {set.weightKg ?? "—"} kg × {set.reps ?? "—"} reps · {set.completed ? "Complete" : "Incomplete"}
+            Set {index + 1} · {set.weightKg === null ? "—" : formatWeight(set.weightKg, preferences.weightUnit)} {preferences.weightUnit} × {set.reps ?? "—"} reps · {set.completed ? "Complete" : "Incomplete"}
           </Text>)}
         </View>)}
         <Action title="Edit workout" onPress={() => router.push({ pathname: "/workout-edit", params: { id } })} />

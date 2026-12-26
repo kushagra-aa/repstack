@@ -2,18 +2,17 @@
 
 ## Purpose
 
-Store small, user-controlled preferences needed by implemented functionality.
+Store local preferences for workout logging and progress.
 
 ## Status
 
-Not implemented. Basic settings are planned for P1.
+P1 settings are implemented and included in JSON exports.
 
-## P1 scope
+## Preferences
 
-- Workout weight display unit.
-- Weekly workout target.
-- Previous-performance prefilling preference.
-- Haptic feedback preference.
+- Workout weight display uses kg or lb. SQLite and portable workout weights remain in kg.
+- Weekly workout target ranges from 1 to 7 and defaults to 3.
+- Previous-set prefilling defaults to on. Previous performance remains visible when prefilling is off.
+- Haptic feedback on set completion defaults to on. Haptic availability depends on the device.
 
-Settings are included as optional data in JSON export/import. Settings must not become a dependency for core offline logging.
-
+Settings are stored locally. Merge retains local settings. Replacement restores settings when supplied.

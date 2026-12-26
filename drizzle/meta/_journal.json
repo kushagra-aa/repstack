@@ -22,6 +22,13 @@
       "when": 1798120183647,
       "tag": "0002_curved_supreme_intelligence",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798121069979,
+      "tag": "0003_tough_boomer",
+      "breakpoints": true
     }
   ]
 }

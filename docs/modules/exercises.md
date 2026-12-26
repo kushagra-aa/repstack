@@ -6,7 +6,7 @@ Provide an offline exercise catalogue for selection during workouts.
 
 ## Status
 
-Bundled starter catalogue, search and muscle/equipment filters are implemented for workout selection.
+Bundled starter catalogue, search and muscle/equipment filters are implemented for workout selection. A read-only catalogue browser is available from More.
 
 ## P1 scope
 

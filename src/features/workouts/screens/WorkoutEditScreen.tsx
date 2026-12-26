@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useNavigation, usePreventRemove } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { DateTimeField } from "../components/DateTimeField";
 import { SetRow } from "../components/SetRow";
 import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
@@ -14,6 +15,7 @@ import { saveHistory } from "../services/workout.service";
 export function WorkoutEditScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const { preferences } = usePreferences();
   const navigation = useNavigation();
   const counter = useRef(0);
   const [initial] = useState(() => {
@@ -92,7 +94,7 @@ export function WorkoutEditScreen() {
           <Text style={[ui.title, { flex: 1 }]}>{entry.name}</Text>
           <Action title="Remove" secondary onPress={() => removeEntry(entry.id)} />
         </View>
-        {entry.sets.map((set, index) => <SetRow key={set.id} record={set} index={index}
+        {entry.sets.map((set, index) => <SetRow key={set.id} record={set} index={index} unit={preferences.weightUnit}
           save={(values) => {
             updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.map((item) => item.id === set.id ? { ...item, ...values } : item) }));
             return true;

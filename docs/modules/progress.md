@@ -2,24 +2,17 @@
 
 ## Purpose
 
-Show useful progression and consistency information without overstating health conclusions.
+Show basic progression and consistency from completed workout data.
 
 ## Status
 
-Not implemented. Basic features are planned for P1; comprehensive reporting is P3.
+P1 records and weekly consistency are implemented. Advanced reporting remains planned for P3.
 
-## P1 scope
+## Definitions
 
-Previous exercise performance, personal records, weekly workout count, weekly target, consistency, current streak, and longest streak.
-
-## Initial definitions
-
-- PR: highest completed weight for an exercise, with repetitions retained.
-- Volume: completed normal-set weight multiplied by repetitions.
-- Qualifying workout: completed workout with at least one completed set.
-- Streak: consecutive calendar weeks meeting the configured target.
-
-## Deferred
-
-Advanced charts, exercise history, overlays, calendar views, and expanded reporting belong to P3.
-
+- PR is the highest completed weight per exercise. Repetitions are retained, with higher repetitions breaking equal-weight ties for display. A new PR event requires a strictly higher weight.
+- Volume is completed normal-set weight multiplied by repetitions.
+- A qualifying workout is completed, not deleted, and has at least one completed set.
+- Weeks start Monday in the device's local timezone. Workouts count toward the week in which they started.
+- A streak counts consecutive weeks meeting the current weekly target. During an unfinished week, the previous qualifying streak remains current. The longest streak uses the same target.
+- Records and streaks are derived from current history, so edits and deletions are reflected on the next refresh.

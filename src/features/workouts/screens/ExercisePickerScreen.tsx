@@ -6,7 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import * as repository from "../repositories/workout.repository";
 import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
 
-export function ExercisePickerScreen() {
+export function ExercisePickerScreen({ browse = false }: { browse?: boolean }) {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [muscle, setMuscle] = useState("All");
@@ -47,8 +47,8 @@ export function ExercisePickerScreen() {
 
   return <SafeAreaView style={ui.screen}>
     <View style={ui.header}>
-      <Text style={[ui.title, { flex: 1 }]}>Select exercise</Text>
-      <Action title="Close" secondary onPress={() => router.back()} />
+      <Text style={[ui.title, { flex: 1 }]}>{browse ? "Exercise library" : "Select exercise"}</Text>
+      <Action title={browse ? "Back" : "Close"} secondary onPress={() => router.back()} />
     </View>
     <View style={{ padding: 16, gap: 12 }}>
       <TextInput accessibilityLabel="Search exercises" placeholder="Search exercises..." placeholderTextColor={colors.muted}
@@ -60,13 +60,13 @@ export function ExercisePickerScreen() {
     <FlatList data={filtered} keyExtractor={(item) => item.id} keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, gap: 8 }}
       ListEmptyComponent={<Text style={ui.subtitle}>No matching exercises.</Text>}
-      renderItem={({ item }) => <Pressable accessibilityRole="button" accessibilityLabel={`Add ${item.name}`}
+      renderItem={({ item }) => <Pressable disabled={browse} accessibilityRole={browse ? undefined : "button"} accessibilityLabel={browse ? item.name : `Add ${item.name}`}
         onPress={() => add(item.id)} style={[ui.card, ui.row]}>
         <View style={{ flex: 1 }}>
           <Text style={[ui.text, { fontWeight: "700" }]}>{item.name}</Text>
           <Text style={ui.subtitle}>{item.muscle} · {item.equipment}</Text>
         </View>
-        <Text style={{ color: colors.accent, fontSize: 24 }}>+</Text>
+        {!browse && <Text style={{ color: colors.accent, fontSize: 24 }}>+</Text>}
       </Pressable>} />
   </SafeAreaView>;
 }

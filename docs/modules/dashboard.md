@@ -6,21 +6,10 @@ Provide a focused overview and fast entry into workout logging.
 
 ## Status
 
-Current Home is placeholder content. Planned for P1.
+P1 dashboard is implemented.
 
-## P1 scope
+## Behavior
 
-- Start or resume workout.
-- Recent completed workouts.
-- Weekly workout count and consistency.
-- Latest personal record.
-- Lightweight overview without fabricated health or recovery data.
+Home starts or resumes the single active workout and shows recent completed workouts, weekly count and streak, and the latest personal record when available. Quick Log starts or resumes the same active workout. The navigation dock provides Home, Workouts, Quick Log, Body and More. More opens Exercises, Progress, Vault and Settings.
 
-## Rules
-
-Quick Log starts a workout when none is active and resumes the active workout otherwise. Active workout state is persisted in SQLite.
-
-## Empty/error states
-
-Show a clear first-workout state, database error feedback, and no-data states without invented metrics.
-
+Empty states use actual data availability. Database errors are displayed.

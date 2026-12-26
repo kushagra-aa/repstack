@@ -2,7 +2,7 @@
 
 ## Current schema
 
-The database is `repstack.db`. It contains the existing `measurements` table with integer IDs and the P1 `exercises`, `workouts`, `workout_exercises` and `sets` tables with UUID text IDs. Drizzle migrations run during application startup. Workout timestamps use UTC epoch milliseconds; the existing measurement timestamps retain their original representation.
+The database is `repstack.db`. It contains `measurements` with integer local IDs and unique portable UUIDs, the P1 `exercises`, `workouts`, `workout_exercises` and `sets` tables with UUID text IDs, and a `settings` table for local preferences. Drizzle migrations run during application startup. Workout timestamps use UTC epoch milliseconds; the existing measurement timestamps retain their original representation.
 
 The P1 migrations are additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values. The nullable workout `deleted_at` field records soft deletion in UTC epoch milliseconds.
 
@@ -10,7 +10,7 @@ P1 migrations must preserve existing records and must not use destructive resets
 
 ## Target entities
 
-The planned model consists of measurements, exercises, workouts, workout exercises, sets, and settings. These are conceptual planning entities, not approved SQL definitions yet.
+The P1 model consists of measurements, exercises, workouts, workout exercises, sets, and settings.
 
 ```mermaid
 erDiagram
@@ -24,7 +24,7 @@ Measurements remain independent. Settings represent user preferences, not workou
 ## Approved data rules
 
 - New records use UUID identifiers.
-- SQLite stores timestamps as UTC epoch milliseconds.
+- Workout and settings timestamps use UTC epoch milliseconds. Legacy measurement timestamps use epoch seconds.
 - JSON portability uses ISO 8601 UTC strings.
 - Display conversion uses the device-local timezone.
 - SQLite is the durable source of truth.
@@ -45,7 +45,7 @@ UUIDs are preferred over local integer IDs because they are stable across JSON e
 
 ## Import/export
 
-P1 supports versioned JSON export and import. Settings are included. Active workouts are excluded. Replacement import validates the full file before transactionally replacing local data. Simple merge supports direct non-complex merging; detailed conflict resolution is deferred to the final improvement phase.
+P1 supports versioned JSON export and import. Settings are included. Active workouts are excluded. Replacement import validates the full file before transactionally replacing local data. Merge keeps local records with matching UUIDs and retains local settings. Replacement is blocked during an active workout and restores settings when present. The portable measurement ID migration backfills existing rows without changing their local IDs.
 
 ## Migration policy
 

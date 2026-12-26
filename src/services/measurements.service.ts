@@ -1,18 +1,16 @@
 import { desc, eq } from "drizzle-orm";
 
 import { db } from "@/db/client";
+import { createPortableId } from "@/db/ids";
 import { Measurement, measurements, NewMeasurement } from "@/db/models";
 
 export async function createMeasurement(data: NewMeasurement) {
-  try {
-    await db.insert(measurements).values({
-      type: data.type,
-      value: data.value,
-      measuredAt: data.measuredAt,
-    });
-  } catch (e) {
-    console.error("Error", e);
-  }
+  await db.insert(measurements).values({
+    portableId: createPortableId(),
+    type: data.type,
+    value: data.value,
+    measuredAt: data.measuredAt,
+  });
 }
 export async function updateMeasurement(id: number, data: NewMeasurement) {
   try {

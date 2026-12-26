@@ -15,7 +15,7 @@ pnpm lint
 pnpm run db:generate
 ```
 
-TypeScript currently passes. ESLint exits successfully with one warning about an unnecessary suppression. The local Expo CLI is available. No standalone build workflow is currently documented or configured.
+TypeScript passes. ESLint currently fails to load with the installed TypeScript ESLint integration. The local Expo CLI and standalone Android build workflow are available.
 
 ## Prerequisites
 
@@ -39,3 +39,13 @@ Simulator and device-service failures must be separated from application failure
 
 P0 must document supported Node/pnpm versions, Android SDK setup, emulator setup, physical-device testing, standalone APK creation/installation, development builds, and common troubleshooting.
 
+
+## Standalone Android test APK
+
+From `android/`, run `./gradlew :app:assembleRelease`. The APK is written to `android/app/build/outputs/apk/release/app-release.apk`. It bundles JavaScript and runs without Metro.
+
+The current application ID is `com.anonymous.repstack` and the release build uses the local debug signing configuration for internal testing. Choose a permanent application ID and production signing credentials before public distribution.
+
+For an existing installation signed with the same key, `adb install -r app/build/outputs/apk/release/app-release.apk` preserves app data. Android rejects an incompatible signature. Do not uninstall an existing app to work around a signature mismatch without backing up its data.
+
+Verify with the emulator network disabled, including start, resume after force-stop, finish, history editing, settings, Vault import/export and progression.

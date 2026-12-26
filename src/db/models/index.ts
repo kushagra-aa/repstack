@@ -2,3 +2,4 @@
 export * from "./measurements.model";
 
 export * from "./workouts.model";
+export * from "./settings.model";

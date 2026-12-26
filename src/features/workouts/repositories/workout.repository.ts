@@ -4,6 +4,7 @@ import { readStarterCatalogue } from "@/features/exercises/catalogue";
 import { db } from "@/db/client";
 import { exercises, sets, workoutExercises, workouts } from "@/db/models";
 import { getPreviousSets } from "./previous.repository";
+import { getPreferences } from "@/features/settings/services/settings.service";
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -88,7 +89,7 @@ export function addExercise(workoutId: string, exerciseId: string) {
       .orderBy(sql`${workoutExercises.position} desc`).get();
     const id = newId(tx);
     const now = Date.now();
-    const previous = getPreviousSets(exerciseId)?.sets[0];
+    const previous = getPreferences().prefill ? getPreviousSets(exerciseId)?.sets[0] : null;
     tx.insert(workoutExercises).values({ id, workoutId, exerciseId, position: (last?.position ?? -1) + 1, createdAt: now, updatedAt: now }).run();
     tx.insert(sets).values({ id: newId(tx), workoutExerciseId: id, position: 0,
       weightKg: previous?.weightKg ?? null, reps: previous?.reps ?? null, createdAt: now, updatedAt: now }).run();
@@ -102,7 +103,7 @@ export function addSet(workoutId: string, entryId: string) {
     const last = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId))
       .orderBy(sql`${sets.position} desc`).get();
     const count = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId)).all().length;
-    const previous = getPreviousSets(entry.exerciseId)?.sets[count];
+    const previous = getPreferences().prefill ? getPreviousSets(entry.exerciseId)?.sets[count] : null;
     const now = Date.now();
     tx.insert(sets).values({ id: newId(tx), workoutExerciseId: entryId, position: (last?.position ?? -1) + 1,
       weightKg: previous?.weightKg ?? last?.weightKg ?? null, reps: previous?.reps ?? last?.reps ?? null, createdAt: now, updatedAt: now }).run();

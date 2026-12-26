@@ -41,6 +41,15 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT weight_kg, reps FROM sets WHERE id = 's'").fetchone(), (60.5, 10))
         self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
 
+    def test_portability_migration_assigns_ids_without_changing_measurements(self):
+        self.db.execute("INSERT INTO measurements (type, value, measured_at, created_at) VALUES ('waist', 32, 100, 200)")
+        self.db.commit()
+        self.db.executescript((ROOT / "drizzle/0002_curved_supreme_intelligence.sql").read_text())
+        self.db.executescript((ROOT / "drizzle/0003_tough_boomer.sql").read_text())
+        rows = self.db.execute("SELECT portable_id, type, value, measured_at, created_at FROM measurements ORDER BY id").fetchall()
+        self.assertEqual([row[1:] for row in rows], [("weight", 80, 123, 456), ("waist", 32, 100, 200)])
+        self.assertEqual(len({str(uuid.UUID(row[0])) for row in rows}), 2)
+
     def test_set_constraints_and_foreign_keys(self):
         for entry, weight, reps, completed in [
             ("missing", 10, 5, 0), ("we", -1, 5, 0), ("we", 10, 0, 0), ("we", None, 5, 1)
