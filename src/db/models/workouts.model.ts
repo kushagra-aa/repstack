@@ -53,3 +53,10 @@ export const sets = sqliteTable("sets", {
   check("sets_reps_positive", sql`${t.reps} is null or ${t.reps} > 0`),
   check("sets_complete_values", sql`${t.completed} = 0 or (${t.weightKg} is not null and ${t.reps} is not null)`),
 ]);
+
+export const restTimers = sqliteTable("rest_timers", {
+  workoutId: text("workout_id").primaryKey().references(() => workouts.id, { onDelete: "cascade" }),
+  durationSeconds: integer("duration_seconds").notNull(),
+  endsAt: integer("ends_at"),
+  remainingMs: integer("remaining_ms").notNull(),
+});

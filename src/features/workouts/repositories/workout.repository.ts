@@ -2,7 +2,7 @@ import { and, eq, sql } from "drizzle-orm";
 
 import { readStarterCatalogue } from "@/features/exercises/catalogue";
 import { db } from "@/db/client";
-import { exercises, sets, workoutExercises, workouts } from "@/db/models";
+import { exercises, restTimers, sets, workoutExercises, workouts } from "@/db/models";
 import { getPreviousSets } from "./previous.repository";
 import { getPreferences } from "@/features/settings/services/settings.service";
 
@@ -195,6 +195,7 @@ export function unlinkSuperset(workoutId: string, entryId: string) {
 export function finishWorkout(workoutId: string, discard: boolean) {
   db.transaction((tx) => {
     requireActive(tx, workoutId);
+    tx.delete(restTimers).where(eq(restTimers.workoutId, workoutId)).run();
     const now = Date.now();
     tx.update(workouts).set({ status: discard ? "discarded" : "completed", endedAt: now, updatedAt: now })
       .where(eq(workouts.id, workoutId)).run();

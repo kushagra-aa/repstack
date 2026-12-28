@@ -24,9 +24,11 @@ const { saveExercise, getExercise, setExercisePreference } = require("../src/fea
 const workoutRepository = require("../src/features/workouts/repositories/workout.repository.ts");
 const { saveHistory } = require("../src/features/workouts/services/workout.service.ts");
 const { getWorkoutDetail } = require("../src/features/workouts/repositories/history.repository.ts");
+const rest = require("../src/features/workouts/repositories/rest-timer.repository.ts");
+const { moveItem, moveSetGroup, moveDrop } = require("../src/features/workouts/services/drop-sets.ts");
 for (const file of ["0000_wealthy_vance_astro.sql", "0001_slippery_fat_cobra.sql",
   "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql", "0004_short_brother_voodoo.sql",
-  "0005_flashy_frog_thor.sql", "0006_natural_doomsday.sql"]) {
+  "0005_flashy_frog_thor.sql", "0006_natural_doomsday.sql", "0007_even_ravenous.sql"]) {
   sqlite.exec(fs.readFileSync(path.join(root, "drizzle", file), "utf8"));
 }
 
@@ -176,4 +178,41 @@ test("history edits resolve new parent and drop identifiers atomically", () => {
   draft.entries[0].sets[2].parentSetId = "missing";
   assert.throws(() => saveHistory(uuid(2), draft), /drop/);
   assert.equal(getWorkoutDetail(uuid(2)).entries[0].sets.length, 3);
+});
+
+test("rest timer persists pause and resume and clears on workout finish", () => {
+  importPortableData(fixture(), "replace");
+  const workout = workoutRepository.startWorkout();
+  rest.startRest(workout, 90);
+  const running = rest.getRestTimer(workout);
+  assert.ok(running.endsAt > Date.now());
+  assert.equal(rest.remainingRestMs(running, running.endsAt + 1), 0);
+  rest.toggleRest(workout);
+  const paused = rest.getRestTimer(workout);
+  assert.equal(paused.endsAt, null);
+  assert.ok(paused.remainingMs > 0);
+  rest.toggleRest(workout);
+  assert.ok(rest.getRestTimer(workout).endsAt);
+  workoutRepository.finishWorkout(workout, true);
+  assert.equal(rest.getRestTimer(workout), null);
+  assert.throws(() => rest.startRest(workout, 90), /active/);
+});
+
+test("reordering keeps drops attached and persists historical order", () => {
+  importPortableData(fixture(), "replace");
+  const detail = getWorkoutDetail(uuid(2));
+  const entry = detail.entries[0];
+  const sets = [...entry.sets,
+    { id: "drop-a", parentSetId: entry.sets[0].id, weightKg: 40, reps: 8, completed: true },
+    { id: "drop-b", parentSetId: entry.sets[0].id, weightKg: 30, reps: 6, completed: true },
+    { id: "parent-b", weightKg: 50, reps: 8, completed: true }];
+  const reordered = moveSetGroup(moveDrop(sets, entry.sets[0].id, 0, 1), 0, 1);
+  assert.deepEqual(reordered.map((set) => set.id), ["parent-b", uuid(4), "drop-b", "drop-a"]);
+  assert.deepEqual(moveItem(["a", "b"], 0, -1), ["a", "b"]);
+  saveHistory(uuid(2), { name: detail.name, startedAt: detail.startedAt, endedAt: detail.endedAt,
+    entries: [{ id: entry.id, exerciseId: entry.exerciseId, name: entry.exercise.name, sets: reordered }] });
+  const saved = getWorkoutDetail(uuid(2)).entries[0].sets;
+  assert.equal(saved[1].id, uuid(4));
+  assert.equal(saved[2].weightKg, 30);
+  assert.equal(saved[2].parentSetId, uuid(4));
 });

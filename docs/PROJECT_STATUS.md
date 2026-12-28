@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P1 — Gym Ready is implemented for local Android testing. P2 — Advanced Workout Logging is in progress. Custom exercises, favorites/hiding, two-exercise supersets and drop sets are implemented and await Android verification. iOS, lint cleanup and production distribution are deferred.
+P1 — Gym Ready is implemented for local Android testing. P2 — Advanced Workout Logging is implemented and awaits Android verification. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -16,6 +16,9 @@ P1 — Gym Ready is implemented for local Android testing. P2 — Advanced Worko
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P2 standalone Android build succeeded. On Pixel 10a, an isolated acceptance app verified custom exercise creation, favorite/hide/restore, superset pairing and collapse on adding an exercise, drop logging, timer pause and force-stop recovery, history reordering, and Vault share sheet and v2 native import/duplicate merge. Offline workout start and recovery passed. The existing app's active workout was preserved.
+- P2 Android checks remain for automatic rest after a complete superset round, historical drop reordering, and native replacement import. Automated tests cover timer persistence, drop ordering and Vault round trips.
 
 - TypeScript, Python migration/catalogue checks and Node workout, progress and Vault tests pass.
 - Expo SDK 58 dependency validation passes all 20 Expo Doctor checks.

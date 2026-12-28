@@ -14,5 +14,5 @@ Add schema relationships through reviewed migrations, preserve P1 records, test 
 
 ## Implementation status
 
-Custom exercise creation/editing, favorites/hiding, two-exercise supersets and drop sets are implemented with additive migrations and Vault v2 support. Supersets and drops can be edited in active workouts and history. Automated checks cover migrations and Vault round trips. Android verification remains pending. Rest timers and remaining advanced historical editing are planned.
+Custom exercise creation/editing, favorites/hiding, two-exercise supersets, drop sets, local rest timers and advanced historical editing are implemented. Historical editing supports reordering exercises, set groups and drops. Pixel 10a acceptance covered pairing, collapse, drop logging, timer recovery, exercise preferences, history exercise ordering, native Vault import/merge and offline recovery. See Project Status for remaining device checks. Background notifications are deferred.
 

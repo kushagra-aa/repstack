@@ -1,4 +1,4 @@
-import { Pressable, Switch, Text, View } from "react-native";
+import { Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -14,7 +14,7 @@ export function SettingsScreen() {
       <Action title="Back" secondary onPress={() => router.back()} />
     </View>
     <ErrorMessage message={error} />
-    <View style={ui.content}>
+    <ScrollView contentContainerStyle={ui.content}>
       <View style={ui.card}>
         <Text style={ui.text}>Workout weight unit</Text>
         <View style={ui.row}>
@@ -37,10 +37,19 @@ export function SettingsScreen() {
       {([
         ["Previous-set prefilling", "prefill"],
         ["Haptic feedback", "haptics"],
+        ["Automatic rest timer", "autoRest"],
       ] as const).map(([label, key]) => <View key={key} style={[ui.card, ui.row]}>
         <Text style={[ui.text, { flex: 1 }]}>{label}</Text>
         <Switch accessibilityLabel={label} value={preferences[key]} onValueChange={(value) => save({ ...preferences, [key]: value })} />
       </View>)}
-    </View>
+      <View style={ui.card}>
+        <Text style={ui.text}>Rest duration</Text>
+        <View style={[ui.row, { flexWrap: "wrap" }]}>
+          {[30, 60, 90, 120, 180, 300].map((seconds) => <Action key={seconds} title={`${seconds}s`}
+            secondary={preferences.restSeconds !== seconds}
+            onPress={() => save({ ...preferences, restSeconds: seconds })} />)}
+        </View>
+      </View>
+    </ScrollView>
   </SafeAreaView>;
 }

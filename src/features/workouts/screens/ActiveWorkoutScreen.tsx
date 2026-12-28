@@ -9,6 +9,8 @@ import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
 import { SetRow } from "../components/SetRow";
 import { SupersetAction } from "../components/SupersetAction";
+import { RestTimer } from "../components/RestTimer";
+import { clearRest, getRestTimer, startRest, toggleRest } from "../repositories/rest-timer.repository";
 import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
 import * as repository from "../repositories/workout.repository";
 import { saveSet } from "../services/workout.service";
@@ -21,6 +23,8 @@ export function ActiveWorkoutScreen() {
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
   const [workout, setWorkout] = useState<ReturnType<typeof repository.getActiveWorkout>>(null);
+  const [timer, setTimer] = useState<ReturnType<typeof getRestTimer>>(null);
+  const workoutId = workout?.id;
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const known = useRef<string[]>([]);
   function feedback() {
@@ -38,6 +42,18 @@ export function ActiveWorkoutScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workout]);
   const [error, setError] = useState<string | null>(null);
+
+  const reloadTimer = useCallback(() => {
+    try { setTimer(workoutId ? getRestTimer(workoutId) : null); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load rest timer."); }
+  }, [workoutId]);
+  useEffect(() => { reloadTimer(); }, [reloadTimer]);
+  useFocusEffect(useCallback(() => { reloadTimer(); }, [reloadTimer]));
+
+  function timerAction(action: () => void) {
+    try { action(); reloadTimer(); setError(null); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not update rest timer."); }
+  }
 
   const reload = useCallback(() => {
     try { setWorkout(repository.getActiveWorkout()); setError(null); }
@@ -95,7 +111,16 @@ export function ActiveWorkoutScreen() {
       <SetRow key={preferences.weightUnit} record={set} index={index} label={dropIndex ? `Drop ${dropIndex}` : undefined} unit={preferences.weightUnit}
         save={(values) => {
           const saved = mutate(() => saveSet(workout.id, entry.id, set.id, values));
-          if (saved && values.completed && !set.completed) feedback();
+          if (saved && values.completed && !set.completed) {
+            feedback();
+            if (preferences.autoRest && !set.parentSetId) {
+              const partner = entry.supersetId ? workout.entries.find((item) => item.id !== entry.id && item.supersetId === entry.supersetId) : null;
+              const partnerSet = partner ? groupDropSets(partner.sets)[index]?.[0] : null;
+              if (!partner || !partnerSet || partnerSet.completed) {
+                timerAction(() => startRest(workout.id, preferences.restSeconds));
+              }
+            }
+          }
           return saved;
         }}
       remove={() => confirmRemove("Remove set?", "This set and any attached drops will be removed.",
@@ -195,6 +220,10 @@ export function ActiveWorkoutScreen() {
       </View>))}
     </ScrollView>
     <View style={{ padding: 16, borderTopWidth: 1, borderColor: "#303034" }}>
+      <RestTimer timer={timer} duration={preferences.restSeconds}
+        start={() => timerAction(() => startRest(workout.id, preferences.restSeconds))}
+        toggle={() => timerAction(() => toggleRest(workout.id))}
+        clear={() => timerAction(() => clearRest(workout.id))} />
       <Action title="Add exercise" icon={<Plus size={18} color={colors.text} />} onPress={() => { feedback(); router.push("/exercise-picker"); }} />
     </View></>}
   </SafeAreaView>;

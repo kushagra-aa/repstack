@@ -6,5 +6,7 @@ export const settings = sqliteTable("settings", {
   weeklyTarget: integer("weekly_target").notNull(),
   prefill: integer("prefill", { mode: "boolean" }).notNull(),
   haptics: integer("haptics", { mode: "boolean" }).notNull(),
+  autoRest: integer("auto_rest", { mode: "boolean" }).notNull().default(true),
+  restSeconds: integer("rest_seconds").notNull().default(90),
   updatedAt: integer("updated_at").notNull(),
 });

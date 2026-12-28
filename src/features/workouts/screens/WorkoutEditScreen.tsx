@@ -12,7 +12,7 @@ import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
 import { getWorkoutDetail, type HistoryDraft } from "../repositories/history.repository";
 import { getCatalogue } from "../repositories/workout.repository";
 import { saveHistory } from "../services/workout.service";
-import { groupDropSets } from "../services/drop-sets";
+import { groupDropSets, moveDrop, moveItem, moveSetGroup } from "../services/drop-sets";
 
 export function WorkoutEditScreen() {
   const alert = useAppDialog();
@@ -95,10 +95,16 @@ export function WorkoutEditScreen() {
       <DateTimeField label="Start" value={draft.startedAt} onChange={(startedAt) => change({ ...draft, startedAt })} />
       <DateTimeField label="End" value={draft.endedAt} onChange={(endedAt) => change({ ...draft, endedAt })} />
       <Text style={ui.subtitle}>Changed sets must be checked again before saving them as complete.</Text>
-      {draft.entries.map((entry) => <View key={entry.id} style={ui.card}>
+      {draft.entries.map((entry, entryIndex) => <View key={entry.id} style={ui.card}>
         <View style={ui.row}>
           <Text style={[ui.title, { flex: 1 }]}>{entry.name}</Text>
           <Action title="Remove" secondary onPress={() => removeEntry(entry.id)} />
+        </View>
+        <View style={ui.row}>
+          <Action title="Move exercise up" secondary disabled={entryIndex === 0}
+            onPress={() => change({ ...draft, entries: moveItem(draft.entries, entryIndex, -1) })} />
+          <Action title="Move down" secondary disabled={entryIndex === draft.entries.length - 1}
+            onPress={() => change({ ...draft, entries: moveItem(draft.entries, entryIndex, 1) })} />
         </View>
         {entry.supersetId && <Text style={ui.subtitle}>Superset · {draft.entries.find((other) => other.id !== entry.id && other.supersetId === entry.supersetId)?.name}</Text>}
         <SupersetAction entry={entry} entries={draft.entries} label={(item) => item.name}
@@ -126,6 +132,19 @@ export function WorkoutEditScreen() {
             { text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: () =>
               updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.filter((item) => item.id !== set.id && item.parentSetId !== set.id) })) },
           ])} />)}
+          <View style={[ui.row, { flexWrap: "wrap" }]}>
+            <Action title="Set up" secondary disabled={index === 0}
+              onPress={() => updateEntry(entry.id, (current) => ({ ...current, sets: moveSetGroup(current.sets, index, -1) }))} />
+            <Action title="Set down" secondary disabled={index === groupDropSets(entry.sets).length - 1}
+              onPress={() => updateEntry(entry.id, (current) => ({ ...current, sets: moveSetGroup(current.sets, index, 1) }))} />
+          </View>
+          {group.slice(1).map((drop, dropIndex) => <View key={drop.id} style={ui.row}>
+            <Text style={ui.subtitle}>Drop {dropIndex + 1}</Text>
+            <Action title="Up" secondary disabled={dropIndex === 0}
+              onPress={() => updateEntry(entry.id, (current) => ({ ...current, sets: moveDrop(current.sets, group[0].id, dropIndex, -1) }))} />
+            <Action title="Down" secondary disabled={dropIndex === group.length - 2}
+              onPress={() => updateEntry(entry.id, (current) => ({ ...current, sets: moveDrop(current.sets, group[0].id, dropIndex, 1) }))} />
+          </View>)}
           <Action title="Add drop" secondary onPress={() => updateEntry(entry.id, (current) => ({
             ...current, sets: [...current.sets, { id: tempId(), parentSetId: group[0].id,
               weightKg: group[0].weightKg, reps: null, completed: false }],
