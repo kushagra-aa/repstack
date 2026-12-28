@@ -24,7 +24,7 @@ export function seedExercises() {
           target: exercises.id,
           set: { name: item.name, muscle: item.muscle, equipment: item.equipment,
             trackingType: item.trackingType, catalogueVersion: catalogue.version },
-          setWhere: sql`${exercises.catalogueVersion} < ${catalogue.version}`,
+          setWhere: sql`${exercises.isCustom} = 0 and ${exercises.catalogueVersion} < ${catalogue.version}`,
         }).run();
     }
   });

@@ -6,7 +6,7 @@ Provide an offline exercise catalogue for selection during workouts.
 
 ## Status
 
-Bundled starter catalogue, search and muscle/equipment filters are implemented for workout selection. A read-only catalogue browser is available from More.
+Bundled starter catalogue, search and muscle/equipment filters are implemented for workout selection. The library is available from More. P2 custom exercise creation and editing, favorites, hiding and restoration are implemented. Android verification is pending.
 
 ## P1 scope
 
@@ -14,7 +14,7 @@ Use a curated, bundled, versioned starter catalogue with stable UUIDs, names, pr
 
 ## Catalogue rules
 
-The catalogue must work without internet access. Built-in definitions should not be directly modified by users. Custom exercise creation, editing, favorites, hiding, restoring, and deletion are deferred to P2.
+The catalogue must work without internet access. Built-in definitions cannot be directly modified by users. Built-in and custom exercises can be favorited or hidden. Hidden exercises remain available in the library for restoration and are excluded from workout selection. Favorites appear first in selection. Custom exercises retain their identifiers when edited, including in historical workouts. Hard deletion is not provided.
 
 ## Bundled catalogue
 

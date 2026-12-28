@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P1 — Gym Ready is implemented for local Android testing. Public distribution and tooling cleanup remain open.
+P1 — Gym Ready is implemented for local Android testing. P2 — Advanced Workout Logging is in progress. Custom exercises and favorites/hiding are implemented and await Android verification. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 

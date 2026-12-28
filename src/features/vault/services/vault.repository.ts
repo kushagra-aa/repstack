@@ -27,7 +27,7 @@ export function exportPortableData(): PortableData {
       };
     });
     return parsePortableData({
-      format: "repstack", version: 1, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
+      format: "repstack", version: 2, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
       measurements: tx.select().from(measurements).all().map((item) => {
         if (!item.portableId) throw new Error("A measurement is missing its portable identifier.");
         return { id: item.portableId, type: item.type, value: portableMeasurementValue(item.type, item.value),
@@ -50,11 +50,17 @@ export function importPortableData(input: unknown, mode: "merge" | "replace") {
       tx.delete(workoutExercises).run();
       tx.delete(workouts).run();
       tx.delete(measurements).run();
+      tx.delete(exercises).where(eq(exercises.isCustom, true)).run();
+      tx.update(exercises).set({ favorite: false, hidden: false }).run();
     }
     let addedWorkouts = 0;
     let addedMeasurements = 0;
     for (const exercise of data.exercises) {
       tx.insert(exercises).values(exercise).onConflictDoNothing({ target: exercises.id }).run();
+      if (mode === "replace") {
+        tx.update(exercises).set({ favorite: exercise.favorite, hidden: exercise.hidden })
+          .where(eq(exercises.id, exercise.id)).run();
+      }
     }
     for (const workout of data.workouts) {
       if (tx.select({ id: workouts.id }).from(workouts).where(eq(workouts.id, workout.id)).get()) continue;

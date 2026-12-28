@@ -20,8 +20,9 @@ require.extensions[".ts"] = (module, filename) => {
 const { sqlite } = require("./support/sqlite-client.cjs");
 const { importPortableData, exportPortableData } = require("../src/features/vault/services/vault.repository.ts");
 const { parsePortableData } = require("../src/features/vault/services/portable.schema.ts");
+const { saveExercise, getExercise, setExercisePreference } = require("../src/features/exercises/exercise.repository.ts");
 for (const file of ["0000_wealthy_vance_astro.sql", "0001_slippery_fat_cobra.sql",
-  "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql"]) {
+  "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql", "0004_short_brother_voodoo.sql"]) {
   sqlite.exec(fs.readFileSync(path.join(root, "drizzle", file), "utf8"));
 }
 
@@ -68,4 +69,33 @@ test("a child ID collision rolls back the whole merge", () => {
   conflict.workouts[0].id = uuid(7);
   assert.throws(() => importPortableData(conflict, "merge"));
   assert.equal(exportPortableData().workouts.length, 1);
+});
+
+test("custom exercises and preferences survive v2 round trips and preserve v1 import", () => {
+  importPortableData(fixture(), "replace");
+  const id = saveExercise({ name: "  Cable press  ", muscle: "Chest", equipment: "Cable" });
+  assert.equal(getExercise(id).isCustom, true);
+  assert.throws(() => saveExercise({ name: "Cable press", muscle: "Chest", equipment: "Cable" }), /already exists/);
+  assert.throws(() => saveExercise({ name: "Bench", muscle: "Chest", equipment: "Barbell" }, uuid(1)), /Only custom/);
+  saveExercise({ name: "Cable chest press", muscle: "Chest", equipment: "Cable" }, id);
+  setExercisePreference(id, "favorite", true);
+  setExercisePreference(uuid(1), "hidden", true);
+  const exported = exportPortableData();
+  assert.equal(exported.version, 2);
+  importPortableData(exported, "replace");
+  assert.equal(getExercise(id).name, "Cable chest press");
+  assert.equal(getExercise(id).favorite, true);
+  assert.equal(getExercise(uuid(1)).hidden, true);
+  importPortableData(fixture(), "replace");
+  assert.equal(getExercise(id), null);
+  assert.equal(getExercise(uuid(1)).hidden, false);
+});
+
+test("merge keeps local exercise preferences", () => {
+  importPortableData(fixture(), "replace");
+  setExercisePreference(uuid(1), "favorite", true);
+  const incoming = exportPortableData();
+  incoming.exercises[0].favorite = false;
+  importPortableData(incoming, "merge");
+  assert.equal(getExercise(uuid(1)).favorite, true);
 });

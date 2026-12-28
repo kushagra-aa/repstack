@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import * as repository from "../repositories/workout.repository";
 import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
+import { setExercisePreference } from "@/features/exercises/exercise.repository";
 
 export function ExercisePickerScreen({ browse = false }: { browse?: boolean }) {
   const router = useRouter();
@@ -12,15 +13,24 @@ export function ExercisePickerScreen({ browse = false }: { browse?: boolean }) {
   const [muscle, setMuscle] = useState("All");
   const [equipment, setEquipment] = useState("All");
   const [error, setError] = useState<string | null>(null);
-  const [catalogue] = useState(() => {
-    try { return { items: repository.getCatalogue(), error: null }; }
-    catch (cause) { return { items: [], error: cause instanceof Error ? cause.message : "Could not load catalogue." }; }
-  });
+  const [items, setItems] = useState<ReturnType<typeof repository.getCatalogue>>([]);
+  useFocusEffect(useCallback(() => {
+    try { setItems(repository.getCatalogue()); setError(null); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load catalogue."); }
+  }, []));
+  const catalogue = useMemo(() => ({ items }), [items]);
   const muscles = useMemo(() => ["All", ...new Set(catalogue.items.map((e) => e.muscle))].sort((a, b) => a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b)), [catalogue]);
   const equipmentOptions = useMemo(() => ["All", ...new Set(catalogue.items.map((e) => e.equipment))].sort((a, b) => a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b)), [catalogue]);
   const filtered = catalogue.items.filter((e) =>
+    (browse || !e.hidden) &&
     e.name.toLowerCase().includes(search.trim().toLowerCase()) &&
-    (muscle === "All" || e.muscle === muscle) && (equipment === "All" || e.equipment === equipment));
+    (muscle === "All" || e.muscle === muscle) && (equipment === "All" || e.equipment === equipment))
+    .sort((a, b) => Number(b.favorite) - Number(a.favorite) || a.name.localeCompare(b.name));
+
+  function preference(id: string, field: "favorite" | "hidden", value: boolean) {
+    try { setExercisePreference(id, field, value); setItems(repository.getCatalogue()); setError(null); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not update exercise."); }
+  }
 
   function add(id: string) {
     try {
@@ -55,18 +65,26 @@ export function ExercisePickerScreen({ browse = false }: { browse?: boolean }) {
         value={search} onChangeText={setSearch} style={ui.input} />
       {filters(muscles, muscle, setMuscle, "Muscle group")}
       {filters(equipmentOptions, equipment, setEquipment, "Equipment")}
+      <Action title="Create custom exercise" secondary onPress={() => router.push("/exercise-form")} />
     </View>
-    <ErrorMessage message={error ?? catalogue.error} />
+    <ErrorMessage message={error} />
     <FlatList data={filtered} keyExtractor={(item) => item.id} keyboardShouldPersistTaps="handled"
       contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, gap: 8 }}
       ListEmptyComponent={<Text style={ui.subtitle}>No matching exercises.</Text>}
-      renderItem={({ item }) => <Pressable disabled={browse} accessibilityRole={browse ? undefined : "button"} accessibilityLabel={browse ? item.name : `Add ${item.name}`}
-        onPress={() => add(item.id)} style={[ui.card, ui.row]}>
+      renderItem={({ item }) => <View style={ui.card}>
+        <Pressable disabled={browse} accessibilityRole={browse ? undefined : "button"} accessibilityLabel={browse ? item.name : `Add ${item.name}`}
+        onPress={() => add(item.id)} style={ui.row}>
         <View style={{ flex: 1 }}>
-          <Text style={[ui.text, { fontWeight: "700" }]}>{item.name}</Text>
-          <Text style={ui.subtitle}>{item.muscle} · {item.equipment}</Text>
+          <Text style={[ui.text, { fontWeight: "700" }]}>{item.favorite ? "★ " : ""}{item.name}</Text>
+          <Text style={ui.subtitle}>{item.muscle} · {item.equipment}{item.hidden ? " · Hidden" : ""}{item.isCustom ? " · Custom" : ""}</Text>
         </View>
         {!browse && <Text style={{ color: colors.accent, fontSize: 24 }}>+</Text>}
-      </Pressable>} />
+        </Pressable>
+        {browse && <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          <Action secondary title={item.favorite ? "Unfavorite" : "Favorite"} onPress={() => preference(item.id, "favorite", !item.favorite)} />
+          <Action secondary title={item.hidden ? "Restore" : "Hide"} onPress={() => preference(item.id, "hidden", !item.hidden)} />
+          {item.isCustom && <Action secondary title="Edit" onPress={() => router.push({ pathname: "/exercise-form", params: { id: item.id } })} />}
+        </View>}
+      </View>} />
   </SafeAreaView>;
 }

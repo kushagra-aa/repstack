@@ -32,7 +32,7 @@ export function VaultScreen() {
       } catch (cause) { setError(cause instanceof Error ? cause.message : "Import failed."); }
     };
     if (mode === "replace") alert("Replace local data?",
-      "This permanently replaces local workout history and measurements with the selected file. Finish or discard any active workout first.",
+      "This permanently replaces local workout history, measurements and custom exercises with the selected file. Exercise favorites and hidden states are also restored. Finish or discard any active workout first.",
       [{ text: "Cancel", style: "cancel" }, { text: "Replace", style: "destructive", onPress: apply }]);
     else apply();
   }
@@ -46,7 +46,7 @@ export function VaultScreen() {
       {message && <Text accessibilityRole="alert" style={ui.text}>{message}</Text>}
       <View style={ui.card}>
         <Text style={ui.title}>Export data</Text>
-        <Text style={ui.subtitle}>Share a JSON file containing completed workouts, measurements and settings. Active workouts are excluded.</Text>
+        <Text style={ui.subtitle}>Share a JSON file containing completed workouts, exercises, measurements and settings. Active workouts are excluded.</Text>
         <Action title="Export JSON" disabled={busy} onPress={() => { void run(shareExport); }} />
       </View>
       <View style={ui.card}>

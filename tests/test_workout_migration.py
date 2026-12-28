@@ -61,6 +61,16 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.db.execute("INSERT INTO sets VALUES ('s', 'we', 0, 60.5, 10, 1, 1, 1)")
         self.assertEqual(self.db.execute("SELECT weight_kg, reps, completed FROM sets").fetchone(), (60.5, 10, 1))
 
+    def test_exercise_preferences_migration_preserves_workout_references(self):
+        self.db.commit()
+        for migration in ["0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql",
+                          "0004_short_brother_voodoo.sql"]:
+            self.db.executescript((ROOT / "drizzle" / migration).read_text())
+        self.assertEqual(self.db.execute("SELECT id, name, is_custom, favorite, hidden FROM exercises").fetchone(),
+                         ("e", "Bench", 0, 0, 0))
+        self.assertEqual(self.db.execute("SELECT exercise_id FROM workout_exercises").fetchone(), ("e",))
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
     def test_catalogue_ids_and_metadata(self):
         catalogue = json.loads((ROOT / "src/features/exercises/catalogue/starter.json").read_text())
         self.assertGreater(catalogue["version"], 0)

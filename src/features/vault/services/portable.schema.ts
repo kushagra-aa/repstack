@@ -13,12 +13,11 @@ const setSchema = z.object({
   createdAt: instant, updatedAt: instant,
 }).refine((set) => !set.completed || (set.weightKg !== null && set.reps !== null), "Completed sets need weight and reps.");
 
-const portableSchema = z.object({
+const exerciseSchema = z.object({ id, name: z.string().trim().min(1), muscle: z.string().trim().min(1),
+  equipment: z.string().trim().min(1), trackingType: z.literal("weight_reps"), catalogueVersion: z.number().int().positive() });
+const portableBase = z.object({
   format: z.literal("repstack"),
-  version: z.literal(1),
   exportedAt: instant,
-  exercises: z.array(z.object({ id, name: z.string().trim().min(1), muscle: z.string().trim().min(1),
-    equipment: z.string().trim().min(1), trackingType: z.literal("weight_reps"), catalogueVersion: z.number().int().positive() })),
   workouts: z.array(z.object({
     id, name: z.string().trim().min(1).max(120), startedAt: instant, endedAt: instant, createdAt: instant, updatedAt: instant,
     entries: z.array(z.object({ id, exerciseId: id, createdAt: instant, updatedAt: instant, sets: z.array(setSchema) })),
@@ -28,7 +27,17 @@ const portableSchema = z.object({
     id, type: z.enum(MEASUREMENT_TYPES), value: z.number().finite().positive(), measuredAt: measurementInstant, createdAt: measurementInstant,
   })),
   settings: preferencesSchema.optional(),
-}).superRefine((data, ctx) => {
+});
+const portableSchema = z.union([
+  portableBase.extend({ version: z.literal(1), exercises: z.array(exerciseSchema) }).transform((data) => ({
+    ...data, version: 2 as const, exercises: data.exercises.map((exercise) => ({
+      ...exercise, isCustom: false, favorite: false, hidden: false,
+    })),
+  })),
+  portableBase.extend({ version: z.literal(2), exercises: z.array(exerciseSchema.extend({
+    isCustom: z.boolean(), favorite: z.boolean(), hidden: z.boolean(),
+  })) }),
+]).superRefine((data, ctx) => {
   const unique = (ids: string[], path: string) => {
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", path: [path], message: `Duplicate IDs in ${path}.` });
   };

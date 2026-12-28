@@ -29,6 +29,13 @@
       "when": 1798121069979,
       "tag": "0003_tough_boomer",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798263994171,
+      "tag": "0004_short_brother_voodoo",
+      "breakpoints": true
     }
   ]
 }

@@ -8,6 +8,9 @@ export const exercises = sqliteTable("exercises", {
   equipment: text("equipment").notNull(),
   trackingType: text("tracking_type", { enum: ["weight_reps"] }).notNull(),
   catalogueVersion: integer("catalogue_version").notNull(),
+  isCustom: integer("is_custom", { mode: "boolean" }).notNull().default(false),
+  favorite: integer("favorite", { mode: "boolean" }).notNull().default(false),
+  hidden: integer("hidden", { mode: "boolean" }).notNull().default(false),
 });
 
 export const workouts = sqliteTable("workouts", {
