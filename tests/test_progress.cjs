@@ -27,3 +27,36 @@ test("records recalculate from supplied completed sets after edits or deletion",
   assert.equal(metrics.personalRecords(rows.filter((r) => r.workoutId !== "b" && r.workoutId !== "c")).records[0].weightKg, 50);
   assert.equal(metrics.personalRecords([]).latest, null);
 });
+
+const reportingSource = fs.readFileSync("src/features/progress/services/reporting.metrics.ts", "utf8");
+const reportingCompiled = ts.transpileModule(reportingSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const reporting = {};
+new Function("exports", reportingCompiled)(reporting);
+
+test("reporting counts parent sets and includes drops in volume and reps", () => {
+  const base = { workoutId: "a", workoutName: "Day A", startedAt: 1000, endedAt: 61000,
+    exerciseId: "bench", exerciseName: "Bench" };
+  const rows = [
+    { ...base, setId: "s", parentSetId: null, weightKg: 60, reps: 10 },
+    { ...base, setId: "d", parentSetId: "s", weightKg: 40, reps: 8 },
+    { ...base, exerciseId: "row", exerciseName: "Row", setId: "r", parentSetId: null, weightKg: 50, reps: 5 },
+  ];
+  assert.deepEqual(reporting.workoutReports(rows)[0], { id: "a", name: "Day A", startedAt: 1000,
+    endedAt: 61000, durationSeconds: 60, sets: 2, reps: 23, volumeKg: 1170 });
+  assert.equal(reporting.exerciseReports(rows).find((s) => s.exerciseId === "bench").volumeKg, 920);
+  assert.deepEqual(reporting.workoutSummary(rows), { workouts: 1, durationSeconds: 60, sets: 2, reps: 23, volumeKg: 1170 });
+  assert.deepEqual(reporting.workoutSummary([]), { workouts: 0, durationSeconds: 0, sets: 0, reps: 0, volumeKg: 0 });
+});
+
+test("record history uses prior sessions and ignores equal weights", () => {
+  const rows = [row("a", day(5), 50), row("b", day(6), 60), row("c", day(7), 60, 15), row("d", day(8), 55)];
+  assert.deepEqual(reporting.recordHistory(rows).map((r) => r.workoutId), ["a", "b"]);
+  assert.deepEqual(reporting.recordHistory(rows.filter((r) => r.workoutId !== "b")).map((r) => r.workoutId), ["a", "c"]);
+});
+
+test("local date ranges include the last day and exclude the next midnight", () => {
+  const range = reporting.localDayRange(day(5), day(7));
+  assert.equal(reporting.inRange(day(7).getTime(), range), true);
+  assert.equal(reporting.inRange(new Date(2026, 0, 8).getTime(), range), false);
+  assert.throws(() => reporting.localDayRange(day(8), day(5)));
+});

@@ -1,0 +1,82 @@
+export type ReportingSet = {
+  workoutId: string; workoutName: string; startedAt: number; endedAt: number;
+  exerciseId: string; exerciseName: string; setId: string; parentSetId: string | null;
+  weightKg: number; reps: number;
+};
+
+export type DateRange = { start: number; endExclusive: number };
+
+export function inRange(time: number, range: DateRange) {
+  return time >= range.start && time < range.endExclusive;
+}
+
+// Calendar boundaries use local dates, including across daylight-saving changes.
+export function localDayRange(first: Date, last: Date): DateRange {
+  const start = new Date(first.getFullYear(), first.getMonth(), first.getDate());
+  const end = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
+  if (end <= start) throw new Error("End date must be on or after start date.");
+  return { start: start.getTime(), endExclusive: end.getTime() };
+}
+
+export function workoutReports(rows: ReportingSet[]) {
+  const workouts = new Map<string, {
+    id: string; name: string; startedAt: number; endedAt: number;
+    durationSeconds: number; sets: number; reps: number; volumeKg: number;
+  }>();
+  for (const row of rows) {
+    let workout = workouts.get(row.workoutId);
+    if (!workout) {
+      workout = { id: row.workoutId, name: row.workoutName, startedAt: row.startedAt, endedAt: row.endedAt,
+        durationSeconds: Math.max(0, Math.floor((row.endedAt - row.startedAt) / 1000)), sets: 0, reps: 0, volumeKg: 0 };
+      workouts.set(row.workoutId, workout);
+    }
+    if (!row.parentSetId) workout.sets++;
+    workout.reps += row.reps;
+    workout.volumeKg += row.weightKg * row.reps;
+  }
+  return [...workouts.values()].sort((a, b) => a.startedAt - b.startedAt || a.id.localeCompare(b.id));
+}
+
+export function workoutSummary(rows: ReportingSet[]) {
+  const reports = workoutReports(rows);
+  return reports.reduce((total, workout) => ({
+    workouts: total.workouts + 1,
+    durationSeconds: total.durationSeconds + workout.durationSeconds,
+    sets: total.sets + workout.sets,
+    reps: total.reps + workout.reps,
+    volumeKg: total.volumeKg + workout.volumeKg,
+  }), { workouts: 0, durationSeconds: 0, sets: 0, reps: 0, volumeKg: 0 });
+}
+
+export function exerciseReports(rows: ReportingSet[]) {
+  const sessions = new Map<string, {
+    workoutId: string; startedAt: number; endedAt: number; exerciseId: string; exerciseName: string;
+    maxWeightKg: number; maxReps: number; volumeKg: number; sets: number;
+  }>();
+  for (const row of rows) {
+    const key = `${row.workoutId}:${row.exerciseId}`;
+    let session = sessions.get(key);
+    if (!session) {
+      session = { workoutId: row.workoutId, startedAt: row.startedAt, endedAt: row.endedAt,
+        exerciseId: row.exerciseId, exerciseName: row.exerciseName, maxWeightKg: 0, maxReps: 0, volumeKg: 0, sets: 0 };
+      sessions.set(key, session);
+    }
+    session.maxWeightKg = Math.max(session.maxWeightKg, row.weightKg);
+    session.maxReps = Math.max(session.maxReps, row.reps);
+    session.volumeKg += row.weightKg * row.reps;
+    if (!row.parentSetId) session.sets++;
+  }
+  return [...sessions.values()].sort((a, b) => a.endedAt - b.endedAt ||
+    a.workoutId.localeCompare(b.workoutId) || a.exerciseId.localeCompare(b.exerciseId));
+}
+
+// Calculate against all prior sessions before applying a display date range.
+export function recordHistory(rows: ReportingSet[]) {
+  const best = new Map<string, number>();
+  return exerciseReports(rows).filter((session) => {
+    const previous = best.get(session.exerciseId);
+    if (previous !== undefined && session.maxWeightKg <= previous) return false;
+    best.set(session.exerciseId, session.maxWeightKg);
+    return true;
+  });
+}

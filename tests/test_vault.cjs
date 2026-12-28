@@ -25,6 +25,7 @@ const workoutRepository = require("../src/features/workouts/repositories/workout
 const { saveHistory } = require("../src/features/workouts/services/workout.service.ts");
 const { getWorkoutDetail } = require("../src/features/workouts/repositories/history.repository.ts");
 const rest = require("../src/features/workouts/repositories/rest-timer.repository.ts");
+const { getReportingSets } = require("../src/features/progress/services/reporting.repository.ts");
 const { moveItem, moveSetGroup, moveDrop } = require("../src/features/workouts/services/drop-sets.ts");
 for (const file of ["0000_wealthy_vance_astro.sql", "0001_slippery_fat_cobra.sql",
   "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql", "0004_short_brother_voodoo.sql",
@@ -215,4 +216,17 @@ test("reordering keeps drops attached and persists historical order", () => {
   assert.equal(saved[1].id, uuid(4));
   assert.equal(saved[2].weightKg, 30);
   assert.equal(saved[2].parentSetId, uuid(4));
+});
+
+test("reporting queries exclude active and deleted workouts and respect date ranges", () => {
+  importPortableData(fixture(), "replace");
+  const rows = getReportingSets();
+  assert.equal(rows.length, 1);
+  assert.equal(getReportingSets({ start: rows[0].startedAt + 1, endExclusive: rows[0].startedAt + 1000 }).length, 0);
+  const active = workoutRepository.startWorkout();
+  workoutRepository.addExercise(active, uuid(1));
+  assert.equal(getReportingSets().length, 1);
+  sqlite.prepare("UPDATE workouts SET deleted_at = 1 WHERE id = ?").run(uuid(2));
+  assert.equal(getReportingSets().length, 0);
+  workoutRepository.finishWorkout(active, true);
 });

@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P1 — Gym Ready is implemented for local Android testing. P2 — Advanced Workout Logging is implemented and awaits Android verification. iOS, lint cleanup and production distribution are deferred.
+P3 — Reporting and Analytics is in progress. P3-01 reporting foundation and P3-02 workout analytics are implemented and automatically verified. P3 Android verification remains pending. P1 is implemented for local Android testing. P2 Android acceptance substantially passed, with remaining checks listed below. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 

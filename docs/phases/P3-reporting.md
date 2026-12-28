@@ -8,5 +8,13 @@ Provide comprehensive but honest workout and exercise progression reporting.
 
 Exercise history, weight/repetition/volume progression, PR history, workout frequency and duration, date filtering, weekly/monthly summaries, graph/list/calendar views, and consistency reporting.
 
-Metric definitions and graphing library selection must be finalized before implementation.
+## Approved direction
+
+Use the existing `react-native-svg` dependency for line and bar charts. Keep reporting local and derive results from completed, non-deleted workout history. Use device-local calendar dates for filters and summaries.
+
+## Implementation status
+
+P3-01 reporting foundation is implemented and covered by automated tests. Workout and exercise report aggregation, date boundaries and chronological weight records are available in the progress services. Reporting screens, charts, summaries and calendar navigation remain planned.
+
+P3-02 is implemented. Progress displays all-time workout count, duration, completed parent sets, repetitions and volume. Android verification remains pending.
 
