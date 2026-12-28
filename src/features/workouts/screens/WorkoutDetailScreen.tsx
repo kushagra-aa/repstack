@@ -9,6 +9,8 @@ import { formatWeight } from "@/features/settings/services/preferences";
 import { Action, ErrorMessage, ui } from "../components/WorkoutUI";
 import { WorkoutSummary } from "../components/WorkoutSummary";
 import { deleteWorkout, getWorkoutDetail } from "../repositories/history.repository";
+import { groupSupersets } from "../services/supersets";
+import { groupDropSets } from "../services/drop-sets";
 
 export function WorkoutDetailScreen() {
   const alert = useAppDialog();
@@ -42,11 +44,15 @@ export function WorkoutDetailScreen() {
         <Text style={ui.title}>{workout.name}</Text>
         <Text style={ui.subtitle}>{new Date(workout.startedAt).toLocaleString()}</Text>
         <WorkoutSummary startedAt={workout.startedAt} endedAt={workout.endedAt} sets={workout.entries.flatMap((entry) => entry.sets)} />
-        {workout.entries.map((entry) => <View key={entry.id} style={ui.card}>
-          <Text style={ui.title}>{entry.exercise.name}</Text>
-          {entry.sets.map((set, index) => <Text key={set.id} style={ui.text}>
-            Set {index + 1} · {set.weightKg === null ? "—" : formatWeight(set.weightKg, preferences.weightUnit)} {preferences.weightUnit} × {set.reps ?? "—"} reps · {set.completed ? "Complete" : "Incomplete"}
-          </Text>)}
+        {groupSupersets(workout.entries).map((group) => <View key={group[0].id} style={ui.card}>
+          {group.length > 1 && <Text style={ui.title}>Superset</Text>}
+          {Array.from({ length: Math.max(...group.map((entry) => groupDropSets(entry.sets).length)) }, (_, index) =>
+            <View key={index}>
+              {group.length > 1 && <Text style={ui.subtitle}>Round {index + 1}</Text>}
+              {group.map((entry) => groupDropSets(entry.sets)[index]?.map((set, dropIndex) => <Text key={set.id} style={ui.text}>
+                {entry.exercise.name} · {dropIndex ? `Drop ${dropIndex}` : `Set ${index + 1}`} · {set.weightKg === null ? "—" : formatWeight(set.weightKg, preferences.weightUnit)} {preferences.weightUnit} × {set.reps ?? "—"} reps · {set.completed ? "Complete" : "Incomplete"}
+              </Text>))}
+            </View>)}
         </View>)}
         <Action title="Edit workout" onPress={() => router.push({ pathname: "/workout-edit", params: { id } })} />
         <Action title="Delete workout" secondary onPress={remove} />

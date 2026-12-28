@@ -10,9 +10,11 @@ The JSON document has `format: "repstack"`, `version: 2`, `exportedAt`, `exercis
 
 - All IDs are UUID strings. Timestamps are ISO 8601 UTC strings. Measurement timestamps use whole seconds to match the legacy measurement store. Imports with subsecond measurement timestamps are rejected.
 - Exercises contain `id`, `name`, `muscle`, `equipment`, `trackingType`, `catalogueVersion`, `isCustom`, `favorite` and `hidden`. The current tracking type is `weight_reps`.
-- Workouts contain `id`, `name`, `startedAt`, `endedAt`, `createdAt`, `updatedAt` and ordered `entries`. Entries contain `id`, `exerciseId`, `createdAt`, `updatedAt` and ordered `sets`. Sets contain `id`, `weightKg`, `reps`, `completed`, `createdAt` and `updatedAt`. Incomplete sets can have null values.
+- Workouts contain `id`, `name`, `startedAt`, `endedAt`, `createdAt`, `updatedAt` and ordered `entries`. Entries contain `id`, `exerciseId`, `supersetId`, `createdAt`, `updatedAt` and ordered `sets`. A superset ID is null for unpaired entries or shared by exactly two different exercises in the same workout. Older v2 files without this field and v1 files import as unpaired. Sets contain `id`, `weightKg`, `reps`, `completed`, `createdAt` and `updatedAt`. Incomplete sets can have null values.
 - Measurements contain `id`, `type`, `value`, `measuredAt` and `createdAt`. Weight and muscle mass use kg, chest and waist use cm, and body fat uses percent. Existing chest and waist entries use inches locally and are converted at the file boundary.
 - Settings contain `weightUnit` (kg or lb), `weeklyTarget` (1–7), `prefill` and `haptics`.
+
+Sets may contain `parentSetId` to identify a drop attached to a normal set in the same entry. Older files without this field import as normal sets. Completed drops require a completed parent.
 
 Active, discarded and soft-deleted workouts are excluded. The exercise definitions referenced by the exported workouts are included. Files are validated for version, field values, duplicate IDs and references before any write. The picker accepts files up to 20 MB.
 

@@ -8,10 +8,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
 import { SetRow } from "../components/SetRow";
+import { SupersetAction } from "../components/SupersetAction";
 import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
 import * as repository from "../repositories/workout.repository";
 import { saveSet } from "../services/workout.service";
 import { formatDuration, workoutTotals } from "../services/workout.metrics";
+import { groupSupersets } from "../services/supersets";
+import { groupDropSets } from "../services/drop-sets";
 
 export function ActiveWorkoutScreen() {
   const alert = useAppDialog();
@@ -82,6 +85,49 @@ export function ActiveWorkoutScreen() {
       { text: "Remove", style: "destructive", onPress: () => { mutate(action); } }]);
   }
 
+  function renderSet(entry: NonNullable<typeof workout>["entries"][number], set: NonNullable<typeof workout>["entries"][number]["sets"][number],
+    index: number, dropIndex = 0) {
+    if (!set || !workout) return null;
+    return <View key={set.id}>
+      {!dropIndex && entry.previous?.sets[index] && <Text style={ui.subtitle}>
+        Previous · {formatWeight(entry.previous.sets[index].weightKg ?? 0, preferences.weightUnit)} {preferences.weightUnit} × {entry.previous.sets[index].reps}
+      </Text>}
+      <SetRow key={preferences.weightUnit} record={set} index={index} label={dropIndex ? `Drop ${dropIndex}` : undefined} unit={preferences.weightUnit}
+        save={(values) => {
+          const saved = mutate(() => saveSet(workout.id, entry.id, set.id, values));
+          if (saved && values.completed && !set.completed) feedback();
+          return saved;
+        }}
+      remove={() => confirmRemove("Remove set?", "This set and any attached drops will be removed.",
+          () => repository.removeSet(workout.id, entry.id, set.id))} />
+      {!dropIndex && <Action title="Add drop" secondary onPress={() => {
+        mutate(() => repository.addDropSet(workout.id, entry.id, set.id));
+      }} />}
+    </View>;
+  }
+
+  function renderSetGroup(entry: NonNullable<typeof workout>["entries"][number], index: number) {
+    const group = groupDropSets(entry.sets)[index];
+    return group?.map((set, dropIndex) => renderSet(entry, set, index, dropIndex));
+  }
+
+  function entryActions(entry: NonNullable<typeof workout>["entries"][number]) {
+    if (!workout) return null;
+    return <View style={{ gap: 8 }}>
+      <SupersetAction entry={entry} entries={workout.entries} label={(item) => item.exercise.name}
+        link={(other) => {
+          if (mutate(() => repository.linkSuperset(workout.id, entry.id, other))) {
+            setCollapsed((old) => { const next = new Set(old); next.delete(entry.id); next.delete(other); return next; });
+          }
+        }}
+        unlink={() => { mutate(() => repository.unlinkSuperset(workout.id, entry.id)); }} />
+      <Action title="Add set" secondary icon={<Plus size={18} color={colors.text} />}
+        onPress={() => { if (mutate(() => repository.addSet(workout.id, entry.id))) feedback(); }} />
+      <Action title="Remove exercise" secondary onPress={() => confirmRemove("Remove exercise?",
+        "This removes the exercise and its sets from this workout.", () => repository.removeExercise(workout.id, entry.id))} />
+    </View>;
+  }
+
   return <SafeAreaView style={ui.screen}>
     <View style={ui.header}>
       <Action title="Minimize" secondary onPress={() => router.replace("/")} />
@@ -101,7 +147,34 @@ export function ActiveWorkoutScreen() {
         <Text style={ui.title}>Ready to lift</Text>
         <Text style={ui.subtitle}>Add your first exercise to start logging sets.</Text>
       </View>}
-      {workout.entries.map((entry) => <View key={entry.id} style={ui.card}>
+      {groupSupersets(workout.entries).map((group) => group.length > 1 ? <View key={group[0].id} style={ui.card}>
+        <Pressable accessibilityRole="button" accessibilityState={{ expanded: !collapsed.has(group[0].id) }}
+          onPress={() => setCollapsed((old) => {
+            const next = new Set(old);
+            if (next.has(group[0].id)) next.delete(group[0].id); else next.add(group[0].id);
+            return next;
+          })} style={{ minHeight: 48, justifyContent: "center" }}>
+          <View style={ui.row}>
+            {collapsed.has(group[0].id) ? <ChevronRight size={20} color={colors.muted} /> : <ChevronDown size={20} color={colors.muted} />}
+            <Text style={ui.title}>Superset</Text>
+          </View>
+          <Text style={ui.subtitle}>{group.map((entry) => entry.exercise.name).join(" + ")}</Text>
+        </Pressable>
+        {!collapsed.has(group[0].id) && <>
+        {Array.from({ length: Math.max(...group.map((entry) => groupDropSets(entry.sets).length)) }, (_, index) =>
+          <View key={index} style={{ gap: 8 }}>
+            <Text style={ui.subtitle}>Round {index + 1}</Text>
+            {group.map((entry) => groupDropSets(entry.sets)[index] && <View key={entry.id}>
+              <Text style={ui.text}>{entry.exercise.name}</Text>
+              {renderSetGroup(entry, index)}
+            </View>)}
+          </View>)}
+        {group.map((entry) => <View key={entry.id} style={{ gap: 6 }}>
+          <Text style={ui.text}>{entry.exercise.name}</Text>
+          {entryActions(entry)}
+        </View>)}
+        </>}
+      </View> : group.map((entry) => <View key={entry.id} style={ui.card}>
         <View style={ui.row}>
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: !collapsed.has(entry.id) }}
             onPress={() => setCollapsed((old) => { const next = new Set(old); if (next.has(entry.id)) next.delete(entry.id); else next.add(entry.id); return next; })}
@@ -110,30 +183,16 @@ export function ActiveWorkoutScreen() {
               {collapsed.has(entry.id) ? <ChevronRight size={20} color={colors.muted} /> : <ChevronDown size={20} color={colors.muted} />}
               <Text style={[ui.title, { flex: 1 }]}>{entry.exercise.name}</Text>
             </View>
-            <Text style={ui.subtitle}>{entry.sets.filter((set) => set.completed).length}/{entry.sets.length} sets complete · {entry.exercise.equipment}</Text>
+            <Text style={ui.subtitle}>{entry.sets.filter((set) => !set.parentSetId && set.completed).length}/{groupDropSets(entry.sets).length} sets complete · {entry.exercise.equipment}</Text>
           </Pressable>
           <Action title="Remove" secondary onPress={() => confirmRemove("Remove exercise?",
             "This removes the exercise and its sets from this workout.", () => repository.removeExercise(workout.id, entry.id))} />
         </View>
         {!collapsed.has(entry.id) && <>
-        {entry.sets.map((set, index) => <View key={set.id}>
-          {entry.previous?.sets[index] && <Text style={ui.subtitle}>
-            Previous · {formatWeight(entry.previous.sets[index].weightKg ?? 0, preferences.weightUnit)} {preferences.weightUnit} × {entry.previous.sets[index].reps}
-          </Text>}
-          <SetRow key={preferences.weightUnit} record={set} index={index} unit={preferences.weightUnit}
-          save={(values) => {
-            const saved = mutate(() => saveSet(workout.id, entry.id, set.id, values));
-            if (saved && values.completed && !set.completed && preferences.haptics) {
-              void import("expo-haptics").then((haptics) => haptics.selectionAsync()).catch(() => {});
-            }
-            return saved;
-          }}
-          remove={() => confirmRemove("Remove set?", "This set will be removed from the workout.",
-            () => repository.removeSet(workout.id, entry.id, set.id))} />
-        </View>)}
-        <Action title="Add set" icon={<Plus size={18} color={colors.text} />} secondary onPress={() => { if (mutate(() => repository.addSet(workout.id, entry.id))) feedback(); }} />
+        {groupDropSets(entry.sets).map((_, index) => renderSetGroup(entry, index))}
+        {entryActions(entry)}
         </>}
-      </View>)}
+      </View>))}
     </ScrollView>
     <View style={{ padding: 16, borderTopWidth: 1, borderColor: "#303034" }}>
       <Action title="Add exercise" icon={<Plus size={18} color={colors.text} />} onPress={() => { feedback(); router.push("/exercise-picker"); }} />

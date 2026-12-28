@@ -24,3 +24,12 @@ test("duration handles empty and reversed times", () => {
   assert.equal(metrics.formatDuration(3661), "1:01:01");
   assert.equal(metrics.formatDuration(61), "01:01");
 });
+
+test("drops add reps and volume without adding a completed set", () => {
+  const totals = metrics.workoutTotals(0, 1000, [
+    { id: "parent", completed: true, weightKg: 60, reps: 10 },
+    { parentSetId: "parent", completed: true, weightKg: 40, reps: 8 },
+    { parentSetId: "parent", completed: false, weightKg: 30, reps: 5 },
+  ]);
+  assert.deepEqual(totals, { durationSeconds: 1, sets: 1, reps: 18, volume: 920 });
+});

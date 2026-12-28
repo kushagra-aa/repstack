@@ -7,10 +7,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { DateTimeField } from "../components/DateTimeField";
 import { SetRow } from "../components/SetRow";
+import { SupersetAction } from "../components/SupersetAction";
 import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
 import { getWorkoutDetail, type HistoryDraft } from "../repositories/history.repository";
 import { getCatalogue } from "../repositories/workout.repository";
 import { saveHistory } from "../services/workout.service";
+import { groupDropSets } from "../services/drop-sets";
 
 export function WorkoutEditScreen() {
   const alert = useAppDialog();
@@ -24,7 +26,7 @@ export function WorkoutEditScreen() {
       if (!workout || workout.endedAt === null) return { draft: null, error: "Workout unavailable." };
       const draft: HistoryDraft = { name: workout.name, startedAt: workout.startedAt, endedAt: workout.endedAt,
         entries: workout.entries.map((entry) => ({ id: entry.id, exerciseId: entry.exerciseId,
-          name: entry.exercise.name, sets: entry.sets })) };
+          name: entry.exercise.name, supersetId: entry.supersetId, sets: entry.sets })) };
       return { draft, error: null };
     } catch (cause) { return { draft: null, error: cause instanceof Error ? cause.message : "Could not load workout." }; }
   });
@@ -53,7 +55,11 @@ export function WorkoutEditScreen() {
   function removeEntry(entryId: string) {
     alert("Remove exercise?", "Its sets will also be removed when you save.", [
       { text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: () => {
-        if (draft) change({ ...draft, entries: draft.entries.filter((entry) => entry.id !== entryId) });
+        if (draft) {
+          const removed = draft.entries.find((entry) => entry.id === entryId);
+          change({ ...draft, entries: draft.entries.filter((entry) => entry.id !== entryId)
+            .map((entry) => removed?.supersetId && entry.supersetId === removed.supersetId ? { ...entry, supersetId: null } : entry) });
+        }
       } },
     ]);
   }
@@ -94,15 +100,37 @@ export function WorkoutEditScreen() {
           <Text style={[ui.title, { flex: 1 }]}>{entry.name}</Text>
           <Action title="Remove" secondary onPress={() => removeEntry(entry.id)} />
         </View>
-        {entry.sets.map((set, index) => <SetRow key={set.id} record={set} index={index} unit={preferences.weightUnit}
+        {entry.supersetId && <Text style={ui.subtitle}>Superset · {draft.entries.find((other) => other.id !== entry.id && other.supersetId === entry.supersetId)?.name}</Text>}
+        <SupersetAction entry={entry} entries={draft.entries} label={(item) => item.name}
+          link={(otherId) => {
+            const supersetId = tempId();
+            change({ ...draft, entries: draft.entries.map((item) =>
+              item.id === entry.id || item.id === otherId ? { ...item, supersetId } : item) });
+          }}
+          unlink={() => change({ ...draft, entries: draft.entries.map((item) =>
+            item.supersetId === entry.supersetId ? { ...item, supersetId: null } : item) })} />
+        {groupDropSets(entry.sets).map((group, index) => <View key={group[0].id} style={{ gap: 8 }}>
+          {group.map((set, dropIndex) => <SetRow key={set.id} record={set} index={index}
+          label={dropIndex ? `Drop ${dropIndex}` : undefined} unit={preferences.weightUnit}
           save={(values) => {
-            updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.map((item) => item.id === set.id ? { ...item, ...values } : item) }));
+            if (set.parentSetId && values.completed && !entry.sets.find((item) => item.id === set.parentSetId)?.completed) {
+              setError("Complete the parent set first."); return false;
+            }
+            setError(null);
+            updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.map((item) =>
+              item.id === set.id ? { ...item, ...values } :
+                item.parentSetId === set.id && !values.completed ? { ...item, completed: false } : item) }));
             return true;
           }}
-          remove={() => alert("Remove set?", "This set will be removed when you save.", [
+          remove={() => alert("Remove set?", "This set and any attached drops will be removed when you save.", [
             { text: "Cancel", style: "cancel" }, { text: "Remove", style: "destructive", onPress: () =>
-              updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.filter((item) => item.id !== set.id) })) },
+              updateEntry(entry.id, (current) => ({ ...current, sets: current.sets.filter((item) => item.id !== set.id && item.parentSetId !== set.id) })) },
           ])} />)}
+          <Action title="Add drop" secondary onPress={() => updateEntry(entry.id, (current) => ({
+            ...current, sets: [...current.sets, { id: tempId(), parentSetId: group[0].id,
+              weightKg: group[0].weightKg, reps: null, completed: false }],
+          }))} />
+        </View>)}
         <Action title="+ Add set" secondary onPress={() => updateEntry(entry.id, (current) => ({
           ...current, sets: [...current.sets, { id: tempId(), weightKg: null, reps: null, completed: false }],
         }))} />
@@ -119,7 +147,7 @@ export function WorkoutEditScreen() {
           <TextInput style={ui.input} placeholder="Search exercises..." placeholderTextColor={colors.muted}
             value={search} onChangeText={setSearch} accessibilityLabel="Search exercises" />
         </View>
-        <FlatList data={catalogue.filter((exercise) => exercise.name.toLowerCase().includes(search.trim().toLowerCase()))}
+        <FlatList data={catalogue.filter((exercise) => !exercise.hidden && exercise.name.toLowerCase().includes(search.trim().toLowerCase()))}
           keyExtractor={(item) => item.id} keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: 16, gap: 8 }}
           renderItem={({ item }) => <Pressable accessibilityRole="button" onPress={() => addExercise(item)} style={ui.card}>

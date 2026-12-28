@@ -14,5 +14,5 @@ Add schema relationships through reviewed migrations, preserve P1 records, test 
 
 ## Implementation status
 
-Custom exercise creation/editing and favorites/hiding are implemented with migration and Vault v2 support. Automated checks pass. Android verification remains pending. Supersets, drop sets, rest timers and advanced historical editing remain planned.
+Custom exercise creation/editing, favorites/hiding, two-exercise supersets and drop sets are implemented with additive migrations and Vault v2 support. Supersets and drops can be edited in active workouts and history. Automated checks cover migrations and Vault round trips. Android verification remains pending. Rest timers and remaining advanced historical editing are planned.
 

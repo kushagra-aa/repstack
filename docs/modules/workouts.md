@@ -34,7 +34,9 @@ Start an empty workout immediately, assign a default date-based name, add exerci
 
 ## Deferred
 
-Supersets, drop sets, rest timers, custom exercises, and advanced set relationships belong to P2.
+Two-exercise supersets and drop sets are implemented for active and historical workouts. Pair two different unpaired exercises to display their sets in alternating rounds. Unequal set counts are supported. Unlinking preserves all sets. Removing either exercise unlinks the remaining one.
+
+Add drops to a normal set. A drop can be completed after its parent is complete. Unchecking the parent unchecks its drops. Removing the parent removes its drops. Completed drops contribute to repetitions, volume and personal records; the parent counts as one completed set. Rest timers remain planned for P2.
 
 
 ## Gym interaction updates

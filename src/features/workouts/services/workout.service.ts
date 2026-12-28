@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import { saveWorkoutHistory, type HistoryDraft } from "../repositories/history.repository";
 import { updateSet } from "../repositories/workout.repository";
+import { validSupersets } from "./supersets";
+import { validDropSets } from "./drop-sets";
 
 const setValues = z.object({
   weightKg: z.number().finite().nonnegative().nullable(),
@@ -20,10 +22,13 @@ const historySchema = z.object({
   startedAt: z.number().int().nonnegative(),
   endedAt: z.number().int().nonnegative(),
   entries: z.array(z.object({
-    id: z.string(), exerciseId: z.string(), name: z.string(),
-    sets: z.array(setValues.extend({ id: z.string() })),
+    id: z.string(), exerciseId: z.string(), name: z.string(), supersetId: z.string().nullable().optional(),
+    sets: z.array(setValues.extend({ id: z.string(), parentSetId: z.string().nullable().optional() })),
   })),
 }).refine((value) => value.endedAt >= value.startedAt, "End must be at or after start.")
+  .refine((value) => validSupersets(value.entries), "Each superset needs two different exercises.")
+  .refine((value) => value.entries.every((entry) => validDropSets(entry.sets)),
+    "Each drop needs a completed parent before it can be completed.")
   .refine((value) => value.entries.some((entry) => entry.sets.some((set) => set.completed)),
     "Keep at least one completed set.");
 

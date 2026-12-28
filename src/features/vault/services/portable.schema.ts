@@ -2,13 +2,15 @@ import { z } from "zod";
 
 import { MEASUREMENT_TYPES } from "@/constants/measurements";
 import { preferencesSchema } from "@/features/settings/services/preferences";
+import { validSupersets } from "@/features/workouts/services/supersets";
+import { validDropSets } from "@/features/workouts/services/drop-sets";
 
 const id = z.string().uuid();
 const instant = z.string().datetime().refine((value) => Number.isFinite(Date.parse(value)), "Invalid timestamp.");
 const measurementInstant = instant.refine((value) => Date.parse(value) % 1000 === 0,
   "Measurement timestamps must use whole seconds.");
 const setSchema = z.object({
-  id, weightKg: z.number().finite().nonnegative().nullable(),
+  id, parentSetId: id.nullable().default(null), weightKg: z.number().finite().nonnegative().nullable(),
   reps: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).nullable(), completed: z.boolean(),
   createdAt: instant, updatedAt: instant,
 }).refine((set) => !set.completed || (set.weightKg !== null && set.reps !== null), "Completed sets need weight and reps.");
@@ -20,7 +22,8 @@ const portableBase = z.object({
   exportedAt: instant,
   workouts: z.array(z.object({
     id, name: z.string().trim().min(1).max(120), startedAt: instant, endedAt: instant, createdAt: instant, updatedAt: instant,
-    entries: z.array(z.object({ id, exerciseId: id, createdAt: instant, updatedAt: instant, sets: z.array(setSchema) })),
+    entries: z.array(z.object({ id, exerciseId: id, supersetId: id.nullable().default(null),
+      createdAt: instant, updatedAt: instant, sets: z.array(setSchema) })),
   }).refine((workout) => Date.parse(workout.endedAt) >= Date.parse(workout.startedAt), "Workout ends before it starts.")
     .refine((workout) => workout.entries.some((entry) => entry.sets.some((set) => set.completed)), "Workout needs a completed set.")),
   measurements: z.array(z.object({
@@ -30,7 +33,10 @@ const portableBase = z.object({
 });
 const portableSchema = z.union([
   portableBase.extend({ version: z.literal(1), exercises: z.array(exerciseSchema) }).transform((data) => ({
-    ...data, version: 2 as const, exercises: data.exercises.map((exercise) => ({
+    ...data, version: 2 as const, workouts: data.workouts.map((workout) => ({
+      ...workout, entries: workout.entries.map((entry) => ({ ...entry, supersetId: null,
+        sets: entry.sets.map((set) => ({ ...set, parentSetId: null })) })),
+    })), exercises: data.exercises.map((exercise) => ({
       ...exercise, isCustom: false, favorite: false, hidden: false,
     })),
   })),
@@ -45,6 +51,18 @@ const portableSchema = z.union([
   unique(data.workouts.map((item) => item.id), "workouts");
   unique(data.measurements.map((item) => item.id), "measurements");
   const entries = data.workouts.flatMap((workout) => workout.entries);
+  const groups = new Set<string>();
+  for (const workout of data.workouts) {
+    if (workout.entries.some((entry) => !validDropSets(entry.sets))) {
+      ctx.addIssue({ code: "custom", path: ["workouts"], message: "Invalid drop set relationship." });
+    }
+    if (!validSupersets(workout.entries)) ctx.addIssue({ code: "custom", path: ["workouts"], message: "Invalid superset pair." });
+    const ids = new Set(workout.entries.flatMap((entry) => entry.supersetId ? [entry.supersetId] : []));
+    for (const id of ids) {
+      if (groups.has(id)) ctx.addIssue({ code: "custom", path: ["workouts"], message: "Superset belongs to multiple workouts." });
+      groups.add(id);
+    }
+  }
   unique(entries.map((entry) => entry.id), "entries");
   unique(entries.flatMap((entry) => entry.sets.map((set) => set.id)), "sets");
   const exerciseIds = new Set(data.exercises.map((exercise) => exercise.id));

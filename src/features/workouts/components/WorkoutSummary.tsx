@@ -6,7 +6,7 @@ import { formatDuration, workoutTotals } from "../services/workout.metrics";
 import { ui } from "./WorkoutUI";
 
 export function WorkoutSummary({ startedAt, endedAt, sets }: {
-  startedAt: number; endedAt: number | null; sets: { completed: boolean; weightKg: number | null; reps: number | null }[];
+  startedAt: number; endedAt: number | null; sets: { completed: boolean; weightKg: number | null; reps: number | null; parentSetId?: string | null }[];
 }) {
   const totals = workoutTotals(startedAt, endedAt, sets);
   const { preferences } = usePreferences();

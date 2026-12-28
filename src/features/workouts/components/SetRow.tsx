@@ -9,9 +9,9 @@ import { colors, ui } from "./WorkoutUI";
 type SetRecord = { id: string; weightKg: number | null; reps: number | null; completed: boolean };
 type Values = Pick<SetRecord, "weightKg" | "reps" | "completed">;
 
-export function SetRow({ record, index, save, remove, unit = "kg" }: {
+export function SetRow({ record, index, label, save, remove, unit = "kg" }: {
   record: SetRecord; index: number; save: (values: Values) => boolean; remove: () => void;
-  unit?: Preferences["weightUnit"];
+  unit?: Preferences["weightUnit"]; label?: string;
 }) {
   const alert = useAppDialog();
   const [weight, setWeight] = useState(record.weightKg === null ? "" : Number(displayWeight(record.weightKg, unit).toFixed(3)).toString());
@@ -48,7 +48,7 @@ export function SetRow({ record, index, save, remove, unit = "kg" }: {
   return <View style={{ borderWidth: 1, borderColor: record.completed ? "#216347" : colors.border,
     borderRadius: 12, padding: 12, gap: 10, backgroundColor: record.completed ? "#103126" : "#121212" }}>
     <View style={ui.row}>
-      <Text style={[ui.text, { fontWeight: "700", minWidth: 48 }]}>Set {index + 1}</Text>
+      <Text style={[ui.text, { fontWeight: "700", minWidth: 48 }]}>{label ?? `Set ${index + 1}`}</Text>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={ui.subtitle}>Weight ({unit})</Text>
         <TextInput accessibilityLabel={`Set ${index + 1} weight in ${unit}`} keyboardType="decimal-pad"

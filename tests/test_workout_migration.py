@@ -71,6 +71,28 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT exercise_id FROM workout_exercises").fetchone(), ("e",))
         self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
 
+    def test_superset_migration_preserves_unpaired_entries(self):
+        self.db.commit()
+        for migration in ["0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql",
+                          "0004_short_brother_voodoo.sql", "0005_flashy_frog_thor.sql"]:
+            self.db.executescript((ROOT / "drizzle" / migration).read_text())
+        self.assertEqual(self.db.execute("SELECT id, exercise_id, superset_id FROM workout_exercises").fetchone(),
+                         ("we", "e", None))
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+    def test_drop_set_migration_preserves_sets_and_cascades(self):
+        self.db.execute("INSERT INTO sets VALUES ('s', 'we', 0, 60, 10, 1, 1, 1)")
+        self.db.commit()
+        for migration in ["0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql",
+                          "0004_short_brother_voodoo.sql", "0005_flashy_frog_thor.sql",
+                          "0006_natural_doomsday.sql"]:
+            self.db.executescript((ROOT / "drizzle" / migration).read_text())
+        self.assertEqual(self.db.execute("SELECT weight_kg, parent_set_id FROM sets WHERE id = 's'").fetchone(), (60, None))
+        self.db.execute("INSERT INTO sets (id, workout_exercise_id, position, weight_kg, reps, completed, created_at, updated_at, parent_set_id) VALUES ('d', 'we', 1, 40, 8, 1, 1, 1, 's')")
+        self.db.execute("DELETE FROM sets WHERE id = 's'")
+        self.assertEqual(self.db.execute("SELECT id FROM sets").fetchall(), [])
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
     def test_catalogue_ids_and_metadata(self):
         catalogue = json.loads((ROOT / "src/features/exercises/catalogue/starter.json").read_text())
         self.assertGreater(catalogue["version"], 0)

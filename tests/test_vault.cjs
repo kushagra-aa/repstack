@@ -21,8 +21,12 @@ const { sqlite } = require("./support/sqlite-client.cjs");
 const { importPortableData, exportPortableData } = require("../src/features/vault/services/vault.repository.ts");
 const { parsePortableData } = require("../src/features/vault/services/portable.schema.ts");
 const { saveExercise, getExercise, setExercisePreference } = require("../src/features/exercises/exercise.repository.ts");
+const workoutRepository = require("../src/features/workouts/repositories/workout.repository.ts");
+const { saveHistory } = require("../src/features/workouts/services/workout.service.ts");
+const { getWorkoutDetail } = require("../src/features/workouts/repositories/history.repository.ts");
 for (const file of ["0000_wealthy_vance_astro.sql", "0001_slippery_fat_cobra.sql",
-  "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql", "0004_short_brother_voodoo.sql"]) {
+  "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql", "0004_short_brother_voodoo.sql",
+  "0005_flashy_frog_thor.sql", "0006_natural_doomsday.sql"]) {
   sqlite.exec(fs.readFileSync(path.join(root, "drizzle", file), "utf8"));
 }
 
@@ -98,4 +102,78 @@ test("merge keeps local exercise preferences", () => {
   incoming.exercises[0].favorite = false;
   importPortableData(incoming, "merge");
   assert.equal(getExercise(uuid(1)).favorite, true);
+});
+
+test("supersets link, unlink and survive Vault round trips", () => {
+  importPortableData(fixture(), "replace");
+  const other = saveExercise({ name: "Row", muscle: "Back", equipment: "Cable" });
+  const workout = workoutRepository.startWorkout();
+  workoutRepository.addExercise(workout, uuid(1));
+  workoutRepository.addExercise(workout, other);
+  const [first, second] = workoutRepository.getActiveWorkout().entries;
+  workoutRepository.linkSuperset(workout, first.id, second.id);
+  assert.ok(workoutRepository.getActiveWorkout().entries[0].supersetId);
+  assert.throws(() => workoutRepository.linkSuperset(workout, first.id, second.id), /unpaired/);
+  workoutRepository.unlinkSuperset(workout, first.id);
+  assert.equal(workoutRepository.getActiveWorkout().entries[1].supersetId, null);
+  workoutRepository.linkSuperset(workout, first.id, second.id);
+  workoutRepository.removeExercise(workout, second.id);
+  assert.equal(workoutRepository.getActiveWorkout().entries[0].supersetId, null);
+  workoutRepository.finishWorkout(workout, true);
+
+  const data = exportPortableData();
+  const entry = data.workouts[0].entries[0];
+  entry.supersetId = uuid(80);
+  data.workouts[0].entries.push({ ...entry, id: uuid(81), exerciseId: other,
+    sets: entry.sets.map((set) => ({ ...set, id: uuid(82) })) });
+  importPortableData(data, "replace");
+  assert.equal(exportPortableData().workouts[0].entries[1].supersetId, uuid(80));
+  data.workouts[0].entries.pop();
+  assert.throws(() => parsePortableData(data), /superset/);
+});
+
+test("drop sets require a completed parent, cascade and survive Vault round trips", () => {
+  importPortableData(fixture(), "replace");
+  const workout = workoutRepository.startWorkout();
+  workoutRepository.addExercise(workout, uuid(1));
+  const entry = workoutRepository.getActiveWorkout().entries[0];
+  const parent = entry.sets[0].id;
+  workoutRepository.addDropSet(workout, entry.id, parent);
+  let sets = workoutRepository.getActiveWorkout().entries[0].sets;
+  const child = sets.find((set) => set.parentSetId === parent).id;
+  assert.throws(() => workoutRepository.updateSet(workout, entry.id, child,
+    { weightKg: 40, reps: 8, completed: true }), /parent/);
+  workoutRepository.updateSet(workout, entry.id, parent, { weightKg: 60, reps: 10, completed: true });
+  workoutRepository.updateSet(workout, entry.id, child, { weightKg: 40, reps: 8, completed: true });
+  workoutRepository.updateSet(workout, entry.id, parent, { weightKg: 60, reps: 10, completed: false });
+  sets = workoutRepository.getActiveWorkout().entries[0].sets;
+  assert.equal(sets.find((set) => set.id === child).completed, false);
+  workoutRepository.updateSet(workout, entry.id, parent, { weightKg: 60, reps: 10, completed: true });
+  workoutRepository.updateSet(workout, entry.id, child, { weightKg: 40, reps: 8, completed: true });
+  workoutRepository.finishWorkout(workout, false);
+  const exported = exportPortableData();
+  importPortableData(exported, "replace");
+  const imported = exportPortableData().workouts.find((item) => item.id === workout).entries[0].sets;
+  assert.equal(imported.find((set) => set.id === child).parentSetId, parent);
+  const invalid = JSON.parse(JSON.stringify(exported));
+  invalid.workouts.find((item) => item.id === workout).entries[0].sets.find((set) => set.id === child).parentSetId = uuid(999);
+  assert.throws(() => parsePortableData(invalid), /drop set/);
+  sqlite.prepare("DELETE FROM sets WHERE id = ?").run(parent);
+  assert.equal(sqlite.prepare("SELECT id FROM sets WHERE id = ?").get(child), undefined);
+});
+
+test("history edits resolve new parent and drop identifiers atomically", () => {
+  importPortableData(fixture(), "replace");
+  const detail = getWorkoutDetail(uuid(2));
+  const entry = detail.entries[0];
+  const draft = { name: detail.name, startedAt: detail.startedAt, endedAt: detail.endedAt,
+    entries: [{ id: entry.id, exerciseId: entry.exerciseId, name: entry.exercise.name,
+      sets: [...entry.sets, { id: "new-parent", weightKg: 50, reps: 8, completed: true },
+        { id: "new-drop", parentSetId: "new-parent", weightKg: 30, reps: 6, completed: true }] }] };
+  saveHistory(uuid(2), draft);
+  const sets = getWorkoutDetail(uuid(2)).entries[0].sets;
+  assert.equal(sets[2].parentSetId, sets[1].id);
+  draft.entries[0].sets[2].parentSetId = "missing";
+  assert.throws(() => saveHistory(uuid(2), draft), /drop/);
+  assert.equal(getWorkoutDetail(uuid(2)).entries[0].sets.length, 3);
 });

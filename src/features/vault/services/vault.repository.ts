@@ -19,9 +19,10 @@ export function exportPortableData(): PortableData {
         id: workout.id, name: workout.name, startedAt: iso(workout.startedAt), endedAt: iso(workout.endedAt),
         createdAt: iso(workout.createdAt), updatedAt: iso(workout.updatedAt),
         entries: entries.map((entry) => ({
-          id: entry.id, exerciseId: entry.exerciseId, createdAt: iso(entry.createdAt), updatedAt: iso(entry.updatedAt),
+          id: entry.id, exerciseId: entry.exerciseId, supersetId: entry.supersetId,
+          createdAt: iso(entry.createdAt), updatedAt: iso(entry.updatedAt),
           sets: tx.select().from(sets).where(eq(sets.workoutExerciseId, entry.id)).orderBy(sets.position).all()
-            .map((set) => ({ id: set.id, weightKg: set.weightKg, reps: set.reps, completed: set.completed,
+            .map((set) => ({ id: set.id, parentSetId: set.parentSetId, weightKg: set.weightKg, reps: set.reps, completed: set.completed,
               createdAt: iso(set.createdAt), updatedAt: iso(set.updatedAt) })),
         })),
       };
@@ -64,14 +65,20 @@ export function importPortableData(input: unknown, mode: "merge" | "replace") {
     }
     for (const workout of data.workouts) {
       if (tx.select({ id: workouts.id }).from(workouts).where(eq(workouts.id, workout.id)).get()) continue;
+      for (const groupId of new Set(workout.entries.flatMap((entry) => entry.supersetId ? [entry.supersetId] : []))) {
+        if (tx.select({ id: workoutExercises.id }).from(workoutExercises).where(eq(workoutExercises.supersetId, groupId)).get()) {
+          throw new Error("A superset identifier already belongs to another workout.");
+        }
+      }
       tx.insert(workouts).values({ id: workout.id, name: workout.name, status: "completed",
         startedAt: Date.parse(workout.startedAt), endedAt: Date.parse(workout.endedAt),
         createdAt: Date.parse(workout.createdAt), updatedAt: Date.parse(workout.updatedAt) }).run();
       for (const [position, entry] of workout.entries.entries()) {
-        tx.insert(workoutExercises).values({ id: entry.id, workoutId: workout.id, exerciseId: entry.exerciseId,
+        tx.insert(workoutExercises).values({ id: entry.id, workoutId: workout.id, exerciseId: entry.exerciseId, supersetId: entry.supersetId,
           position, createdAt: Date.parse(entry.createdAt), updatedAt: Date.parse(entry.updatedAt) }).run();
-        for (const [setPosition, set] of entry.sets.entries()) {
-          tx.insert(sets).values({ id: set.id, workoutExerciseId: entry.id, position: setPosition,
+        const orderedSets = [...entry.sets.filter((set) => !set.parentSetId), ...entry.sets.filter((set) => !!set.parentSetId)];
+        for (const set of orderedSets) {
+          tx.insert(sets).values({ id: set.id, workoutExerciseId: entry.id, position: entry.sets.indexOf(set), parentSetId: set.parentSetId,
             weightKg: set.weightKg, reps: set.reps, completed: set.completed,
             createdAt: Date.parse(set.createdAt), updatedAt: Date.parse(set.updatedAt) }).run();
         }

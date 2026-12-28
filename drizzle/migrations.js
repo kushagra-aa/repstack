@@ -6,6 +6,8 @@ import m0001 from './0001_slippery_fat_cobra.sql';
 import m0002 from './0002_curved_supreme_intelligence.sql';
 import m0003 from './0003_tough_boomer.sql';
 import m0004 from './0004_short_brother_voodoo.sql';
+import m0005 from './0005_flashy_frog_thor.sql';
+import m0006 from './0006_natural_doomsday.sql';
 
   export default {
     journal,
@@ -14,7 +16,9 @@ import m0004 from './0004_short_brother_voodoo.sql';
 m0001,
 m0002,
 m0003,
-m0004
+m0004,
+m0005,
+m0006
     }
   }
   

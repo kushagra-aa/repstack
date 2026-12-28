@@ -19,7 +19,7 @@ export function getWorkoutDetail(id: string) {
 export function listWorkoutHistory() {
   return db.select({
     workout: workouts,
-    setCount: sql<number>`coalesce(sum(case when ${sets.completed} = 1 then 1 else 0 end), 0)`,
+    setCount: sql<number>`coalesce(sum(case when ${sets.completed} = 1 and ${sets.parentSetId} is null then 1 else 0 end), 0)`,
     reps: sql<number>`coalesce(sum(case when ${sets.completed} = 1 then ${sets.reps} else 0 end), 0)`,
     volume: sql<number>`coalesce(sum(case when ${sets.completed} = 1 then ${sets.weightKg} * ${sets.reps} else 0 end), 0)`,
   }).from(workouts)
@@ -38,8 +38,8 @@ export function deleteWorkout(id: string) {
 
 export type HistoryDraft = {
   name: string; startedAt: number; endedAt: number;
-  entries: { id: string; exerciseId: string; name: string; sets: {
-    id: string; weightKg: number | null; reps: number | null; completed: boolean;
+  entries: { id: string; exerciseId: string; name: string; supersetId?: string | null; sets: {
+    id: string; parentSetId?: string | null; weightKg: number | null; reps: number | null; completed: boolean;
   }[] }[];
 };
 
@@ -49,6 +49,13 @@ export function saveWorkoutHistory(id: string, draft: HistoryDraft) {
       isNull(workouts.deletedAt))).get();
     if (!workout) throw new Error("Workout was not found.");
     const oldEntries = tx.select().from(workoutExercises).where(eq(workoutExercises.workoutId, id)).all();
+    const oldGroups = new Set(oldEntries.flatMap((entry) => entry.supersetId ? [entry.supersetId] : []));
+    const groupIds = new Map<string, string>();
+    for (const entry of draft.entries) {
+      if (entry.supersetId && !groupIds.has(entry.supersetId)) {
+        groupIds.set(entry.supersetId, oldGroups.has(entry.supersetId) ? entry.supersetId : newId(tx));
+      }
+    }
     const now = Date.now();
     const keepEntries = new Set(draft.entries.map((entry) => entry.id));
     for (const entry of oldEntries) {
@@ -62,17 +69,26 @@ export function saveWorkoutHistory(id: string, draft: HistoryDraft) {
       if (existing && existing.exerciseId !== entry.exerciseId) throw new Error("Exercise identity changed.");
       if (!tx.select().from(exercises).where(eq(exercises.id, entry.exerciseId)).get()) throw new Error("Exercise was not found.");
       const entryId = existing?.id ?? newId(tx);
-      if (existing) tx.update(workoutExercises).set({ position, updatedAt: now }).where(eq(workoutExercises.id, entryId)).run();
+      const supersetId = entry.supersetId ? groupIds.get(entry.supersetId) ?? null : null;
+      if (existing) tx.update(workoutExercises).set({ position, supersetId, updatedAt: now }).where(eq(workoutExercises.id, entryId)).run();
       else tx.insert(workoutExercises).values({ id: entryId, workoutId: id, exerciseId: entry.exerciseId,
-        position, createdAt: now, updatedAt: now }).run();
+        position, supersetId, createdAt: now, updatedAt: now }).run();
       const oldSets = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId)).all();
       const keepSets = new Set(entry.sets.map((set) => set.id));
-      for (const old of oldSets) if (!keepSets.has(old.id)) tx.delete(sets).where(eq(sets.id, old.id)).run();
-      for (const [setPosition, set] of entry.sets.entries()) {
+      const setIds = new Map(entry.sets.map((set) => [set.id, oldSets.find((old) => old.id === set.id)?.id ?? newId(tx)]));
+      for (const set of entry.sets) {
         const old = oldSets.find((item) => item.id === set.id);
-        const values = { weightKg: set.weightKg, reps: set.reps, completed: set.completed, position: setPosition, updatedAt: now };
+        if (old && old.parentSetId && !keepSets.has(old.parentSetId)) throw new Error("A drop needs its parent set.");
+      }
+      for (const old of oldSets) if (!keepSets.has(old.id)) tx.delete(sets).where(eq(sets.id, old.id)).run();
+      const ordered = [...entry.sets.filter((set) => !set.parentSetId), ...entry.sets.filter((set) => !!set.parentSetId)];
+      for (const set of ordered) {
+        const setPosition = entry.sets.indexOf(set);
+        const old = oldSets.find((item) => item.id === set.id);
+        const parentSetId = set.parentSetId ? setIds.get(set.parentSetId) ?? null : null;
+        const values = { weightKg: set.weightKg, reps: set.reps, completed: set.completed, parentSetId, position: setPosition, updatedAt: now };
         if (old) tx.update(sets).set(values).where(eq(sets.id, old.id)).run();
-        else tx.insert(sets).values({ ...values, id: newId(tx), workoutExerciseId: entryId, createdAt: now }).run();
+        else tx.insert(sets).values({ ...values, id: setIds.get(set.id)!, workoutExerciseId: entryId, createdAt: now }).run();
       }
     }
     tx.update(workouts).set({ name: draft.name, startedAt: draft.startedAt, endedAt: draft.endedAt, updatedAt: now })

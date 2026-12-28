@@ -102,11 +102,28 @@ export function addSet(workoutId: string, entryId: string) {
     const entry = requireEntry(tx, workoutId, entryId);
     const last = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId))
       .orderBy(sql`${sets.position} desc`).get();
-    const count = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId)).all().length;
+    const parents = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId)).orderBy(sets.position).all()
+      .filter((set) => !set.parentSetId);
+    const lastParent = parents[parents.length - 1];
+    const count = parents.length;
     const previous = getPreferences().prefill ? getPreviousSets(entry.exerciseId)?.sets[count] : null;
     const now = Date.now();
     tx.insert(sets).values({ id: newId(tx), workoutExerciseId: entryId, position: (last?.position ?? -1) + 1,
-      weightKg: previous?.weightKg ?? last?.weightKg ?? null, reps: previous?.reps ?? last?.reps ?? null, createdAt: now, updatedAt: now }).run();
+      weightKg: previous?.weightKg ?? lastParent?.weightKg ?? null, reps: previous?.reps ?? lastParent?.reps ?? null, createdAt: now, updatedAt: now }).run();
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function addDropSet(workoutId: string, entryId: string, parentId: string) {
+  db.transaction((tx) => {
+    requireEntry(tx, workoutId, entryId);
+    const parent = tx.select().from(sets).where(and(eq(sets.id, parentId), eq(sets.workoutExerciseId, entryId))).get();
+    if (!parent || parent.parentSetId) throw new Error("Choose a normal set for the drop.");
+    const last = tx.select().from(sets).where(eq(sets.workoutExerciseId, entryId))
+      .orderBy(sql`${sets.position} desc`).get();
+    const now = Date.now();
+    tx.insert(sets).values({ id: newId(tx), workoutExerciseId: entryId, parentSetId: parentId,
+      position: (last?.position ?? -1) + 1, weightKg: parent.weightKg, reps: null, createdAt: now, updatedAt: now }).run();
     touch(tx, workoutId);
   }, { behavior: "immediate" });
 }
@@ -115,9 +132,18 @@ export function updateSet(workoutId: string, entryId: string, setId: string,
   values: { weightKg: number | null; reps: number | null; completed: boolean }) {
   db.transaction((tx) => {
     requireEntry(tx, workoutId, entryId);
+    const current = tx.select().from(sets).where(and(eq(sets.id, setId), eq(sets.workoutExerciseId, entryId))).get();
+    if (!current) throw new Error("Set was not found.");
+    if (current.parentSetId && values.completed) {
+      const parent = tx.select().from(sets).where(eq(sets.id, current.parentSetId)).get();
+      if (!parent?.completed) throw new Error("Complete the parent set first.");
+    }
     const result = tx.update(sets).set({ ...values, updatedAt: Date.now() })
       .where(and(eq(sets.id, setId), eq(sets.workoutExerciseId, entryId))).run();
     if (!result.changes) throw new Error("Set was not found.");
+    if (!current.parentSetId && !values.completed) {
+      tx.update(sets).set({ completed: false, updatedAt: Date.now() }).where(eq(sets.parentSetId, setId)).run();
+    }
     touch(tx, workoutId);
   }, { behavior: "immediate" });
 }
@@ -133,9 +159,35 @@ export function removeSet(workoutId: string, entryId: string, setId: string) {
 
 export function removeExercise(workoutId: string, entryId: string) {
   db.transaction((tx) => {
-    requireEntry(tx, workoutId, entryId);
+    const entry = requireEntry(tx, workoutId, entryId);
+    if (entry.supersetId) tx.update(workoutExercises).set({ supersetId: null, updatedAt: Date.now() })
+      .where(and(eq(workoutExercises.workoutId, workoutId), eq(workoutExercises.supersetId, entry.supersetId))).run();
     tx.delete(sets).where(eq(sets.workoutExerciseId, entryId)).run();
     tx.delete(workoutExercises).where(eq(workoutExercises.id, entryId)).run();
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function linkSuperset(workoutId: string, firstId: string, secondId: string) {
+  db.transaction((tx) => {
+    const first = requireEntry(tx, workoutId, firstId);
+    const second = requireEntry(tx, workoutId, secondId);
+    if (first.exerciseId === second.exerciseId || first.supersetId || second.supersetId) {
+      throw new Error("Choose two different, unpaired exercises.");
+    }
+    const supersetId = newId(tx);
+    tx.update(workoutExercises).set({ supersetId, updatedAt: Date.now() })
+      .where(and(eq(workoutExercises.workoutId, workoutId), sql`${workoutExercises.id} in (${firstId}, ${secondId})`)).run();
+    touch(tx, workoutId);
+  }, { behavior: "immediate" });
+}
+
+export function unlinkSuperset(workoutId: string, entryId: string) {
+  db.transaction((tx) => {
+    const entry = requireEntry(tx, workoutId, entryId);
+    if (!entry.supersetId) return;
+    tx.update(workoutExercises).set({ supersetId: null, updatedAt: Date.now() })
+      .where(and(eq(workoutExercises.workoutId, workoutId), eq(workoutExercises.supersetId, entry.supersetId))).run();
     touch(tx, workoutId);
   }, { behavior: "immediate" });
 }

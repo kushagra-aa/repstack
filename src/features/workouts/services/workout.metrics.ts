@@ -1,11 +1,11 @@
 export function workoutTotals(
   startedAt: number, endedAt: number | null,
-  sets: { completed: boolean; weightKg: number | null; reps: number | null }[],
+  sets: { completed: boolean; weightKg: number | null; reps: number | null; parentSetId?: string | null }[],
 ) {
   const completed = sets.filter((set) => set.completed && set.weightKg !== null && set.reps !== null);
   return {
     durationSeconds: Math.max(0, Math.floor(((endedAt ?? startedAt) - startedAt) / 1000)),
-    sets: completed.length,
+    sets: completed.filter((set) => !set.parentSetId).length,
     reps: completed.reduce((total, set) => total + (set.reps ?? 0), 0),
     volume: completed.reduce((total, set) => total + (set.weightKg ?? 0) * (set.reps ?? 0), 0),
   };

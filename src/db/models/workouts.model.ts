@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, index, integer, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { check, index, integer, real, sqliteTable, text, uniqueIndex, type AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 
 export const exercises = sqliteTable("exercises", {
   id: text("id").primaryKey(),
@@ -31,6 +31,7 @@ export const workoutExercises = sqliteTable("workout_exercises", {
   id: text("id").primaryKey(),
   workoutId: text("workout_id").notNull().references(() => workouts.id),
   exerciseId: text("exercise_id").notNull().references(() => exercises.id),
+  supersetId: text("superset_id"),
   position: integer("position").notNull(),
   createdAt: integer("created_at").notNull(),
   updatedAt: integer("updated_at").notNull(),
@@ -39,6 +40,7 @@ export const workoutExercises = sqliteTable("workout_exercises", {
 export const sets = sqliteTable("sets", {
   id: text("id").primaryKey(),
   workoutExerciseId: text("workout_exercise_id").notNull().references(() => workoutExercises.id),
+  parentSetId: text("parent_set_id").references((): AnySQLiteColumn => sets.id, { onDelete: "cascade" }),
   position: integer("position").notNull(),
   weightKg: real("weight_kg"),
   reps: integer("reps"),
