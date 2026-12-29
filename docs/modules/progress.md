@@ -20,6 +20,10 @@ P1 records and weekly consistency are implemented. P3 reporting queries, aggrega
 - PR history is calculated against all earlier sessions before filtering the displayed dates.
 
 PR history lists strictly increasing session maximum weights with the repetitions achieved at that weight. It can show all exercises or a single exercise and links to the originating workout.
+
+## Consistency report
+
+Weekly and monthly views show qualifying workout counts, including periods with zero workouts. Weeks start Monday in the device timezone. Weekly target results use the current target. Filter boundaries that cut a period are labeled partial and omit target achievement. Current and longest streaks remain all-time.
 - Workout analytics supports all time, the last 7/30/90 local calendar days including today, the current calendar year to date, and custom inclusive dates. Weekly consistency and personal records currently remain all-time views.
 
 ## Exercise history
@@ -27,3 +31,7 @@ PR history lists strictly increasing session maximum weights with the repetition
 Select an exercise with completed history to view its sessions in the selected date range. Each session shows maximum weight, maximum repetitions, total volume and completed parent sets. Selecting a session opens the workout details. Exercises hidden from the workout picker remain available in history.
 
 The progression chart plots session maximum weight, maximum repetitions or total volume. Weight and volume follow the selected display unit. Charts use a zero baseline and show the session list for exact values.
+
+## Workout list and calendar
+
+The list shows completed qualifying workouts in reverse chronological order and supports the shared date filters. The calendar marks local start dates with workouts and shows the selected day's workouts. Weeks start Monday. Both views link to workout details.

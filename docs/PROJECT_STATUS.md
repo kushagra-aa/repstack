@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P3 — Reporting and Analytics is in progress. P3-01 reporting foundation and P3-02 workout analytics are implemented and automatically verified. P3 Android verification remains pending. P1 is implemented for local Android testing. P2 Android acceptance substantially passed, with remaining checks listed below. iOS, lint cleanup and production distribution are deferred.
+P3 — Reporting and Analytics is implemented and Android acceptance is complete. P1 is implemented for local Android testing. P2 Android acceptance substantially passed, with remaining checks listed below. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -16,6 +16,9 @@ P3 — Reporting and Analytics is in progress. P3-01 reporting foundation and P3
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P3-07 and P3-08 Android acceptance used a separate application ID and 14 synthetic workouts. Consistency periods, streaks, target results, workout list/calendar, filters, date navigation and detail links were checked. The main app's data was preserved.
+- P3-09 checked analytics totals, exercise selection and charts, date filters and PR history on Android using 17 synthetic workouts across two exercises in the isolated app. TypeScript, 23 Node tests and 9 Python tests passed. Lint has 36 existing warnings.
 
 - P2 standalone Android build succeeded. On Pixel 10a, an isolated acceptance app verified custom exercise creation, favorite/hide/restore, superset pairing and collapse on adding an exercise, drop logging, timer pause and force-stop recovery, history reordering, and Vault share sheet and v2 native import/duplicate merge. Offline workout start and recovery passed. The existing app's active workout was preserved.
 - P2 Android checks remain for automatic rest after a complete superset round, historical drop reordering, and native replacement import. Automated tests cover timer persistence, drop ordering and Vault round trips.

@@ -34,6 +34,8 @@ export function ProgressScreen() {
       <ReportingDateFilter value={filter} onChange={setFilter} />
       <Action title="Exercise history" secondary onPress={() => router.push("/exercise-report")} />
       <Action title="PR history" secondary onPress={() => router.push("/record-history")} />
+      <Action title="Consistency report" secondary onPress={() => router.push("/consistency-report")} />
+      <Action title="Workout list and calendar" secondary onPress={() => router.push("/workout-report")} />
       {summary && <View style={ui.card}>
         <Text style={ui.title}>Workout analytics</Text>
         {summary.workouts === 0 ? <Text style={ui.subtitle}>No completed workouts in this range.</Text> :

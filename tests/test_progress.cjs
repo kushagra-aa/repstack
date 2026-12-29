@@ -89,3 +89,30 @@ test("chart coordinates handle empty, zero, single and repeated dates", () => {
   assert.deepEqual(chart.chartCoordinates([{ time: 1, value: 5 }, { time: 3, value: 10 }], 100, 50).points,
     [{ x: 0, y: 25 }, { x: 100, y: 0 }]);
 });
+
+test("consistency periods include gaps, deduplicate workouts and mark partial weeks", () => {
+  const rows = [row("a", day(5)), row("a", day(5)), row("b", day(6)), row("c", day(19))];
+  const range = reporting.localDayRange(day(5), day(20));
+  const weeks = reporting.consistencyPeriods(rows, "week", 2, range);
+  assert.deepEqual(weeks.map((week) => [week.workouts, week.partial, week.targetMet]),
+    [[1, true, null], [0, false, false], [2, false, true]]);
+  const months = reporting.consistencyPeriods(rows, "month", 2, range);
+  assert.equal(months.length, 1);
+  assert.equal(months[0].workouts, 3);
+  assert.equal(months[0].targetMet, null);
+  assert.deepEqual(reporting.consistencyPeriods([], "week", 2), []);
+});
+
+const calendarSource = fs.readFileSync("src/features/progress/services/calendar.metrics.ts", "utf8");
+const calendarCompiled = ts.transpileModule(calendarSource, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+const calendar = {};
+new Function("exports", calendarCompiled)(calendar);
+
+test("calendar months use local dates, Monday offsets and year boundaries", () => {
+  const february = calendar.calendarMonth(new Date(2024, 1, 15));
+  assert.equal(february.offset, 3);
+  assert.equal(february.days.length, 29);
+  assert.equal(calendar.localDateKey(february.days[28]), "2024-2-29");
+  assert.equal(calendar.localDateKey(calendar.shiftMonth(new Date(2026, 11, 31), 1).getTime()), "2027-1-1");
+  assert.equal(calendar.localDateKey(calendar.shiftMonth(new Date(2026, 0, 31), -1).getTime()), "2025-12-1");
+});

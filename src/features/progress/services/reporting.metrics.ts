@@ -63,6 +63,45 @@ export function workoutSummary(rows: ReportingSet[]) {
   }), { workouts: 0, durationSeconds: 0, sets: 0, reps: 0, volumeKg: 0 });
 }
 
+export type Period = "week" | "month";
+
+function periodStart(time: number, period: Period) {
+  const date = new Date(time);
+  date.setHours(0, 0, 0, 0);
+  if (period === "week") date.setDate(date.getDate() - (date.getDay() + 6) % 7);
+  else date.setDate(1);
+  return date;
+}
+
+function nextPeriod(date: Date, period: Period) {
+  const next = new Date(date);
+  if (period === "week") next.setDate(next.getDate() + 7);
+  else next.setMonth(next.getMonth() + 1);
+  return next;
+}
+
+export function consistencyPeriods(rows: ReportingSet[], period: Period, target: number, range?: DateRange, now = Date.now()) {
+  const workouts = workoutReports(rows).filter((workout) => !range || inRange(workout.startedAt, range));
+  if (!workouts.length && !range) return [];
+  const start = range?.start ?? periodStart(Math.min(workouts[0].startedAt, now), period).getTime();
+  const end = range?.endExclusive ?? nextPeriod(periodStart(Math.max(now, workouts[workouts.length - 1].startedAt), period), period).getTime();
+  if (end <= start) return [];
+  const counts = new Map<number, number>();
+  for (const workout of workouts) {
+    const key = periodStart(workout.startedAt, period).getTime();
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const result: { start: number; endExclusive: number; workouts: number; partial: boolean; targetMet: boolean | null }[] = [];
+  for (let cursor = periodStart(start, period); cursor.getTime() < end; cursor = nextPeriod(cursor, period)) {
+    const next = nextPeriod(cursor, period).getTime();
+    const partial = cursor.getTime() < start || next > end;
+    const count = counts.get(cursor.getTime()) ?? 0;
+    result.push({ start: cursor.getTime(), endExclusive: next, workouts: count, partial,
+      targetMet: period === "week" && !partial ? count >= target : null });
+  }
+  return result.reverse();
+}
+
 export function exerciseReports(rows: ReportingSet[]) {
   const sessions = new Map<string, {
     workoutId: string; startedAt: number; endedAt: number; exerciseId: string; exerciseName: string;
