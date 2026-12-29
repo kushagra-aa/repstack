@@ -18,3 +18,9 @@ P3-01 reporting foundation is implemented and covered by automated tests. Workou
 
 P3-02 is implemented. Progress displays all-time workout count, duration, completed parent sets, repetitions and volume. Android verification remains pending.
 
+P3-03 is implemented. Workout analytics supports all-time, 7/30/90-day, current-year and custom date ranges. Weekly consistency and personal records remain independent of the summary filter. Android verification remains pending.
+
+P3-04 is implemented. Exercise history provides a searchable exercise selector, date filtering, session metrics and workout detail links. Android verification remains pending.
+
+P3-05 is implemented. Exercise history plots weight, repetitions and volume using the existing SVG dependency. Android chart rendering remains unverified.
+

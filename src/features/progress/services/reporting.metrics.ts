@@ -5,6 +5,19 @@ export type ReportingSet = {
 };
 
 export type DateRange = { start: number; endExclusive: number };
+export type DatePreset = "all" | "7d" | "30d" | "90d" | "year";
+export type ReportingFilter = { preset: DatePreset } | { preset: "custom"; first: number; last: number };
+
+export function resolveFilter(filter: ReportingFilter, now = new Date()): DateRange | undefined {
+  return filter.preset === "custom" ? localDayRange(new Date(filter.first), new Date(filter.last)) : presetRange(filter.preset, now);
+}
+
+export function presetRange(preset: DatePreset, now: Date): DateRange | undefined {
+  if (preset === "all") return undefined;
+  const first = preset === "year" ? new Date(now.getFullYear(), 0, 1) :
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() - (Number.parseInt(preset, 10) - 1));
+  return localDayRange(first, now);
+}
 
 export function inRange(time: number, range: DateRange) {
   return time >= range.start && time < range.endExclusive;
@@ -14,7 +27,9 @@ export function inRange(time: number, range: DateRange) {
 export function localDayRange(first: Date, last: Date): DateRange {
   const start = new Date(first.getFullYear(), first.getMonth(), first.getDate());
   const end = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1);
-  if (end <= start) throw new Error("End date must be on or after start date.");
+  if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) {
+    throw new Error("End date must be on or after start date.");
+  }
   return { start: start.getTime(), endExclusive: end.getTime() };
 }
 

@@ -6,7 +6,7 @@ Show basic progression and consistency from completed workout data.
 
 ## Status
 
-P1 records and weekly consistency are implemented. P3 reporting queries, aggregation and the all-time workout summary are implemented. Date filters and charts remain planned.
+P1 records and weekly consistency are implemented. P3 reporting queries, aggregation, workout summary, date filters, exercise history and progression charts are implemented.
 
 ## Definitions
 
@@ -18,3 +18,10 @@ P1 records and weekly consistency are implemented. P3 reporting queries, aggrega
 - Records and streaks are derived from current history, so edits and deletions are reflected on the next refresh.
 - Reports group exercise entries by workout and exercise. Maximum weight and maximum repetitions are calculated independently per session. Date ranges include the first and last local calendar days and use an exclusive next-day boundary internally.
 - PR history is calculated against all earlier sessions before filtering the displayed dates.
+- Workout analytics supports all time, the last 7/30/90 local calendar days including today, the current calendar year to date, and custom inclusive dates. Weekly consistency and personal records currently remain all-time views.
+
+## Exercise history
+
+Select an exercise with completed history to view its sessions in the selected date range. Each session shows maximum weight, maximum repetitions, total volume and completed parent sets. Selecting a session opens the workout details. Exercises hidden from the workout picker remain available in history.
+
+The progression chart plots session maximum weight, maximum repetitions or total volume. Weight and volume follow the selected display unit. Charts use a zero baseline and show the session list for exact values.

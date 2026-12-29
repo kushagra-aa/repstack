@@ -59,4 +59,31 @@ test("local date ranges include the last day and exclude the next midnight", () 
   assert.equal(reporting.inRange(day(7).getTime(), range), true);
   assert.equal(reporting.inRange(new Date(2026, 0, 8).getTime(), range), false);
   assert.throws(() => reporting.localDayRange(day(8), day(5)));
+  assert.throws(() => reporting.localDayRange(new Date(NaN), day(5)));
+});
+
+test("presets use inclusive local calendar days and the current calendar year", () => {
+  const now = new Date(2026, 0, 5, 15);
+  assert.equal(reporting.presetRange("all", now), undefined);
+  assert.deepEqual(reporting.presetRange("7d", now), {
+    start: new Date(2025, 11, 30).getTime(), endExclusive: new Date(2026, 0, 6).getTime(),
+  });
+  assert.equal(reporting.presetRange("year", now).start, new Date(2026, 0, 1).getTime());
+  assert.deepEqual(reporting.resolveFilter({ preset: "custom", first: day(2).getTime(), last: day(4).getTime() }),
+    reporting.localDayRange(day(2), day(4)));
+});
+
+const chartSource = fs.readFileSync("src/features/progress/services/chart.metrics.ts", "utf8");
+const chartCompiled = ts.transpileModule(chartSource, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+const chart = {};
+new Function("exports", chartCompiled)(chart);
+
+test("chart coordinates handle empty, zero, single and repeated dates", () => {
+  assert.deepEqual(chart.chartCoordinates([], 100, 50), { max: 0, points: [] });
+  assert.deepEqual(chart.chartCoordinates([{ time: 1, value: 0 }], 100, 50),
+    { max: 0, points: [{ x: 50, y: 50 }] });
+  assert.deepEqual(chart.chartCoordinates([{ time: 1, value: 10 }, { time: 1, value: 5 }], 100, 50),
+    { max: 10, points: [{ x: 0, y: 0 }, { x: 100, y: 25 }] });
+  assert.deepEqual(chart.chartCoordinates([{ time: 1, value: 5 }, { time: 3, value: 10 }], 100, 50).points,
+    [{ x: 0, y: 25 }, { x: 100, y: 0 }]);
 });

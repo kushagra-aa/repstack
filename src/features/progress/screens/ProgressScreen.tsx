@@ -7,19 +7,23 @@ import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
 import { Action, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
 import { formatDuration } from "@/features/workouts/services/workout.metrics";
+
 import { getProgress } from "../services/progress.repository";
 import { getWorkoutSummary } from "../services/reporting.repository";
+import { ReportingDateFilter } from "../components/ReportingDateFilter";
+import { resolveFilter, type ReportingFilter } from "../services/reporting.metrics";
 
 export function ProgressScreen() {
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
   const [progress, setProgress] = useState<ReturnType<typeof getProgress> | null>(null);
   const [summary, setSummary] = useState<ReturnType<typeof getWorkoutSummary> | null>(null);
+  const [filter, setFilter] = useState<ReportingFilter>({ preset: "all" });
   const [error, setError] = useState<string | null>(null);
   useFocusEffect(useCallback(() => {
-    try { setProgress(getProgress(preferences.weeklyTarget)); setSummary(getWorkoutSummary()); setError(null); }
+    try { setProgress(getProgress(preferences.weeklyTarget)); setSummary(getWorkoutSummary(resolveFilter(filter))); setError(null); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load progress."); }
-  }, [preferences.weeklyTarget]));
+  }, [preferences.weeklyTarget, filter]));
   return <SafeAreaView style={ui.screen}>
     <View style={ui.header}>
       <Text style={[ui.title, { flex: 1 }]}>Progress</Text>
@@ -27,10 +31,11 @@ export function ProgressScreen() {
     </View>
     <ErrorMessage message={error ?? settingsError} />
     <ScrollView contentContainerStyle={ui.content}>
+      <ReportingDateFilter value={filter} onChange={setFilter} />
+      <Action title="Exercise history" secondary onPress={() => router.push("/exercise-report")} />
       {summary && <View style={ui.card}>
         <Text style={ui.title}>Workout analytics</Text>
-        <Text style={ui.subtitle}>All time</Text>
-        {summary.workouts === 0 ? <Text style={ui.subtitle}>Complete a workout to see your totals.</Text> :
+        {summary.workouts === 0 ? <Text style={ui.subtitle}>No completed workouts in this range.</Text> :
           <View style={[ui.row, { flexWrap: "wrap" }]}>
             {[
               ["Workouts", String(summary.workouts)],
@@ -52,11 +57,13 @@ export function ProgressScreen() {
           <Text style={ui.subtitle}>Longest streak · {progress.longest} weeks</Text>
         </View>
         <Text style={ui.title}>Personal records</Text>
+        <Text style={ui.subtitle}>All time</Text>
         {progress.records.length === 0 && <Text style={ui.subtitle}>Complete a workout to establish a record.</Text>}
         {progress.records.map((record) => <View key={record.exerciseId} style={ui.card}>
           <Text style={ui.text}>{record.exerciseName}</Text>
           <Text style={ui.title}>{formatWeight(record.weightKg, preferences.weightUnit)} {preferences.weightUnit} × {record.reps}</Text>
           <Text style={ui.subtitle}>{new Date(record.endedAt).toLocaleDateString()}</Text>
+          <Action title="Exercise history" secondary onPress={() => router.push({ pathname: "/exercise-report", params: { id: record.exerciseId } })} />
         </View>)}
       </>}
     </ScrollView>
