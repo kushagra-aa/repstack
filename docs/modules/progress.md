@@ -18,6 +18,8 @@ P1 records and weekly consistency are implemented. P3 reporting queries, aggrega
 - Records and streaks are derived from current history, so edits and deletions are reflected on the next refresh.
 - Reports group exercise entries by workout and exercise. Maximum weight and maximum repetitions are calculated independently per session. Date ranges include the first and last local calendar days and use an exclusive next-day boundary internally.
 - PR history is calculated against all earlier sessions before filtering the displayed dates.
+
+PR history lists strictly increasing session maximum weights with the repetitions achieved at that weight. It can show all exercises or a single exercise and links to the originating workout.
 - Workout analytics supports all time, the last 7/30/90 local calendar days including today, the current calendar year to date, and custom inclusive dates. Weekly consistency and personal records currently remain all-time views.
 
 ## Exercise history

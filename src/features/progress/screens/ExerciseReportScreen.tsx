@@ -50,6 +50,8 @@ export function ExerciseReportScreen() {
     <ScrollView contentContainerStyle={ui.content}>
       <Action title={exercise?.name ?? "Select exercise"} secondary onPress={() => { setSearch(""); setPicker(true); }} disabled={!exercises.length} />
       <ReportingDateFilter value={filter} onChange={setFilter} />
+      {selected && <Action title="PR history" secondary
+        onPress={() => router.push({ pathname: "/record-history", params: { exerciseId: selected } })} />}
       {exercise && <View style={ui.card}>
         <Text style={ui.title}>Progression</Text>
         <View style={[ui.row, { flexWrap: "wrap" }]}>

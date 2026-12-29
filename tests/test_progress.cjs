@@ -52,6 +52,8 @@ test("record history uses prior sessions and ignores equal weights", () => {
   const rows = [row("a", day(5), 50), row("b", day(6), 60), row("c", day(7), 60, 15), row("d", day(8), 55)];
   assert.deepEqual(reporting.recordHistory(rows).map((r) => r.workoutId), ["a", "b"]);
   assert.deepEqual(reporting.recordHistory(rows.filter((r) => r.workoutId !== "b")).map((r) => r.workoutId), ["a", "c"]);
+  const sameSession = [row("a", day(5), 60, 8), row("a", day(5), 50, 15), row("a", day(5), 60, 10)];
+  assert.equal(reporting.recordHistory(sameSession)[0].maxWeightReps, 10);
 });
 
 test("local date ranges include the last day and exclude the next midnight", () => {

@@ -66,17 +66,20 @@ export function workoutSummary(rows: ReportingSet[]) {
 export function exerciseReports(rows: ReportingSet[]) {
   const sessions = new Map<string, {
     workoutId: string; startedAt: number; endedAt: number; exerciseId: string; exerciseName: string;
-    maxWeightKg: number; maxReps: number; volumeKg: number; sets: number;
+    maxWeightKg: number; maxWeightReps: number; maxReps: number; volumeKg: number; sets: number;
   }>();
   for (const row of rows) {
     const key = `${row.workoutId}:${row.exerciseId}`;
     let session = sessions.get(key);
     if (!session) {
       session = { workoutId: row.workoutId, startedAt: row.startedAt, endedAt: row.endedAt,
-        exerciseId: row.exerciseId, exerciseName: row.exerciseName, maxWeightKg: 0, maxReps: 0, volumeKg: 0, sets: 0 };
+        exerciseId: row.exerciseId, exerciseName: row.exerciseName, maxWeightKg: 0, maxWeightReps: 0, maxReps: 0, volumeKg: 0, sets: 0 };
       sessions.set(key, session);
     }
-    session.maxWeightKg = Math.max(session.maxWeightKg, row.weightKg);
+    if (row.weightKg > session.maxWeightKg || (row.weightKg === session.maxWeightKg && row.reps > session.maxWeightReps)) {
+      session.maxWeightKg = row.weightKg;
+      session.maxWeightReps = row.reps;
+    }
     session.maxReps = Math.max(session.maxReps, row.reps);
     session.volumeKg += row.weightKg * row.reps;
     if (!row.parentSetId) session.sets++;

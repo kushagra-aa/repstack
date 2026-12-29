@@ -33,6 +33,7 @@ export function ProgressScreen() {
     <ScrollView contentContainerStyle={ui.content}>
       <ReportingDateFilter value={filter} onChange={setFilter} />
       <Action title="Exercise history" secondary onPress={() => router.push("/exercise-report")} />
+      <Action title="PR history" secondary onPress={() => router.push("/record-history")} />
       {summary && <View style={ui.card}>
         <Text style={ui.title}>Workout analytics</Text>
         {summary.workouts === 0 ? <Text style={ui.subtitle}>No completed workouts in this range.</Text> :

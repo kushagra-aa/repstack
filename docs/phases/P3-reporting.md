@@ -24,3 +24,5 @@ P3-04 is implemented. Exercise history provides a searchable exercise selector, 
 
 P3-05 is implemented. Exercise history plots weight, repetitions and volume using the existing SVG dependency. Android chart rendering remains unverified.
 
+P3-06 is implemented. PR history supports date filtering and workout links, with optional exercise-specific views. Android verification remains pending.
+
