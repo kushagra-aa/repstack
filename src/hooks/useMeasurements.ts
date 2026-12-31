@@ -1,57 +1,65 @@
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useFocusEffect } from "expo-router";
 
-import { Measurement, NewMeasurement } from "@/db/models";
-import {
-  createMeasurement,
-  getMeasurements,
-  updateMeasurement,
-} from "@/services/measurements.service";
+import { type Measurement, type NewMeasurement } from "@/db/models";
+import { createMeasurement, deleteMeasurement, getMeasurements, updateMeasurement } from "@/services/measurements.service";
+import { getMeasurementSessions, getMeasurementSession, saveMeasurementSession, deleteMeasurementSession,
+  type MeasurementSessionInput } from "@/services/measurement-sessions.service";
 
 export function useMeasurements() {
   const [measurements, setMeasurements] = useState<Measurement[]>([]);
-  const [selectedMeasurement, setSelectedMeasurement] =
-    useState<Measurement | null>(null);
+  const [sessions, setSessions] = useState<ReturnType<typeof getMeasurementSessions>>([]);
+  const [filter, setFilter] = useState<NewMeasurement["type"] | undefined>();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  function selectMeasurement(id: number) {
-    if (!measurements || measurements.length <= 0) return;
-    setSelectedMeasurement(measurements.find((m) => m.id === id) || null);
-  }
-  function deSelectMeasurement() {
-    setSelectedMeasurement(null);
-  }
-  async function loadMeasurements() {
+  const loadMeasurements = useCallback(() => {
     setLoading(true);
+    try {
+      setMeasurements(getMeasurements(filter));
+      setSessions(getMeasurementSessions());
+      setError(null);
+    } catch (cause) {
+      setMeasurements([]);
+      setSessions([]);
+      setError(cause instanceof Error ? cause.message : "Could not load measurements.");
+    } finally {
+      setLoading(false);
+    }
+  }, [filter]);
 
-    const data = await getMeasurements();
-
-    setMeasurements(data);
-    setLoading(false);
-  }
+  useFocusEffect(loadMeasurements);
 
   async function addMeasurement(data: NewMeasurement) {
-    await createMeasurement(data);
-
-    await loadMeasurements();
-  }
-  async function editMeasurement(id: number, data: NewMeasurement) {
-    await updateMeasurement(id, data);
-
-    await loadMeasurements();
-  }
-
-  useEffect(() => {
+    createMeasurement(data);
     loadMeasurements();
-  }, []);
+  }
 
-  return {
-    measurements,
-    loading,
-    addMeasurement,
-    editMeasurement,
-    selectedMeasurement,
-    selectMeasurement,
-    deSelectMeasurement,
-    reload: loadMeasurements,
-  };
+  async function editMeasurement(id: number, data: NewMeasurement) {
+    updateMeasurement(id, data);
+    loadMeasurements();
+  }
+
+  async function removeMeasurement(id: number) {
+    deleteMeasurement(id);
+    loadMeasurements();
+  }
+
+  function openSession(id: string) {
+    try { const session = getMeasurementSession(id); setError(null); return session; }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load session."); return null; }
+  }
+
+  async function saveSession(data: MeasurementSessionInput, id?: string) {
+    saveMeasurementSession(data, id);
+    loadMeasurements();
+  }
+
+  async function removeSession(id: string) {
+    deleteMeasurementSession(id);
+    loadMeasurements();
+  }
+
+  return { measurements, sessions, loading, error, filter, setFilter, addMeasurement, editMeasurement,
+    removeMeasurement, openSession, saveSession, removeSession, reload: loadMeasurements };
 }

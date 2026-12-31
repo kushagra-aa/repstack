@@ -1,24 +1,46 @@
-import { FlatList } from "react-native";
+import { Pencil } from "lucide-react-native";
+import { FlatList, Pressable, Text, View } from "react-native";
 
-import { Measurement } from "@/db/models";
+import { getMeasurementLabel, MEASUREMENT_UNIT_MAP } from "@/constants/measurements";
+import { type Measurement, type MeasurementSession } from "@/db/models";
+import { colors, ui } from "@/features/workouts/components/WorkoutUI";
 
 import MeasurementItem from "./MeasurementItem";
 
-export default function MeasurementList({
-  measurements,
-  handleEditClick,
-}: {
-  measurements: Measurement[];
-  handleEditClick: (id: number) => void;
+type Row = { kind: "measurement"; measurement: Measurement } |
+  { kind: "session"; session: MeasurementSession; entries: Measurement[] };
+
+export default function MeasurementList({ measurements, sessions, handleEditClick, onEditSession }: {
+  measurements: Measurement[]; sessions: MeasurementSession[];
+  handleEditClick: (id: number) => void; onEditSession: (id: string) => void;
 }) {
-  return (
-    <FlatList
-      contentContainerStyle={{ padding: 16 }}
-      data={measurements}
-      keyExtractor={(item) => item.id.toString()}
-      renderItem={({ item }) => (
-        <MeasurementItem measurement={item} handleEditClick={handleEditClick} />
-      )}
-    />
-  );
+  const sessionMap = new Map(sessions.map((session) => [session.id, session]));
+  const grouped = new Map<string, Extract<Row, { kind: "session" }>>();
+  const rows: Row[] = [];
+  for (const measurement of measurements) {
+    const session = measurement.sessionId ? sessionMap.get(measurement.sessionId) : null;
+    if (!session) { rows.push({ kind: "measurement", measurement }); continue; }
+    let row = grouped.get(session.id);
+    if (!row) {
+      row = { kind: "session", session, entries: [] };
+      grouped.set(session.id, row); rows.push(row);
+    }
+    row.entries.push(measurement);
+  }
+  return <FlatList data={rows} keyExtractor={(row) => row.kind === "session" ? row.session.id : String(row.measurement.id)}
+    contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 24 }}
+    renderItem={({ item }) => item.kind === "measurement"
+      ? <MeasurementItem measurement={item.measurement} handleEditClick={handleEditClick} />
+      : <Pressable accessibilityRole="button" accessibilityLabel={`Edit measurement session, ${item.session.measuredAt.toLocaleDateString()}`}
+          onPress={() => onEditSession(item.session.id)} style={ui.card}>
+          <View style={ui.row}>
+            <Text style={[ui.text, { flex: 1, fontWeight: "600" }]}>Measurement session</Text>
+            <Pencil size={16} color={colors.muted} />
+          </View>
+          {item.entries.map((entry) => <Text key={entry.id} style={ui.text}>
+            {getMeasurementLabel(entry.type)} · {entry.value} {MEASUREMENT_UNIT_MAP[entry.type]}
+          </Text>)}
+          {item.session.notes && <Text style={ui.subtitle} numberOfLines={2}>{item.session.notes}</Text>}
+          <Text style={ui.subtitle}>{item.session.measuredAt.toLocaleDateString()}</Text>
+        </Pressable>} />;
 }

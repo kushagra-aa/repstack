@@ -50,6 +50,16 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.assertEqual([row[1:] for row in rows], [("weight", 80, 123, 456), ("waist", 32, 100, 200)])
         self.assertEqual(len({str(uuid.UUID(row[0])) for row in rows}), 2)
 
+    def test_session_migration_preserves_standalone_measurements(self):
+        for file in sorted((ROOT / "drizzle").glob("*.sql")):
+            if file.name[:4] in ("0002", "0003", "0004", "0005", "0006", "0007"):
+                self.db.executescript(file.read_text())
+        before = self.db.execute("SELECT id, portable_id, type, value, measured_at, created_at FROM measurements").fetchall()
+        self.db.executescript((ROOT / "drizzle/0008_conscious_famine.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT id, portable_id, type, value, measured_at, created_at FROM measurements").fetchall(), before)
+        self.assertEqual(self.db.execute("SELECT session_id FROM measurements").fetchall(), [(None,)])
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
     def test_set_constraints_and_foreign_keys(self):
         for entry, weight, reps, completed in [
             ("missing", 10, 5, 0), ("we", -1, 5, 0), ("we", 10, 0, 0), ("we", None, 5, 1)

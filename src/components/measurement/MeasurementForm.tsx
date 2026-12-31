@@ -1,112 +1,87 @@
-import { PencilIcon } from "lucide-react-native";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
-import { Button } from "@/components/ui/Button";
-import {
-  MEASUREMENT_UNIT_MAP,
-  MeasurementType,
-} from "@/constants/measurements";
-import { Measurement } from "@/db/models";
-import {
-  MeasurementFormValues,
-  measurementSchema,
-} from "@/schemas/measurement.schema";
-import { formatDate } from "@/utils/dates";
+import { getMeasurementLabel, MEASUREMENT_UNIT_MAP, type MeasurementType } from "@/constants/measurements";
+import { type Measurement } from "@/db/models";
+import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { measurementSchema, type MeasurementFormValues } from "@/schemas/measurement.schema";
 
 import { DateInput } from "../forms/DateInput";
 import { MeasurementTypeSelector } from "./MeasurementTypeSelector";
 
-export function MeasurementForm({
-  onSubmit,
-  selected,
-}: {
-  onSubmit: (data: MeasurementFormValues) => void;
+export function MeasurementForm({ onSubmit, onDelete, selected }: {
+  onSubmit: (data: MeasurementFormValues) => Promise<void>;
+  onDelete?: () => Promise<void>;
   selected?: Measurement | null;
 }) {
-  const [type, setType] = useState<MeasurementType>(
-    selected ? selected.type : "weight",
-  );
-  const [value, setValue] = useState(selected ? selected.value.toString() : "");
-  const [date, setDate] = useState(selected?.measuredAt || new Date());
+  const [type, setType] = useState<MeasurementType>(selected?.type ?? "weight");
+  const [value, setValue] = useState(selected?.value.toString() ?? "");
+  const [date, setDate] = useState(selected?.measuredAt ?? new Date());
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
-  function handleSave() {
-    const parsed = measurementSchema.safeParse({
-      type,
-      value: Number(value),
-      measuredAt: date,
-    });
-
+  async function handleSave() {
+    if (saving) return;
+    const parsed = measurementSchema.safeParse({ type, value: Number(value.replace(",", ".")), measuredAt: date });
     if (!parsed.success) {
       setError(parsed.error.issues[0].message);
       return;
     }
-
     setError(null);
-    onSubmit(parsed.data);
-    setValue("");
+    setSaving(true);
+    try { await onSubmit(parsed.data); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save measurement."); }
+    finally { setSaving(false); }
   }
 
-  useEffect(() => {
-    setType(selected ? selected.type : "weight");
-    setValue(selected ? selected.value.toString() : "");
-    setDate(selected?.measuredAt || new Date());
-  }, [selected]);
+  async function handleDelete() {
+    if (!onDelete || deleting) return;
+    setError(null);
+    setDeleting(true);
+    try { await onDelete(); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not delete measurement."); }
+    finally { setDeleting(false); }
+  }
 
-  return (
-    <View className="gap-4 h-max">
-      <Text className="text-base font-semibold text-muted tracking-widest">
-        Select Type And Enter Value ${selected?.id}
-      </Text>
-      <View className="gap-4 flex-row">
-        <MeasurementTypeSelector value={type} onChange={setType} />
+  if (confirmDelete && selected && onDelete) return <View style={{ gap: 16 }}>
+    <Text style={ui.title}>Delete measurement?</Text>
+    <Text style={ui.text}>
+      {getMeasurementLabel(selected.type)} · {selected.value} {MEASUREMENT_UNIT_MAP[selected.type]} · {selected.measuredAt.toLocaleDateString()}
+    </Text>
+    <Text style={ui.subtitle}>This permanently removes this measurement from local history. This cannot be undone.</Text>
+    <ErrorMessage message={error} />
+    <Action title={deleting ? "Deleting…" : "Confirm deletion"} onPress={handleDelete} disabled={deleting}
+      style={{ backgroundColor: "#942D36" }} />
+    <Action title="Cancel" secondary disabled={deleting} onPress={() => { setConfirmDelete(false); setError(null); }} />
+  </View>;
 
-        <View className="gap-4 flex-column flex-1">
-          <View className="gap-2">
-            <Text className="text-muted text-[13px]">Value :</Text>
-
-            <View className="flex-row items-center bg-bg border border-border rounded-md px-4 py-2">
-              <TextInput
-                value={value}
-                onChangeText={setValue}
-                keyboardType="numeric"
-                placeholder="0"
-                className="flex-1 text-text text-[20px] font-semibold focus-visible:outline-primary"
-                placeholderTextColor="#555"
-              />
-              <Text className="text-muted ml-2 text-[14px]">
-                {MEASUREMENT_UNIT_MAP[type]}
-              </Text>
-            </View>
-            {error && <Text className="text-secondary ml-2">{error}</Text>}
-          </View>
-
-          <DateInput
-            value={date}
-            onChange={setDate}
-            trigger={(onPress) => (
-              <Pressable
-                className="flex-row justify-between items-center bg-surface rounded-md px-2 py-4"
-                onPress={onPress}
-              >
-                <View>
-                  <Text className="text-muted text-[13px]">Measured on :</Text>
-                  <Text className="text-text text-[16px] mt-1">
-                    {formatDate(date)}
-                  </Text>
-                </View>
-
-                <PencilIcon color={"#F8F8F8"} strokeWidth={1.5} size={16} />
-              </Pressable>
-            )}
-          />
-
-          <View className="mt-8">
-            <Button title="Save Measurement" onPress={handleSave} />
-          </View>
-        </View>
+  return <View style={{ gap: 20 }}>
+    <MeasurementTypeSelector value={type} onChange={(next) => { setType(next); setError(null); }} />
+    <View style={{ gap: 8 }}>
+      <Text style={ui.text}>Value</Text>
+      <View style={ui.row}>
+        <TextInput accessibilityLabel={`Measurement value in ${MEASUREMENT_UNIT_MAP[type]}`}
+          style={[ui.input, { flex: 1, fontSize: 22, fontWeight: "600" }]} value={value}
+          onChangeText={(next) => { setValue(next); setError(null); }} keyboardType="decimal-pad"
+          placeholder="0" placeholderTextColor={colors.muted} />
+        <Text style={ui.text}>{MEASUREMENT_UNIT_MAP[type]}</Text>
       </View>
+      <ErrorMessage message={error} />
     </View>
-  );
+    <DateInput value={date} onChange={setDate} trigger={(open) =>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Measured on ${date.toLocaleDateString()}`}
+        onPress={open} style={ui.card}>
+        <Text style={ui.subtitle}>Measured on</Text>
+        <Text style={ui.text}>{date.toLocaleDateString()}</Text>
+      </Pressable>} />
+    <Action title={saving ? "Saving…" : "Save measurement"} onPress={handleSave} disabled={saving} />
+    {onDelete && <Pressable accessibilityRole="button" disabled={saving}
+      onPress={() => { setError(null); setConfirmDelete(true); }}
+      style={{ minHeight: 48, borderWidth: 1, borderColor: colors.danger, borderRadius: 12,
+        alignItems: "center", justifyContent: "center" }}>
+      <Text style={[ui.text, { color: colors.danger, fontWeight: "600" }]}>Delete measurement</Text>
+    </Pressable>}
+  </View>;
 }

@@ -1,53 +1,28 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNull } from "drizzle-orm";
 
 import { db } from "@/db/client";
 import { createPortableId } from "@/db/ids";
-import { Measurement, measurements, NewMeasurement } from "@/db/models";
+import { measurements, type NewMeasurement } from "@/db/models";
+import { measurementSchema } from "@/schemas/measurement.schema";
 
-export async function createMeasurement(data: NewMeasurement) {
-  await db.insert(measurements).values({
-    portableId: createPortableId(),
-    type: data.type,
-    value: data.value,
-    measuredAt: data.measuredAt,
-  });
-}
-export async function updateMeasurement(id: number, data: NewMeasurement) {
-  try {
-    await db
-      .update(measurements)
-      .set({
-        type: data.type,
-        value: data.value,
-        measuredAt: data.measuredAt,
-      })
-      .where(eq(measurements.id, id));
-  } catch (e) {
-    console.error("Error", e);
-  }
+export function createMeasurement(data: NewMeasurement) {
+  const values = measurementSchema.parse(data);
+  db.insert(measurements).values({ portableId: createPortableId(), ...values }).run();
 }
 
-export async function getMeasurements(type?: NewMeasurement["type"]) {
-  let data: Measurement[] = [];
-  try {
-    if (type) {
-      data = await db
-        .select()
-        .from(measurements)
-        .where(eq(measurements.type, type))
-        .orderBy(desc(measurements.measuredAt));
-    }
-
-    data = await db
-      .select()
-      .from(measurements)
-      .orderBy(desc(measurements.measuredAt));
-  } catch (e) {
-    console.error("Error", e);
-  }
-  return data;
+export function updateMeasurement(id: number, data: NewMeasurement) {
+  const values = measurementSchema.parse(data);
+  const result = db.update(measurements).set(values).where(and(eq(measurements.id, id), isNull(measurements.sessionId))).run();
+  if (!result.changes) throw new Error("Measurement no longer exists.");
 }
 
-export async function deleteMeasurement(id: number) {
-  return db.delete(measurements).where(eq(measurements.id, id));
+export function getMeasurements(type?: NewMeasurement["type"]) {
+  return db.select().from(measurements)
+    .where(type ? eq(measurements.type, type) : undefined)
+    .orderBy(desc(measurements.measuredAt), desc(measurements.id)).all();
+}
+
+export function deleteMeasurement(id: number) {
+  const result = db.delete(measurements).where(and(eq(measurements.id, id), isNull(measurements.sessionId))).run();
+  if (!result.changes) throw new Error("Measurement no longer exists.");
 }

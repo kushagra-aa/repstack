@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 
 import { db } from "@/db/client";
-import { exercises, measurements, sets, workoutExercises, workouts } from "@/db/models";
+import { exercises, measurements, measurementSessions, sets, workoutExercises, workouts } from "@/db/models";
 import { getPreferences, savePreferences } from "@/features/settings/services/settings.service";
 import { localMeasurementValue, parsePortableData, portableMeasurementValue, type PortableData } from "./portable.schema";
 
@@ -28,10 +28,14 @@ export function exportPortableData(): PortableData {
       };
     });
     return parsePortableData({
-      format: "repstack", version: 2, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
+      format: "repstack", version: 4, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
+      sessions: tx.select().from(measurementSessions).all().map((session) => ({
+        id: session.id, measuredAt: iso(session.measuredAt), notes: session.notes,
+        createdAt: iso(session.createdAt), updatedAt: iso(session.updatedAt),
+      })),
       measurements: tx.select().from(measurements).all().map((item) => {
         if (!item.portableId) throw new Error("A measurement is missing its portable identifier.");
-        return { id: item.portableId, type: item.type, value: portableMeasurementValue(item.type, item.value),
+        return { id: item.portableId, sessionId: item.sessionId, type: item.type, value: portableMeasurementValue(item.type, item.value),
           measuredAt: iso(item.measuredAt), createdAt: iso(item.createdAt) };
       }),
       settings: getPreferences(),
@@ -51,11 +55,13 @@ export function importPortableData(input: unknown, mode: "merge" | "replace") {
       tx.delete(workoutExercises).run();
       tx.delete(workouts).run();
       tx.delete(measurements).run();
+      tx.delete(measurementSessions).run();
       tx.delete(exercises).where(eq(exercises.isCustom, true)).run();
       tx.update(exercises).set({ favorite: false, hidden: false }).run();
     }
     let addedWorkouts = 0;
     let addedMeasurements = 0;
+    let addedSessions = 0;
     for (const exercise of data.exercises) {
       tx.insert(exercises).values(exercise).onConflictDoNothing({ target: exercises.id }).run();
       if (mode === "replace") {
@@ -85,13 +91,27 @@ export function importPortableData(input: unknown, mode: "merge" | "replace") {
       }
       addedWorkouts++;
     }
+    const skippedSessions = new Set<string>();
+    for (const session of data.sessions) {
+      if (tx.select({ id: measurementSessions.id }).from(measurementSessions).where(eq(measurementSessions.id, session.id)).get()) {
+        skippedSessions.add(session.id);
+        continue;
+      }
+      tx.insert(measurementSessions).values({ id: session.id, measuredAt: new Date(session.measuredAt), notes: session.notes,
+        createdAt: new Date(session.createdAt), updatedAt: new Date(session.updatedAt) }).run();
+      addedSessions++;
+    }
     for (const item of data.measurements) {
-      const result = tx.insert(measurements).values({ portableId: item.id, type: item.type,
+      if (item.sessionId && skippedSessions.has(item.sessionId)) continue;
+      if (item.sessionId && tx.select({ id: measurements.id }).from(measurements).where(eq(measurements.portableId, item.id)).get()) {
+        throw new Error("A measurement identifier already belongs to another session.");
+      }
+      const result = tx.insert(measurements).values({ portableId: item.id, sessionId: item.sessionId, type: item.type,
         value: localMeasurementValue(item.type, item.value), measuredAt: new Date(item.measuredAt),
         createdAt: new Date(item.createdAt) }).onConflictDoNothing({ target: measurements.portableId }).run();
       addedMeasurements += result.changes;
     }
     if (mode === "replace" && data.settings) savePreferences(data.settings);
-    return { addedWorkouts, addedMeasurements };
+    return { addedWorkouts, addedMeasurements, addedSessions };
   }, { behavior: "immediate" });
 }

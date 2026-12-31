@@ -2,7 +2,9 @@
 
 ## Current schema
 
-The database is `repstack.db`. It contains `measurements` with integer local IDs and unique portable UUIDs, the P1 `exercises`, `workouts`, `workout_exercises` and `sets` tables with UUID text IDs, and a `settings` table for local preferences. Drizzle migrations run during application startup. Workout timestamps use UTC epoch milliseconds; the existing measurement timestamps retain their original representation.
+The database is `repstack.db`. It contains `measurements` with integer local IDs and unique portable UUIDs, `measurement_sessions` with UUID IDs, the P1 `exercises`, `workouts`, `workout_exercises` and `sets` tables with UUID text IDs, and a `settings` table for local preferences. Drizzle migrations run during application startup. Workout timestamps use UTC epoch milliseconds. Measurement and session timestamps use epoch seconds.
+
+Migration 0008 adds nullable measurement session references and a unique session/type index. Existing measurements remain standalone and retain their values and IDs. Session writes and deletion use transactions.
 
 The P1 migrations are additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values. The nullable workout `deleted_at` field records soft deletion in UTC epoch milliseconds.
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { MEASUREMENT_TYPES } from "@/constants/measurements";
+import { LEGACY_MEASUREMENT_TYPES, MEASUREMENT_TYPES } from "@/constants/measurements";
 import { preferencesSchema } from "@/features/settings/services/preferences";
 import { validSupersets } from "@/features/workouts/services/supersets";
 import { validDropSets } from "@/features/workouts/services/drop-sets";
@@ -27,11 +27,11 @@ const portableBase = z.object({
   }).refine((workout) => Date.parse(workout.endedAt) >= Date.parse(workout.startedAt), "Workout ends before it starts.")
     .refine((workout) => workout.entries.some((entry) => entry.sets.some((set) => set.completed)), "Workout needs a completed set.")),
   measurements: z.array(z.object({
-    id, type: z.enum(MEASUREMENT_TYPES), value: z.number().finite().positive(), measuredAt: measurementInstant, createdAt: measurementInstant,
+    id, type: z.enum(LEGACY_MEASUREMENT_TYPES), value: z.number().finite().positive(), measuredAt: measurementInstant, createdAt: measurementInstant,
   })),
   settings: preferencesSchema.optional(),
 });
-const portableSchema = z.union([
+const legacySchema = z.union([
   portableBase.extend({ version: z.literal(1), exercises: z.array(exerciseSchema) }).transform((data) => ({
     ...data, version: 2 as const, workouts: data.workouts.map((workout) => ({
       ...workout, entries: workout.entries.map((entry) => ({ ...entry, supersetId: null,
@@ -43,6 +43,28 @@ const portableSchema = z.union([
   portableBase.extend({ version: z.literal(2), exercises: z.array(exerciseSchema.extend({
     isCustom: z.boolean(), favorite: z.boolean(), hidden: z.boolean(),
   })) }),
+]);
+const sessionSchema = z.object({
+  id, measuredAt: measurementInstant, notes: z.string().max(1000).nullable(),
+  createdAt: measurementInstant, updatedAt: measurementInstant,
+});
+const sessionFormat = portableBase.extend({
+    version: z.literal(4), sessions: z.array(sessionSchema),
+    exercises: z.array(exerciseSchema.extend({ isCustom: z.boolean(), favorite: z.boolean(), hidden: z.boolean() })),
+    measurements: z.array(z.object({ id, type: z.enum(MEASUREMENT_TYPES), value: z.number().finite().positive(),
+      measuredAt: measurementInstant, createdAt: measurementInstant, sessionId: id.nullable() })),
+});
+const portableSchema = z.union([
+  legacySchema.transform((data) => ({
+    ...data, version: 4 as const, sessions: [],
+    measurements: data.measurements.map((item) => ({ ...item, sessionId: null as string | null })),
+  })),
+  sessionFormat.extend({
+    version: z.literal(3),
+    measurements: z.array(z.object({ id, type: z.enum(LEGACY_MEASUREMENT_TYPES), value: z.number().finite().positive(),
+      measuredAt: measurementInstant, createdAt: measurementInstant, sessionId: id.nullable() })),
+  }).transform((data) => ({ ...data, version: 4 as const })),
+  sessionFormat,
 ]).superRefine((data, ctx) => {
   const unique = (ids: string[], path: string) => {
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", path: [path], message: `Duplicate IDs in ${path}.` });
@@ -50,6 +72,23 @@ const portableSchema = z.union([
   unique(data.exercises.map((item) => item.id), "exercises");
   unique(data.workouts.map((item) => item.id), "workouts");
   unique(data.measurements.map((item) => item.id), "measurements");
+  unique(data.sessions.map((item) => item.id), "sessions");
+  const sessions = new Map(data.sessions.map((session) => [session.id, session]));
+  const sessionTypes = new Set<string>();
+  const populatedSessions = new Set<string>();
+  for (const item of data.measurements) {
+    if (!item.sessionId) continue;
+    const session = sessions.get(item.sessionId);
+    const key = `${item.sessionId}:${item.type}`;
+    if (!session || Date.parse(session.measuredAt) !== Date.parse(item.measuredAt) || sessionTypes.has(key)) {
+      ctx.addIssue({ code: "custom", path: ["measurements"], message: "Invalid measurement session relationship." });
+    }
+    sessionTypes.add(key);
+    populatedSessions.add(item.sessionId);
+  }
+  if (data.sessions.some((session) => !populatedSessions.has(session.id))) {
+    ctx.addIssue({ code: "custom", path: ["sessions"], message: "A measurement session needs at least one entry." });
+  }
   const entries = data.workouts.flatMap((workout) => workout.entries);
   const groups = new Set<string>();
   for (const workout of data.workouts) {
@@ -79,7 +118,7 @@ export function parsePortableData(input: unknown): PortableData {
   return result.data;
 }
 
-// Legacy chest and waist measurements are entered in inches. The portable format uses centimetres.
+// Legacy chest and waist entries use inches locally. All portable circumferences use centimetres.
 export function portableMeasurementValue(type: (typeof MEASUREMENT_TYPES)[number], value: number) {
   return type === "chest" || type === "waist" ? value * 2.54 : value;
 }
