@@ -1,7 +1,8 @@
 import { and, eq, isNull } from "drizzle-orm";
 
 import { db } from "@/db/client";
-import { exercises, measurements, measurementSessions, sets, workoutExercises, workouts } from "@/db/models";
+import { measurementNameKey } from "@/constants/custom-measurements";
+import { customMeasurementTypes, exercises, measurements, measurementSessions, sets, workoutExercises, workouts } from "@/db/models";
 import { getPreferences, savePreferences } from "@/features/settings/services/settings.service";
 import { localMeasurementValue, parsePortableData, portableMeasurementValue, type PortableData } from "./portable.schema";
 
@@ -28,14 +29,19 @@ export function exportPortableData(): PortableData {
       };
     });
     return parsePortableData({
-      format: "repstack", version: 4, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
+      format: "repstack", version: 5, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
+      customTypes: tx.select().from(customMeasurementTypes).all().map((item) => ({
+        id: item.id, name: item.name, unit: item.unit, archived: item.archived, unitLocked: item.unitLocked,
+        createdAt: iso(item.createdAt), updatedAt: iso(item.updatedAt),
+      })),
       sessions: tx.select().from(measurementSessions).all().map((session) => ({
         id: session.id, measuredAt: iso(session.measuredAt), notes: session.notes,
         createdAt: iso(session.createdAt), updatedAt: iso(session.updatedAt),
       })),
       measurements: tx.select().from(measurements).all().map((item) => {
         if (!item.portableId) throw new Error("A measurement is missing its portable identifier.");
-        return { id: item.portableId, sessionId: item.sessionId, type: item.type, value: portableMeasurementValue(item.type, item.value),
+        return { id: item.portableId, sessionId: item.sessionId, customTypeId: item.customTypeId, type: item.type,
+          value: item.type === "custom" ? item.value : portableMeasurementValue(item.type, item.value),
           measuredAt: iso(item.measuredAt), createdAt: iso(item.createdAt) };
       }),
       settings: getPreferences(),
@@ -56,12 +62,31 @@ export function importPortableData(input: unknown, mode: "merge" | "replace") {
       tx.delete(workouts).run();
       tx.delete(measurements).run();
       tx.delete(measurementSessions).run();
+      tx.delete(customMeasurementTypes).run();
       tx.delete(exercises).where(eq(exercises.isCustom, true)).run();
       tx.update(exercises).set({ favorite: false, hidden: false }).run();
     }
     let addedWorkouts = 0;
     let addedMeasurements = 0;
     let addedSessions = 0;
+    let addedCustomTypes = 0;
+    for (const custom of data.customTypes) {
+      const existing = tx.select().from(customMeasurementTypes).where(eq(customMeasurementTypes.id, custom.id)).get();
+      if (existing) {
+        if (existing.unit !== custom.unit) throw new Error("A custom type identifier has conflicting units.");
+        if (custom.unitLocked && !existing.unitLocked) tx.update(customMeasurementTypes).set({ unitLocked: true })
+          .where(eq(customMeasurementTypes.id, custom.id)).run();
+        continue;
+      }
+      const nameKey = measurementNameKey(custom.name);
+      if (tx.select().from(customMeasurementTypes).where(eq(customMeasurementTypes.nameKey, nameKey)).get()) {
+        throw new Error("A custom type name already belongs to another identifier.");
+      }
+      tx.insert(customMeasurementTypes).values({ id: custom.id, name: custom.name, nameKey, unit: custom.unit,
+        archived: custom.archived, unitLocked: custom.unitLocked, createdAt: new Date(custom.createdAt),
+        updatedAt: new Date(custom.updatedAt) }).run();
+      addedCustomTypes++;
+    }
     for (const exercise of data.exercises) {
       tx.insert(exercises).values(exercise).onConflictDoNothing({ target: exercises.id }).run();
       if (mode === "replace") {
@@ -106,12 +131,13 @@ export function importPortableData(input: unknown, mode: "merge" | "replace") {
       if (item.sessionId && tx.select({ id: measurements.id }).from(measurements).where(eq(measurements.portableId, item.id)).get()) {
         throw new Error("A measurement identifier already belongs to another session.");
       }
-      const result = tx.insert(measurements).values({ portableId: item.id, sessionId: item.sessionId, type: item.type,
-        value: localMeasurementValue(item.type, item.value), measuredAt: new Date(item.measuredAt),
+      const result = tx.insert(measurements).values({ portableId: item.id, sessionId: item.sessionId,
+        customTypeId: item.customTypeId, type: item.type,
+        value: item.type === "custom" ? item.value : localMeasurementValue(item.type, item.value), measuredAt: new Date(item.measuredAt),
         createdAt: new Date(item.createdAt) }).onConflictDoNothing({ target: measurements.portableId }).run();
       addedMeasurements += result.changes;
     }
     if (mode === "replace" && data.settings) savePreferences(data.settings);
-    return { addedWorkouts, addedMeasurements, addedSessions };
+    return { addedWorkouts, addedMeasurements, addedSessions, addedCustomTypes };
   }, { behavior: "immediate" });
 }

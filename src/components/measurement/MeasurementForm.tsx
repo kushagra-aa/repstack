@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
-import { getMeasurementLabel, MEASUREMENT_UNIT_MAP, type MeasurementType } from "@/constants/measurements";
+import { getMeasurementLabel, isMeasurementType, MEASUREMENT_UNIT_MAP, type MeasurementType } from "@/constants/measurements";
 import { type Measurement } from "@/db/models";
 import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
 import { measurementSchema, type MeasurementFormValues } from "@/schemas/measurement.schema";
@@ -14,7 +14,7 @@ export function MeasurementForm({ onSubmit, onDelete, selected }: {
   onDelete?: () => Promise<void>;
   selected?: Measurement | null;
 }) {
-  const [type, setType] = useState<MeasurementType>(selected?.type ?? "weight");
+  const [type, setType] = useState<MeasurementType>(selected && isMeasurementType(selected.type) ? selected.type : "weight");
   const [value, setValue] = useState(selected?.value.toString() ?? "");
   const [date, setDate] = useState(selected?.measuredAt ?? new Date());
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export function MeasurementForm({ onSubmit, onDelete, selected }: {
     finally { setDeleting(false); }
   }
 
-  if (confirmDelete && selected && onDelete) return <View style={{ gap: 16 }}>
+  if (confirmDelete && selected && isMeasurementType(selected.type) && onDelete) return <View style={{ gap: 16 }}>
     <Text style={ui.title}>Delete measurement?</Text>
     <Text style={ui.text}>
       {getMeasurementLabel(selected.type)} · {selected.value} {MEASUREMENT_UNIT_MAP[selected.type]} · {selected.measuredAt.toLocaleDateString()}

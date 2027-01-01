@@ -4,6 +4,8 @@
 
 Show basic progression and consistency from completed workout data.
 
+Body progress also provides a separate measurement report accessible from Progress and Body. It uses the shared date filters and chart and reports each measurement type in its own unit. See the measurements module for details.
+
 ## Status
 
 P1 records and weekly consistency are implemented. P3 reporting queries, aggregation, workout summary, date filters, exercise history and progression charts are implemented.

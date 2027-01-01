@@ -1,50 +1,79 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
-import { getMeasurementLabel, MEASUREMENT_GROUPS, MEASUREMENT_UNIT_MAP, type MeasurementType } from "@/constants/measurements";
+import { getMeasurementLabel, isMeasurementType, MEASUREMENT_GROUPS, MEASUREMENT_UNIT_MAP, measurementKey } from "@/constants/measurements";
+import { type CustomMeasurementType } from "@/db/models";
 import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
 import { type getMeasurementSession, type MeasurementSessionInput } from "@/services/measurement-sessions.service";
+import { getPreviousMeasurements } from "@/services/measurements.service";
 
 import { DateInput } from "../forms/DateInput";
 
 type Session = ReturnType<typeof getMeasurementSession>;
-
-export function MeasurementSessionForm({ session, onSave, onDelete }: {
-  session: Session | null;
-  onSave: (data: MeasurementSessionInput) => Promise<void>;
-  onDelete?: () => Promise<void>;
+export function MeasurementSessionForm({ session, customTypes, onSave, onDelete }: {
+  session: Session | null; customTypes: CustomMeasurementType[];
+  onSave: (data: MeasurementSessionInput) => Promise<void>; onDelete?: () => Promise<void>;
 }) {
   const [date, setDate] = useState(session?.measuredAt ?? new Date());
   const [notes, setNotes] = useState(session?.notes ?? "");
-  const [values, setValues] = useState<Partial<Record<MeasurementType, string>>>(() =>
-    Object.fromEntries(session?.entries.map((entry) => [entry.type, String(entry.value)]) ?? []));
-  const [active, setActive] = useState<MeasurementType[]>(() => session?.entries.map((entry) => entry.type) ?? ["weight"]);
-  const [expanded, setExpanded] = useState<string[]>(() => MEASUREMENT_GROUPS
-    .filter((group) => group.types.some((type) => (session?.entries.map((entry) => entry.type) ?? ["weight"]).includes(type)))
-    .map((group) => group.label));
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(session?.entries.map((entry) => [measurementKey(entry), String(entry.value)]) ?? []));
+  const [active, setActive] = useState<string[]>(() => session?.entries.map(measurementKey) ?? ["weight"]);
+  const [expanded, setExpanded] = useState<string[]>(() => [
+    ...MEASUREMENT_GROUPS.filter((group) => group.types.some((type) => (session?.entries.map(measurementKey) ?? ["weight"]).includes(type)))
+      .map((group) => group.label),
+    ...(session?.entries.some((entry) => entry.type === "custom") ? ["Custom"] : []),
+  ]);
   const [confirm, setConfirm] = useState<"delete" | "remove" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [referenceRetry, setReferenceRetry] = useState(0);
+  const [references, setReferences] = useState<{
+    date: number; values: ReturnType<typeof getPreviousMeasurements>; error: string | null;
+  } | null>(null);
+  const dateTime = date.getTime();
+  const sessionId = session?.id;
+  useEffect(() => {
+    try {
+      setReferences({ date: dateTime, values: getPreviousMeasurements(new Date(dateTime), sessionId), error: null });
+    } catch (cause) {
+      setReferences({ date: dateTime, values: new Map(),
+        error: cause instanceof Error ? cause.message : "Could not load previous measurements." });
+    }
+  }, [dateTime, sessionId, referenceRetry]);
+  const currentReferences = references?.date === dateTime ? references : null;
+  const customMap = new Map(customTypes.map((item) => [item.id, item]));
+  const removed = session?.entries.filter((entry) => !active.includes(measurementKey(entry))) ?? [];
+  const groups = [...MEASUREMENT_GROUPS.map((group) => ({ label: group.label, keys: [...group.types] as string[] })),
+    { label: "Custom", keys: customTypes.filter((item) => !item.archived ||
+      session?.entries.some((entry) => entry.customTypeId === item.id))
+      .map((item) => `custom:${item.id}`) }].filter((group) => group.keys.length);
 
-  const removed = session?.entries.filter((entry) => !active.includes(entry.type)) ?? [];
-
-  function toggle(type: MeasurementType) {
-    setActive((previous) => previous.includes(type) ? previous.filter((item) => item !== type) : [...previous, type]);
+  function label(key: string) {
+    return isMeasurementType(key) ? getMeasurementLabel(key) : customMap.get(key.slice(7))?.name ?? "Unknown type";
+  }
+  function unit(key: string) {
+    return isMeasurementType(key) ? MEASUREMENT_UNIT_MAP[key] : customMap.get(key.slice(7))?.unit ?? "";
+  }
+  function toggle(key: string) {
+    setActive((previous) => previous.includes(key) ? previous.filter((item) => item !== key) : [...previous, key]);
     setError(null);
   }
-
   async function save(confirmed = false) {
     if (busy) return;
     if (!active.length) { setError("Select at least one measurement."); return; }
     if (removed.length && !confirmed) { setConfirm("remove"); setError(null); return; }
     setBusy(true); setError(null);
     try {
-      await onSave({ measuredAt: date, notes: notes.trim() || null,
-        entries: active.map((type) => ({ type, value: Number((values[type] ?? "").replace(",", ".")) })) });
+      const entries = active.map((key): MeasurementSessionInput["entries"][number] => {
+        const value = Number((values[key] ?? "").replace(",", "."));
+        if (isMeasurementType(key)) return { type: key, value };
+        return { type: "custom", customTypeId: key.slice(7), value };
+      });
+      await onSave({ measuredAt: date, notes: notes.trim() || null, entries });
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save session."); }
     finally { setBusy(false); }
   }
-
   async function remove() {
     if (!onDelete || busy) return;
     setBusy(true); setError(null);
@@ -56,7 +85,7 @@ export function MeasurementSessionForm({ session, onSave, onDelete }: {
   if (confirm) return <View style={{ gap: 16 }}>
     <Text style={ui.title}>{confirm === "delete" ? "Delete session?" : "Remove measurements?"}</Text>
     <Text style={ui.text}>{confirm === "delete" ? session?.measuredAt.toLocaleDateString() :
-      removed.map((entry) => getMeasurementLabel(entry.type)).join(", ")}</Text>
+      removed.map((entry) => label(measurementKey(entry))).join(", ")}</Text>
     <Text style={ui.subtitle}>{confirm === "delete"
       ? "This permanently deletes the session, its measurements and notes."
       : "Saving will permanently remove these measurements from the session."}</Text>
@@ -73,29 +102,39 @@ export function MeasurementSessionForm({ session, onSave, onDelete }: {
         <Text style={ui.subtitle}>Session date</Text><Text style={ui.text}>{date.toLocaleDateString()}</Text>
       </Pressable>} />
     <Text style={ui.title}>Measurements</Text>
-    {MEASUREMENT_GROUPS.map((group) => <View key={group.label} style={{ gap: 8 }}>
+    {groups.map((group) => <View key={group.label} style={{ gap: 8 }}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: expanded.includes(group.label) }}
         onPress={() => setExpanded((previous) => previous.includes(group.label)
-          ? previous.filter((label) => label !== group.label) : [...previous, group.label])}
+          ? previous.filter((item) => item !== group.label) : [...previous, group.label])}
         style={[ui.row, { minHeight: 48 }]}>
         <Text style={[ui.text, { flex: 1, fontWeight: "700" }]}>{group.label}</Text>
         <Text style={ui.subtitle}>{expanded.includes(group.label) ? "Collapse" : "Expand"}</Text>
       </Pressable>
-      {expanded.includes(group.label) && group.types.map((type) => {
-      const checked = active.includes(type);
-      return <View key={type} style={ui.card}>
-        <Pressable accessibilityRole="checkbox" accessibilityState={{ checked }} onPress={() => toggle(type)}
-          style={[ui.row, { minHeight: 40 }]}>
-          <Text style={ui.text}>{checked ? "☑" : "☐"}</Text>
-          <Text style={[ui.text, { flex: 1 }]}>{getMeasurementLabel(type)}</Text>
-          <Text style={ui.subtitle}>{MEASUREMENT_UNIT_MAP[type]}</Text>
-        </Pressable>
-        {checked && <TextInput style={ui.input} accessibilityLabel={`${getMeasurementLabel(type)} value`}
-          keyboardType="decimal-pad" placeholder="Value" placeholderTextColor={colors.muted}
-          value={values[type] ?? ""} onChangeText={(value) => {
-            setValues((previous) => ({ ...previous, [type]: value })); setError(null);
-          }} />}
-      </View>;
+      {expanded.includes(group.label) && group.keys.map((key) => {
+        const checked = active.includes(key);
+        return <View key={key} style={ui.card}>
+          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked }} onPress={() => toggle(key)}
+            style={[ui.row, { minHeight: 40 }]}>
+            <Text style={ui.text}>{checked ? "☑" : "☐"}</Text>
+            <Text style={[ui.text, { flex: 1 }]}>{label(key)}</Text>
+            <Text style={ui.subtitle}>{unit(key)}</Text>
+          </Pressable>
+          {checked && <TextInput style={ui.input} accessibilityLabel={`${label(key)} value`}
+            keyboardType="decimal-pad" placeholder="Value" placeholderTextColor={colors.muted}
+            value={values[key] ?? ""} onChangeText={(value) => {
+              setValues((previous) => ({ ...previous, [key]: value })); setError(null);
+            }} />}
+          {checked && currentReferences && (currentReferences.error ? <View style={{ gap: 4 }}>
+            <Text style={ui.subtitle}>Could not load previous measurements.</Text>
+            <Pressable accessibilityRole="button" onPress={() => setReferenceRetry((value) => value + 1)}>
+              <Text style={[ui.subtitle, { color: colors.text }]}>Retry</Text>
+            </Pressable>
+          </View> : <Text style={ui.subtitle}>{(() => {
+            const previous = currentReferences.values.get(key);
+            return previous ? `Previous · ${previous.value} ${unit(key)} · ${previous.measuredAt.toLocaleDateString()}`
+              : "No previous measurement";
+          })()}</Text>)}
+        </View>;
       })}
     </View>)}
     <Text style={ui.text}>Notes (optional)</Text>

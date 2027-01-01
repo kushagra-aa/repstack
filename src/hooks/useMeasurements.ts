@@ -1,15 +1,18 @@
 import { useCallback, useState } from "react";
 import { useFocusEffect } from "expo-router";
 
+import { type MeasurementFilter } from "@/constants/measurements";
 import { type Measurement, type NewMeasurement } from "@/db/models";
 import { createMeasurement, deleteMeasurement, getMeasurements, updateMeasurement } from "@/services/measurements.service";
 import { getMeasurementSessions, getMeasurementSession, saveMeasurementSession, deleteMeasurementSession,
   type MeasurementSessionInput } from "@/services/measurement-sessions.service";
+import { getCustomMeasurementTypes } from "@/services/custom-measurement-types.service";
 
 export function useMeasurements() {
   const [measurements, setMeasurements] = useState<Measurement[]>([]);
   const [sessions, setSessions] = useState<ReturnType<typeof getMeasurementSessions>>([]);
-  const [filter, setFilter] = useState<NewMeasurement["type"] | undefined>();
+  const [customTypes, setCustomTypes] = useState<ReturnType<typeof getCustomMeasurementTypes>>([]);
+  const [filter, setFilter] = useState<MeasurementFilter | undefined>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,10 +21,12 @@ export function useMeasurements() {
     try {
       setMeasurements(getMeasurements(filter));
       setSessions(getMeasurementSessions());
+      setCustomTypes(getCustomMeasurementTypes());
       setError(null);
     } catch (cause) {
       setMeasurements([]);
       setSessions([]);
+      setCustomTypes([]);
       setError(cause instanceof Error ? cause.message : "Could not load measurements.");
     } finally {
       setLoading(false);
@@ -60,6 +65,6 @@ export function useMeasurements() {
     loadMeasurements();
   }
 
-  return { measurements, sessions, loading, error, filter, setFilter, addMeasurement, editMeasurement,
+  return { measurements, sessions, customTypes, loading, error, filter, setFilter, addMeasurement, editMeasurement,
     removeMeasurement, openSession, saveSession, removeSession, reload: loadMeasurements };
 }

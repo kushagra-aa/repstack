@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P3 — Reporting and Analytics is implemented and Android acceptance is complete. P1 is implemented for local Android testing. P2 Android acceptance substantially passed, with remaining checks listed below. iOS, lint cleanup and production distribution are deferred.
+P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is next and requires individual scope approval. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -12,10 +12,12 @@ P3 — Reporting and Analytics is implemented and Android acceptance is complete
 - Progress with weight records and weekly consistency, derived from completed history.
 - Local settings for weight units, weekly target, prefill and haptics.
 - Versioned Vault JSON export, validated preview, merge and confirmed replacement.
-- Existing local measurement create, edit and list flow.
+- Measurement sessions, notes, editing, deletion, built-in and custom types, previous-value references and neutral body progress reports.
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P4 Android acceptance covered measurement lifecycle and restart persistence, custom types, references, reporting and native Vault import/export in an isolated app. Vault v5 supports legacy imports. TypeScript, 35 Node tests and 11 Python tests passed. Lint reports 36 existing warnings.
 
 - P3-07 and P3-08 Android acceptance used a separate application ID and 14 synthetic workouts. Consistency periods, streaks, target results, workout list/calendar, filters, date navigation and detail links were checked. The main app's data was preserved.
 - P3-09 checked analytics totals, exercise selection and charts, date filters and PR history on Android using 17 synthetic workouts across two exercises in the isolated app. TypeScript, 23 Node tests and 9 Python tests passed. Lint has 36 existing warnings.
@@ -38,7 +40,7 @@ P3 — Reporting and Analytics is implemented and Android acceptance is complete
 
 - ESLint now runs with the SDK 58 compatible tooling. Existing import-order warnings remain.
 - The test APK uses local debug signing and provisional ID `com.anonymous.repstack`. Choose production identity and signing before distribution.
-- Legacy measurement filtering, error handling, loading state, delete UI and form cleanup remain deferred.
+- Android database failure UI has not been fault-injected.
 - Android release logs report deprecated SafeAreaView and ImageBackground warnings. Their origins remain unconfirmed.
 - The configured development URL scheme is `respstack`; changing it requires a separate compatibility decision.
 

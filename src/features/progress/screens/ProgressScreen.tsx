@@ -33,6 +33,7 @@ export function ProgressScreen() {
     <ScrollView contentContainerStyle={ui.content}>
       <ReportingDateFilter value={filter} onChange={setFilter} />
       <Action title="Exercise history" secondary onPress={() => router.push("/exercise-report")} />
+      <Action title="Body progress" secondary onPress={() => router.push("/body-report")} />
       <Action title="PR history" secondary onPress={() => router.push("/record-history")} />
       <Action title="Consistency report" secondary onPress={() => router.push("/consistency-report")} />
       <Action title="Workout list and calendar" secondary onPress={() => router.push("/workout-report")} />

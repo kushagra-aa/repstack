@@ -27,12 +27,12 @@ export function VaultScreen() {
     const apply = () => {
       try {
         const result = importPortableData(preview, mode);
-        setMessage(`Imported ${result.addedWorkouts} workouts, ${result.addedMeasurements} measurements and ${result.addedSessions} sessions.`);
+        setMessage(`Imported ${result.addedWorkouts} workouts, ${result.addedMeasurements} measurements, ${result.addedSessions} sessions and ${result.addedCustomTypes} custom types.`);
         setError(null); setPreview(null);
       } catch (cause) { setError(cause instanceof Error ? cause.message : "Import failed."); }
     };
     if (mode === "replace") alert("Replace local data?",
-      "This permanently replaces local workout history, measurements, sessions and custom exercises with the selected file. Exercise favorites and hidden states are also restored. Finish or discard any active workout first.",
+      "This permanently replaces local workout history, measurements, sessions, custom measurement types and custom exercises with the selected file. Exercise favorites and hidden states are also restored. Finish or discard any active workout first.",
       [{ text: "Cancel", style: "cancel" }, { text: "Replace", style: "destructive", onPress: apply }]);
     else apply();
   }
@@ -46,14 +46,14 @@ export function VaultScreen() {
       {message && <Text accessibilityRole="alert" style={ui.text}>{message}</Text>}
       <View style={ui.card}>
         <Text style={ui.title}>Export data</Text>
-        <Text style={ui.subtitle}>Share a JSON file containing completed workouts, exercises, measurements, sessions and settings. Active workouts are excluded.</Text>
+        <Text style={ui.subtitle}>Share a JSON file containing completed workouts, exercises, measurements, sessions, custom types and settings. Active workouts are excluded.</Text>
         <Action title="Export JSON" disabled={busy} onPress={() => { void run(shareExport); }} />
       </View>
       <View style={ui.card}>
         <Text style={ui.title}>Import data</Text>
         <Action title="Select JSON file" disabled={busy} secondary onPress={() => { void run(async () => { setPreview(await pickImport()); }); }} />
         {preview && <>
-          <Text style={ui.text}>Preview · {preview.workouts.length} workouts · {preview.measurements.length} measurements · {preview.sessions.length} sessions</Text>
+          <Text style={ui.text}>Preview · {preview.workouts.length} workouts · {preview.measurements.length} measurements · {preview.sessions.length} sessions · {preview.customTypes.length} custom types</Text>
           <Text style={ui.subtitle}>Merge keeps local records with matching IDs and retains local settings. Replace also restores settings when included.</Text>
           <Action title="Merge" onPress={() => importData("merge")} />
           <Action title="Replace local data" secondary onPress={() => importData("replace")} />

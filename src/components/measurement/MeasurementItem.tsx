@@ -1,7 +1,7 @@
 import { Pencil } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 
-import { getMeasurementLabel, MEASUREMENT_UNIT_MAP } from "@/constants/measurements";
+import { getMeasurementLabel, isMeasurementType, MEASUREMENT_UNIT_MAP } from "@/constants/measurements";
 import { type Measurement } from "@/db/models";
 import { colors, ui } from "@/features/workouts/components/WorkoutUI";
 
@@ -9,6 +9,7 @@ export default function MeasurementItem({ measurement, handleEditClick }: {
   measurement: Measurement; handleEditClick: (id: number) => void;
 }) {
   const { value, measuredAt, type, id } = measurement;
+  if (!isMeasurementType(type)) return null;
   const label = getMeasurementLabel(type);
   return <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${label}, ${value} ${MEASUREMENT_UNIT_MAP[type]}`}
     onPress={() => handleEditClick(id)} style={ui.card}>

@@ -6,6 +6,8 @@ The database is `repstack.db`. It contains `measurements` with integer local IDs
 
 Migration 0008 adds nullable measurement session references and a unique session/type index. Existing measurements remain standalone and retain their values and IDs. Session writes and deletion use transactions.
 
+Migration 0009 adds `custom_measurement_types` and a nullable measurement reference. Separate partial indexes enforce one entry per built-in or custom type per session. Existing records retain their IDs and values. The unit lock is stored on the definition and persists after entries are deleted.
+
 The P1 migrations are additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values. The nullable workout `deleted_at` field records soft deletion in UTC epoch milliseconds.
 
 P1 migrations must preserve existing records and must not use destructive resets.

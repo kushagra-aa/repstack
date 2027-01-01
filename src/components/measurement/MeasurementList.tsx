@@ -2,7 +2,7 @@ import { Pencil } from "lucide-react-native";
 import { FlatList, Pressable, Text, View } from "react-native";
 
 import { getMeasurementLabel, MEASUREMENT_UNIT_MAP } from "@/constants/measurements";
-import { type Measurement, type MeasurementSession } from "@/db/models";
+import { type CustomMeasurementType, type Measurement, type MeasurementSession } from "@/db/models";
 import { colors, ui } from "@/features/workouts/components/WorkoutUI";
 
 import MeasurementItem from "./MeasurementItem";
@@ -10,11 +10,12 @@ import MeasurementItem from "./MeasurementItem";
 type Row = { kind: "measurement"; measurement: Measurement } |
   { kind: "session"; session: MeasurementSession; entries: Measurement[] };
 
-export default function MeasurementList({ measurements, sessions, handleEditClick, onEditSession }: {
-  measurements: Measurement[]; sessions: MeasurementSession[];
+export default function MeasurementList({ measurements, sessions, customTypes, handleEditClick, onEditSession }: {
+  measurements: Measurement[]; sessions: MeasurementSession[]; customTypes: CustomMeasurementType[];
   handleEditClick: (id: number) => void; onEditSession: (id: string) => void;
 }) {
   const sessionMap = new Map(sessions.map((session) => [session.id, session]));
+  const customMap = new Map(customTypes.map((item) => [item.id, item]));
   const grouped = new Map<string, Extract<Row, { kind: "session" }>>();
   const rows: Row[] = [];
   for (const measurement of measurements) {
@@ -37,9 +38,15 @@ export default function MeasurementList({ measurements, sessions, handleEditClic
             <Text style={[ui.text, { flex: 1, fontWeight: "600" }]}>Measurement session</Text>
             <Pencil size={16} color={colors.muted} />
           </View>
-          {item.entries.map((entry) => <Text key={entry.id} style={ui.text}>
-            {getMeasurementLabel(entry.type)} · {entry.value} {MEASUREMENT_UNIT_MAP[entry.type]}
-          </Text>)}
+          {item.entries.map((entry) => {
+            const custom = entry.customTypeId ? customMap.get(entry.customTypeId) : null;
+            if (entry.type === "custom") return <Text key={entry.id} style={ui.text}>
+              {custom?.name ?? "Unknown type"} · {entry.value} {custom?.unit ?? ""}
+            </Text>;
+            return <Text key={entry.id} style={ui.text}>
+              {getMeasurementLabel(entry.type)} · {entry.value} {MEASUREMENT_UNIT_MAP[entry.type]}
+            </Text>;
+          })}
           {item.session.notes && <Text style={ui.subtitle} numberOfLines={2}>{item.session.notes}</Text>}
           <Text style={ui.subtitle}>{item.session.measuredAt.toLocaleDateString()}</Text>
         </Pressable>} />;

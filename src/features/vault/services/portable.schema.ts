@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { LEGACY_MEASUREMENT_TYPES, MEASUREMENT_TYPES } from "@/constants/measurements";
+import { CUSTOM_MEASUREMENT_UNITS, measurementNameKey } from "@/constants/custom-measurements";
+import { LEGACY_MEASUREMENT_TYPES, MEASUREMENT_LABELS, MEASUREMENT_TYPES } from "@/constants/measurements";
 import { preferencesSchema } from "@/features/settings/services/preferences";
 import { validSupersets } from "@/features/workouts/services/supersets";
 import { validDropSets } from "@/features/workouts/services/drop-sets";
@@ -54,7 +55,7 @@ const sessionFormat = portableBase.extend({
     measurements: z.array(z.object({ id, type: z.enum(MEASUREMENT_TYPES), value: z.number().finite().positive(),
       measuredAt: measurementInstant, createdAt: measurementInstant, sessionId: id.nullable() })),
 });
-const portableSchema = z.union([
+const previousFormats = z.union([
   legacySchema.transform((data) => ({
     ...data, version: 4 as const, sessions: [],
     measurements: data.measurements.map((item) => ({ ...item, sessionId: null as string | null })),
@@ -65,6 +66,21 @@ const portableSchema = z.union([
       measuredAt: measurementInstant, createdAt: measurementInstant, sessionId: id.nullable() })),
   }).transform((data) => ({ ...data, version: 4 as const })),
   sessionFormat,
+]);
+const customTypeSchema = z.object({
+  id, name: z.string().trim().min(1).max(40), unit: z.enum(CUSTOM_MEASUREMENT_UNITS),
+  archived: z.boolean(), unitLocked: z.boolean(), createdAt: measurementInstant, updatedAt: measurementInstant,
+});
+const currentFormat = sessionFormat.extend({
+  version: z.literal(5), customTypes: z.array(customTypeSchema),
+  measurements: z.array(z.object({ id, type: z.enum([...MEASUREMENT_TYPES, "custom"]),
+    customTypeId: id.nullable(), value: z.number().finite().positive(),
+    measuredAt: measurementInstant, createdAt: measurementInstant, sessionId: id.nullable() })),
+});
+const portableSchema = z.union([
+  previousFormats.transform((data) => ({ ...data, version: 5 as const, customTypes: [],
+    measurements: data.measurements.map((item) => ({ ...item, customTypeId: null as string | null })) })),
+  currentFormat,
 ]).superRefine((data, ctx) => {
   const unique = (ids: string[], path: string) => {
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", path: [path], message: `Duplicate IDs in ${path}.` });
@@ -73,13 +89,29 @@ const portableSchema = z.union([
   unique(data.workouts.map((item) => item.id), "workouts");
   unique(data.measurements.map((item) => item.id), "measurements");
   unique(data.sessions.map((item) => item.id), "sessions");
+  unique(data.customTypes.map((item) => item.id), "customTypes");
+  unique(data.customTypes.map((item) => measurementNameKey(item.name)), "custom type names");
+  const customTypes = new Map(data.customTypes.map((item) => [item.id, item]));
+  const builtinNames = new Set(Object.values(MEASUREMENT_LABELS).map(measurementNameKey));
+  if (data.customTypes.some((item) => builtinNames.has(measurementNameKey(item.name)))) {
+    ctx.addIssue({ code: "custom", path: ["customTypes"], message: "A custom name matches a built-in measurement." });
+  }
   const sessions = new Map(data.sessions.map((session) => [session.id, session]));
   const sessionTypes = new Set<string>();
   const populatedSessions = new Set<string>();
   for (const item of data.measurements) {
+    if (item.type === "custom") {
+      const custom = item.customTypeId ? customTypes.get(item.customTypeId) : null;
+      if (!custom || !item.sessionId || !custom.unitLocked || (custom.unit === "%" && item.value > 100) ||
+        (custom.unit === "count" && !Number.isSafeInteger(item.value))) {
+        ctx.addIssue({ code: "custom", path: ["measurements"], message: "Invalid custom measurement." });
+      }
+    } else if (item.customTypeId) {
+      ctx.addIssue({ code: "custom", path: ["measurements"], message: "Built-in measurements cannot reference a custom type." });
+    }
     if (!item.sessionId) continue;
     const session = sessions.get(item.sessionId);
-    const key = `${item.sessionId}:${item.type}`;
+    const key = `${item.sessionId}:${item.type === "custom" ? item.customTypeId : item.type}`;
     if (!session || Date.parse(session.measuredAt) !== Date.parse(item.measuredAt) || sessionTypes.has(key)) {
       ctx.addIssue({ code: "custom", path: ["measurements"], message: "Invalid measurement session relationship." });
     }

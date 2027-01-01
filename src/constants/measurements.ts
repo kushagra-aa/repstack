@@ -8,6 +8,10 @@ export const MEASUREMENT_TYPES = [
 ] as const;
 
 export type MeasurementType = (typeof MEASUREMENT_TYPES)[number];
+export type MeasurementFilter = MeasurementType | `custom:${string}`;
+export function measurementKey(item: { type: string; customTypeId?: string | null }): string {
+  return item.type === "custom" ? `custom:${item.customTypeId}` : item.type;
+}
 
 export const MEASUREMENT_UNIT_MAP: Record<MeasurementType, string> = {
   weight: "kg", body_fat: "%", muscle_mass: "kg", fat_mass: "kg", lean_mass: "kg",
@@ -32,3 +36,7 @@ export const MEASUREMENT_GROUPS: { label: string; types: readonly MeasurementTyp
 ];
 
 export const getMeasurementLabel = (m: MeasurementType): string => MEASUREMENT_LABELS[m];
+
+export function isMeasurementType(value: string): value is MeasurementType {
+  return (MEASUREMENT_TYPES as readonly string[]).includes(value);
+}

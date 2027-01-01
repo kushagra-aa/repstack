@@ -1,22 +1,24 @@
 import { useState } from "react";
 import { Plus } from "lucide-react-native";
-import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Modal, ScrollView, Text, View } from "react-native";
+import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { MeasurementFilterPicker } from "@/components/measurement/MeasurementFilterPicker";
 import { MeasurementForm } from "@/components/measurement/MeasurementForm";
 import { MeasurementSessionForm } from "@/components/measurement/MeasurementSessionForm";
 import MeasurementList from "@/components/measurement/MeasurementList";
-import { getMeasurementLabel, MEASUREMENT_TYPES, type MeasurementType } from "@/constants/measurements";
 import { type Measurement, type NewMeasurement } from "@/db/models";
-import { useMeasurements } from "@/hooks/useMeasurements";
 import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { useMeasurements } from "@/hooks/useMeasurements";
 import { type getMeasurementSession, type MeasurementSessionInput } from "@/services/measurement-sessions.service";
 
 export default function MeasurementsScreen() {
+  const router = useRouter();
   const [selected, setSelected] = useState<Measurement | null>(null);
   const [selectedSession, setSelectedSession] = useState<ReturnType<typeof getMeasurementSession> | null>(null);
   const [form, setForm] = useState<"measurement" | "session" | null>(null);
-  const { measurements, sessions, loading, error, filter, setFilter, editMeasurement, removeMeasurement,
+  const { measurements, sessions, customTypes, loading, error, filter, setFilter, editMeasurement, removeMeasurement,
     openSession, saveSession, removeSession, reload } = useMeasurements();
 
   function edit(id: number) {
@@ -58,10 +60,6 @@ export default function MeasurementsScreen() {
     setForm(null); setSelectedSession(null);
   }
 
-  function changeFilter(type?: MeasurementType) {
-    setFilter(type);
-  }
-
   return <SafeAreaView edges={["top"]} style={[ui.screen, { paddingTop: 12 }]}>
     <View style={{ paddingHorizontal: 16, gap: 12 }}>
       <View style={ui.row}>
@@ -69,21 +67,11 @@ export default function MeasurementsScreen() {
         <Action title="Add" icon={<Plus size={18} color={colors.text} />} onPress={add} />
       </View>
       <Text style={ui.subtitle}>Your measurement history</Text>
+      <Action title="Manage custom types" secondary onPress={() => router.push("/custom-measurements")} />
+      <Action title="Body progress" secondary onPress={() => router.push("/body-report")} />
     </View>
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ height: 72, flexGrow: 0 }}
-      contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 12, gap: 8 }}>
-      {[undefined, ...MEASUREMENT_TYPES].map((type) => {
-        const active = filter === type;
-        return <Pressable key={type ?? "all"} accessibilityRole="button" accessibilityState={{ selected: active }}
-          onPress={() => changeFilter(type)}
-          style={{ minHeight: 48, paddingHorizontal: 14, justifyContent: "center", borderRadius: 12,
-            backgroundColor: active ? "#351650" : colors.surface, borderWidth: 1,
-            borderColor: active ? colors.accent : colors.border }}>
-          <Text style={[ui.text, { fontWeight: active ? "700" : "500" }]}>{type ? getMeasurementLabel(type) : "All"}</Text>
-        </Pressable>;
-      })}
-    </ScrollView>
-    <View style={{ paddingHorizontal: 16, gap: 12 }}>
+    <View style={{ paddingHorizontal: 16, gap: 12, paddingTop: 12 }}>
+      <MeasurementFilterPicker value={filter} customTypes={customTypes} onChange={setFilter} />
       <ErrorMessage message={error} />
       {error && <Action title="Retry" secondary onPress={reload} />}
       {loading && <ActivityIndicator />}
@@ -92,7 +80,7 @@ export default function MeasurementsScreen() {
         <Text style={ui.subtitle}>{filter ? "Choose another filter or add a measurement." : "Add a measurement to start your history."}</Text>
       </View>}
     </View>
-    {!loading && !error && <MeasurementList measurements={measurements} sessions={sessions}
+    {!loading && !error && <MeasurementList measurements={measurements} sessions={sessions} customTypes={customTypes}
       handleEditClick={edit} onEditSession={editSession} />}
     <Modal visible={!!form} animationType="slide" onRequestClose={() => setForm(null)}>
       <SafeAreaView style={ui.screen}>
@@ -102,7 +90,7 @@ export default function MeasurementsScreen() {
           <Action title="Close" secondary onPress={() => setForm(null)} />
         </View>
         {form && <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={ui.content}>
-          {form === "session" ? <MeasurementSessionForm key={selectedSession?.id ?? "new"} session={selectedSession}
+          {form === "session" ? <MeasurementSessionForm key={selectedSession?.id ?? "new"} session={selectedSession} customTypes={customTypes}
             onSave={submitSession} onDelete={selectedSession ? deleteSession : undefined} /> :
             <MeasurementForm key={selected?.id} onSubmit={submit} onDelete={selected ? remove : undefined} selected={selected} />}
         </ScrollView>}

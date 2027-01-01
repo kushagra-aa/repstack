@@ -22,6 +22,20 @@ Weight, body fat, muscle mass, fat mass, lean mass, chest, waist, neck, hips, an
 
 New circumference types use centimetres locally and in Vault. Chest and waist retain legacy inches locally and convert to centimetres in Vault. Composition masses use kilograms and body fat uses percent.
 
+## Custom types
+
+Manage custom types from Body. Each type has a unique, case-insensitive name and a unit of kg, cm, %, or count. Names can be changed at any time. The unit can be changed until the first value is recorded, after which it remains locked even if the value is deleted. Values must be positive and finite, counts must be whole numbers, and percentages cannot exceed 100.
+
+Archiving removes a type from new session choices while preserving its history and filter. Restore it to record new values. Existing sessions can retain archived entries.
+
+## Previous values
+
+The session form shows the most recent value and date for each selected type from a local calendar day before the selected session date. Standalone records and custom types are included. The session being edited is excluded even if its date changes. When no earlier value exists, the form displays “No previous measurement.” References are read-only and never fill the input automatically.
+
+## Body progress
+
+Body progress is available from Body and Progress. Select a built-in or custom type, including archived types, and an all-time, preset or custom date range. The report shows the first and latest values in range, their signed difference, a chronological chart and dated history. Change requires at least two entries. Values use the type's local unit, including legacy inches for chest and waist. Reports make no judgments or assumptions about desired direction.
+
 ## P4 scope
 
 Fix filtering, error propagation, validation, loading/error states, deletion, notes, multiple measurements per session, previous-value references, custom measurement types, body composition, circumference tracking, and neutral progress reporting.

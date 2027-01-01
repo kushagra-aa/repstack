@@ -5,14 +5,14 @@ import { colors, ui } from "@/features/workouts/components/WorkoutUI";
 
 import { chartCoordinates, type ChartPoint } from "../services/chart.metrics";
 
-export function ProgressionChart({ points, unit }: { points: ChartPoint[]; unit: string }) {
+export function ProgressionChart({ points, unit, itemLabel = "sessions" }: { points: ChartPoint[]; unit: string; itemLabel?: string }) {
   const width = 280;
   const height = 120;
   const inset = 8;
   const coordinates = chartCoordinates(points, width - inset * 2, height - inset * 2);
   if (!points.length) return <Text style={ui.subtitle}>No data in this range.</Text>;
   const line = coordinates.points.map((point) => `${point.x + inset},${point.y + inset}`).join(" ");
-  return <View accessible accessibilityLabel={`Trend in ${unit}, ${points.length} sessions. Latest ${Number(points[points.length - 1].value.toFixed(2))}.`}
+  return <View accessible accessibilityLabel={`Trend in ${unit}, ${points.length} ${itemLabel}. Latest ${Number(points[points.length - 1].value.toFixed(2))}.`}
     style={{ gap: 6 }}>
     <Text style={ui.subtitle}>Range · 0–{Number(coordinates.max.toFixed(2)).toLocaleString()} {unit}</Text>
     <Svg width="100%" height={160} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">

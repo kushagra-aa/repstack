@@ -10,6 +10,7 @@ import m0005 from './0005_flashy_frog_thor.sql';
 import m0006 from './0006_natural_doomsday.sql';
 import m0007 from './0007_even_ravenous.sql';
 import m0008 from './0008_conscious_famine.sql';
+import m0009 from './0009_lumpy_morph.sql';
 
   export default {
     journal,
@@ -22,7 +23,8 @@ m0004,
 m0005,
 m0006,
 m0007,
-m0008
+m0008,
+m0009
     }
   }
   

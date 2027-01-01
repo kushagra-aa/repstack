@@ -10,7 +10,7 @@ Run the following checks from the repository root.
 
 ```bash
 python3 -B -m unittest discover -s tests -v
-node --test tests/test_workout_metrics.cjs tests/test_progress.cjs tests/test_vault.cjs
+node --test tests/*.cjs
 pnpm exec tsc --noEmit
 pnpm lint
 ```

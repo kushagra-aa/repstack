@@ -60,6 +60,27 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT session_id FROM measurements").fetchall(), [(None,)])
         self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
 
+    def test_custom_types_migration_preserves_sessions_and_unique_entries(self):
+        for file in sorted((ROOT / "drizzle").glob("*.sql")):
+            if "0002" <= file.name[:4] <= "0008":
+                self.db.executescript(file.read_text())
+        self.db.execute("INSERT INTO measurement_sessions VALUES ('session', 123, 'note', 123, 123)")
+        self.db.execute("INSERT INTO measurements (portable_id, session_id, type, value, measured_at, created_at) "
+                        "VALUES ('entry', 'session', 'weight', 80, 123, 123)")
+        self.db.commit()
+        before = self.db.execute("SELECT id, portable_id, session_id, type, value FROM measurements ORDER BY id").fetchall()
+        self.db.executescript((ROOT / "drizzle/0009_lumpy_morph.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT id, portable_id, session_id, type, value FROM measurements ORDER BY id").fetchall(), before)
+        self.db.execute("INSERT INTO custom_measurement_types VALUES ('a', 'A', 'a', 'kg', 0, 1, 123, 123)")
+        self.db.execute("INSERT INTO custom_measurement_types VALUES ('b', 'B', 'b', 'cm', 0, 1, 123, 123)")
+        for custom_id in ('a', 'b'):
+            self.db.execute("INSERT INTO measurements (session_id, custom_type_id, type, value, measured_at, created_at) "
+                            "VALUES ('session', ?, 'custom', 1, 123, 123)", (custom_id,))
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("INSERT INTO measurements (session_id, custom_type_id, type, value, measured_at, created_at) "
+                            "VALUES ('session', 'a', 'custom', 2, 123, 123)")
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
     def test_set_constraints_and_foreign_keys(self):
         for entry, weight, reps, completed in [
             ("missing", 10, 5, 0), ("we", -1, 5, 0), ("we", 10, 0, 0), ("we", None, 5, 1)
