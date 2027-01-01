@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is next and requires individual scope approval. iOS, lint cleanup and production distribution are deferred.
+P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 workout completion feedback is implemented. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -16,6 +16,8 @@ P4 — Body and Measurements is signed off for local Android use. P5 — Experie
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P5-01 TypeScript, 35 Node tests and 11 Python tests passed. Lint reports 36 existing warnings. An isolated Android release build verified the completion layout and summary with a synthetic workout on an emulator. Physical haptic feedback remains unverified.
 
 - P4 Android acceptance covered measurement lifecycle and restart persistence, custom types, references, reporting and native Vault import/export in an isolated app. Vault v5 supports legacy imports. TypeScript, 35 Node tests and 11 Python tests passed. Lint reports 36 existing warnings.
 

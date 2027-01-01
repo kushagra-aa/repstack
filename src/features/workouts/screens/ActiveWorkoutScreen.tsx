@@ -84,7 +84,14 @@ export function ActiveWorkoutScreen() {
     const complete = () => {
       if (mutate(() => repository.finishWorkout(workout.id, discard))) {
         if (discard) router.replace("/");
-        else router.replace({ pathname: "/workout-complete", params: { id: workout.id } });
+        else {
+          if (preferences.haptics) {
+            void import("expo-haptics")
+              .then((haptics) => haptics.notificationAsync(haptics.NotificationFeedbackType.Success))
+              .catch((cause: unknown) => console.warn("Workout completion haptics unavailable.", cause));
+          }
+          router.replace({ pathname: "/workout-complete", params: { id: workout.id } });
+        }
       }
     };
     alert(
