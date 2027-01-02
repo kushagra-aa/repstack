@@ -103,7 +103,7 @@ test("Vault round trips sessions, merges without duplicates and rolls back confl
   const id = sessions.saveMeasurementSession({ measuredAt: date, notes: "Session note",
     entries: [{ type: "weight", value: 79 }, { type: "waist", value: 31 }] });
   const exported = vault.exportPortableData();
-  assert.equal(exported.version, 9);
+  assert.equal(exported.version, 10);
   assert.equal(exported.sessions.find((session) => session.id === id).notes, "Session note");
   assert.equal(vault.importPortableData(exported, "merge").addedMeasurements, 0);
   const conflict = JSON.parse(JSON.stringify(exported));

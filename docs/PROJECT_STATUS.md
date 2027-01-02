@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 workout completion feedback is implemented. P5-02 custom numeric keypad is implemented for trial use, with the system keyboard available as a fallback. P5-03 reduced motion and P5-04 handedness are implemented. P5-05 appearance and themes is implemented. P5-06 Home visual refinement is implemented. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
+P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 workout completion feedback is implemented. P5-02 custom numeric keypad is implemented for trial use, with the system keyboard available as a fallback. P5-03 reduced motion and P5-04 handedness are implemented. P5-05 appearance and themes is implemented. P5-06 Home visual refinement and P5-07 local workout reminders are implemented. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -16,6 +16,8 @@ P4 — Body and Measurements is signed off for local Android use. P5 — Experie
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P5-07 TypeScript, 45 Node tests and 16 Python tests passed. An isolated Android release verified permission prompting, weekly alarm registration, restart persistence, day changes and cancellation. A temporary short-delay trigger verified background notification delivery. Weekly delivery timing on a physical device remains unverified. Android may delay inexact reminders.
 
 - P5-06 TypeScript, 43 Node tests and 15 Python tests passed. An isolated Android release verified the populated Home layout in Dark and Light modes. Empty-state layout remains unverified on Android.
 

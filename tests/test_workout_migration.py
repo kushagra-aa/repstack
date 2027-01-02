@@ -67,6 +67,16 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT weight_unit, handedness, theme FROM settings").fetchone(),
                          ("lb", "left", "dark"))
 
+    def test_reminder_migration_defaults_disabled_and_preserves_settings(self):
+        for file in sorted((ROOT / "drizzle").glob("*.sql")):
+            if "0002" <= file.name[:4] <= "0013":
+                self.db.executescript(file.read_text())
+        self.db.execute("INSERT INTO settings (id, weight_unit, weekly_target, prefill, haptics, updated_at) "
+                        "VALUES ('preferences', 'lb', 4, 1, 0, 123)")
+        self.db.executescript((ROOT / "drizzle/0014_pink_payback.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT weight_unit, reminders_enabled, reminder_days, reminder_minutes FROM settings").fetchone(),
+                         ("lb", 0, 42, 1080))
+
     def test_one_active_workout(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO workouts VALUES ('w2', 'Other', 'active', 2, NULL, 2, 2)")

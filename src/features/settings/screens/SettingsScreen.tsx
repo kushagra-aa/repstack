@@ -18,6 +18,7 @@ export function SettingsScreen() {
     </View>
     <ErrorMessage message={error} />
     <ScrollView contentContainerStyle={ui.content}>
+      <Action title="Workout reminders" secondary onPress={() => router.push("/reminders")} />
       <Action title="Appearance" secondary onPress={() => router.push("/appearance")} />
       <Action title="Accessibility" secondary onPress={() => router.push("/accessibility")} />
       <View style={ui.card}>

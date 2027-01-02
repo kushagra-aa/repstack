@@ -8,6 +8,7 @@ import { MotionPreferencesProvider, useReducedMotion } from "@/features/settings
 import { Text } from "@/components/ui/Text";
 import { AppDialogProvider } from "@/components/overlays/AppDialog";
 import { seedExercises } from "@/features/workouts/repositories/workout.repository";
+import { ReminderProvider } from "@/features/reminders/components/ReminderProvider";
 import { ThemePreferencesProvider, useThemeColors } from "@/theme/ThemeProvider";
 import useDrizzleMigrations from "@/hooks/useDrizzleMigrations";
 import "../global.css";
@@ -48,7 +49,7 @@ function InitializedApp() {
   if (seedError) return <Text>Catalogue initialization failed: {seedError}</Text>;
   if (!ready) return <Text>Loading exercises...</Text>;
 
-  return <ThemePreferencesProvider><MotionPreferencesProvider><AppNavigation /></MotionPreferencesProvider></ThemePreferencesProvider>;
+  return <ThemePreferencesProvider><MotionPreferencesProvider><ReminderProvider><AppNavigation /></ReminderProvider></MotionPreferencesProvider></ThemePreferencesProvider>;
 }
 
 function AppNavigation() {

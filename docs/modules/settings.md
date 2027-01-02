@@ -10,6 +10,7 @@ P1 settings are implemented and included in JSON exports.
 
 ## Preferences
 
+- Workout reminders default to off. Select one or more weekdays and a local time, defaulting to Monday, Wednesday and Friday at 18:00. Enabling requests notification permission. Android may delay delivery due to power management. Reminders are scheduled locally and work offline.
 - Appearance defaults to Dark. Light uses the cool concrete palette and System follows the device appearance. Changes apply immediately.
 - Handedness defaults to right. Accessibility previews let users apply left or right controls for active workouts and the optional keypad. Navigation remains unchanged.
 - Reduced Motion defaults to off. Enabling it suppresses navigation and modal transitions. Android system reduced motion is always respected.
@@ -20,3 +21,5 @@ P1 settings are implemented and included in JSON exports.
 - Haptic feedback on set completion defaults to on. Haptic availability depends on the device.
 
 Settings are stored locally. Merge retains local settings. Replacement restores settings when supplied.
+
+Reminder schedules are reconciled on startup, foreground return and preference changes. Disabling reminders cancels RepStack workout reminder schedules. If permission is denied, enable it in device settings before scheduling.
