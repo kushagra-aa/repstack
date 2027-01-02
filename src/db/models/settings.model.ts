@@ -8,6 +8,7 @@ export const settings = sqliteTable("settings", {
   haptics: integer("haptics", { mode: "boolean" }).notNull(),
   autoRest: integer("auto_rest", { mode: "boolean" }).notNull().default(true),
   restSeconds: integer("rest_seconds").notNull().default(90),
+  theme: text("theme", { enum: ["dark", "light", "system"] }).notNull().default("dark"),
   handedness: text("handedness", { enum: ["left", "right"] }).notNull().default("right"),
   reducedMotion: integer("reduced_motion", { mode: "boolean" }).notNull().default(false),
   numericInput: text("numeric_input", { enum: ["system", "custom"] }).notNull().default("system"),

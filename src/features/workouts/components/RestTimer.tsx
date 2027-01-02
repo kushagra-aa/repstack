@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+
 import { remainingRestMs, type getRestTimer } from "../repositories/rest-timer.repository";
 import { formatDuration } from "../services/workout.metrics";
-import { Action, ui } from "./WorkoutUI";
+import { Action } from "./WorkoutUI";
 
 export function RestTimer({ timer, duration, start, toggle, clear }: {
   timer: ReturnType<typeof getRestTimer>; duration: number;
   start: () => void; toggle: () => void; clear: () => void;
 }) {
+  const { ui } = useWorkoutUI();
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
     if (!timer?.endsAt) return;

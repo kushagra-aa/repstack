@@ -3,14 +3,16 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
 import { getProgress } from "@/features/progress/services/progress.repository";
-import { Action, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 import { listWorkoutHistory } from "@/features/workouts/repositories/history.repository";
 import { getActiveWorkout, startWorkout } from "@/features/workouts/repositories/workout.repository";
 
 export default function HomeScreen() {
+  const { ui } = useWorkoutUI();
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
   const [active, setActive] = useState<ReturnType<typeof getActiveWorkout>>(null);

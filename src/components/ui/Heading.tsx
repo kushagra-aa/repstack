@@ -1,7 +1,8 @@
 import { Text } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+
 export function Heading({ children }: { children: React.ReactNode }) {
-  return (
-    <Text className="text-text text-[20px] font-semibold">{children}</Text>
-  );
+  const { ui } = useWorkoutUI();
+  return <Text accessibilityRole="header" style={ui.title}>{children}</Text>;
 }

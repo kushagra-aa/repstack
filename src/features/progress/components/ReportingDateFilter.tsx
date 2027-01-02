@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { DateInput } from "@/components/forms/DateInput";
-import { Action, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action } from "@/features/workouts/components/WorkoutUI";
 
 import { localDayRange, type DatePreset, type ReportingFilter } from "../services/reporting.metrics";
 
@@ -14,6 +15,7 @@ const presets: { value: DatePreset; label: string }[] = [
 export function ReportingDateFilter({ value, onChange }: {
   value: ReportingFilter; onChange: (filter: ReportingFilter) => void;
 }) {
+  const { ui } = useWorkoutUI();
   const [editing, setEditing] = useState(false);
   const [first, setFirst] = useState(new Date());
   const [last, setLast] = useState(new Date());

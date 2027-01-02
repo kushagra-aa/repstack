@@ -1,18 +1,21 @@
-import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useCallback, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useAppDialog } from "@/components/overlays/AppDialog";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
-import { Action, ErrorMessage, ui } from "../components/WorkoutUI";
+
+import { Action, ErrorMessage } from "../components/WorkoutUI";
 import { WorkoutSummary } from "../components/WorkoutSummary";
 import { deleteWorkout, getWorkoutDetail } from "../repositories/history.repository";
 import { groupSupersets } from "../services/supersets";
 import { groupDropSets } from "../services/drop-sets";
 
 export function WorkoutDetailScreen() {
+  const { ui } = useWorkoutUI();
   const alert = useAppDialog();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();

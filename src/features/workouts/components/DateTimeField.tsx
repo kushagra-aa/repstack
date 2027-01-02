@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Text, View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { DateTimeModal } from "@/components/overlays/DateTimeModal";
-import { Action, ui } from "./WorkoutUI";
+
+import { Action } from "./WorkoutUI";
 
 export function DateTimeField({ label, value, onChange }: {
   label: string; value: number; onChange: (value: number) => void;
 }) {
+  const { ui } = useWorkoutUI();
   const [mode, setMode] = useState<"date" | "time" | null>(null);
   return <View style={ui.card}>
     <Text style={ui.text}>{label}</Text>

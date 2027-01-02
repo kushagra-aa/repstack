@@ -1,9 +1,10 @@
 import { Pencil } from "lucide-react-native";
 import { FlatList, Pressable, Text, View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { getMeasurementLabel, MEASUREMENT_UNIT_MAP } from "@/constants/measurements";
 import { type CustomMeasurementType, type Measurement, type MeasurementSession } from "@/db/models";
-import { colors, ui } from "@/features/workouts/components/WorkoutUI";
+
 
 import MeasurementItem from "./MeasurementItem";
 
@@ -14,6 +15,7 @@ export default function MeasurementList({ measurements, sessions, customTypes, h
   measurements: Measurement[]; sessions: MeasurementSession[]; customTypes: CustomMeasurementType[];
   handleEditClick: (id: number) => void; onEditSession: (id: string) => void;
 }) {
+  const { colors, ui } = useWorkoutUI();
   const sessionMap = new Map(sessions.map((session) => [session.id, session]));
   const customMap = new Map(customTypes.map((item) => [item.id, item]));
   const grouped = new Map<string, Extract<Row, { kind: "session" }>>();

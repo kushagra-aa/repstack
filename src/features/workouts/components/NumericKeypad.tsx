@@ -3,12 +3,17 @@ import { useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useThemedStyles } from "@/theme/ThemeProvider";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+
 import { applyNumericKey, stepNumericWeight, type NumericField } from "../services/numeric-keypad";
-import { Action, colors, ui } from "./WorkoutUI";
+import { Action, colors } from "./WorkoutUI";
 
 export function NumericKeypad({ field, initial, unit, handedness, onClose, onChange }: {
   field: NumericField; initial: string; unit: "kg" | "lb"; handedness?: "left" | "right"; onClose: () => void; onChange: (value: string) => void;
 }) {
+  const { colors, ui, color } = useWorkoutUI();
+  const styles = useThemedStyles(baseStyles);
   const [value, setValue] = useState(initial);
   const [replace, setReplace] = useState(true);
   function pressKey(key: string) {
@@ -44,7 +49,7 @@ export function NumericKeypad({ field, initial, unit, handedness, onClose, onCha
                 const disabled = key === "." && field === "reps";
                 return <Pressable key={key} accessibilityRole="button" accessibilityLabel={key === "backspace" ? "Backspace" : key}
                   accessibilityState={{ disabled }} disabled={disabled} onPress={() => pressKey(key)}
-                  android_ripple={{ color: "#39333F" }} style={[styles.key, disabled && { opacity: 0.3 }]}>
+                  android_ripple={{ color: color("#39333F") }} style={[styles.key, disabled && { opacity: 0.3 }]}>
                   {key === "backspace" ? <Delete color={colors.text} size={24} /> : <Text style={styles.keyText}>{key}</Text>}
                 </Pressable>;
               })}
@@ -56,7 +61,7 @@ export function NumericKeypad({ field, initial, unit, handedness, onClose, onCha
   </Modal>;
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   overlay: { flex: 1, justifyContent: "flex-end", backgroundColor: "#0009" },
   sheet: { backgroundColor: "#121214", borderTopLeftRadius: 20, borderTopRightRadius: 20, maxHeight: "90%" },
   content: { padding: 16, gap: 12 },

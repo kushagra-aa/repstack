@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { getMeasurementLabel, isMeasurementType, MEASUREMENT_GROUPS, MEASUREMENT_UNIT_MAP, measurementKey } from "@/constants/measurements";
 import { type CustomMeasurementType } from "@/db/models";
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 import { type getMeasurementSession, type MeasurementSessionInput } from "@/services/measurement-sessions.service";
 import { getPreviousMeasurements } from "@/services/measurements.service";
 
@@ -14,6 +15,7 @@ export function MeasurementSessionForm({ session, customTypes, onSave, onDelete 
   session: Session | null; customTypes: CustomMeasurementType[];
   onSave: (data: MeasurementSessionInput) => Promise<void>; onDelete?: () => Promise<void>;
 }) {
+  const { colors, ui } = useWorkoutUI();
   const [date, setDate] = useState(session?.measuredAt ?? new Date());
   const [notes, setNotes] = useState(session?.notes ?? "");
   const [values, setValues] = useState<Record<string, string>>(() =>

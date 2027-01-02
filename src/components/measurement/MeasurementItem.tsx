@@ -1,13 +1,15 @@
 import { Pencil } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { getMeasurementLabel, isMeasurementType, MEASUREMENT_UNIT_MAP } from "@/constants/measurements";
 import { type Measurement } from "@/db/models";
-import { colors, ui } from "@/features/workouts/components/WorkoutUI";
+
 
 export default function MeasurementItem({ measurement, handleEditClick }: {
   measurement: Measurement; handleEditClick: (id: number) => void;
 }) {
+  const { colors, ui } = useWorkoutUI();
   const { value, measuredAt, type, id } = measurement;
   if (!isMeasurementType(type)) return null;
   const label = getMeasurementLabel(type);

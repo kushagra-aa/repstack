@@ -2,12 +2,14 @@ import { useRouter } from "expo-router";
 import { ScrollView, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { useSystemReducedMotion } from "@/features/settings/components/MotionPreferencesProvider";
-import { Action, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 
 import { usePreferences } from "../hooks/usePreferences";
 
 export function AccessibilityScreen() {
+  const { ui } = useWorkoutUI();
   const router = useRouter();
   const systemReduced = useSystemReducedMotion();
   const { preferences, error, save } = usePreferences();

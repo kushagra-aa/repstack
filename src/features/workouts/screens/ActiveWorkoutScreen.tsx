@@ -1,17 +1,19 @@
 import { ChevronDown, ChevronRight, Plus } from "lucide-react-native";
-import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useAppDialog } from "@/components/overlays/AppDialog";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
+
 import { SetRow } from "../components/SetRow";
 import { SupersetAction } from "../components/SupersetAction";
 import { RestTimer } from "../components/RestTimer";
 import { clearRest, getRestTimer, startRest, toggleRest } from "../repositories/rest-timer.repository";
-import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
+import { Action, ErrorMessage } from "../components/WorkoutUI";
 import * as repository from "../repositories/workout.repository";
 import { saveSet } from "../services/workout.service";
 import { formatDuration, workoutTotals } from "../services/workout.metrics";
@@ -19,6 +21,7 @@ import { groupSupersets } from "../services/supersets";
 import { groupDropSets } from "../services/drop-sets";
 
 export function ActiveWorkoutScreen() {
+  const { colors, ui, color } = useWorkoutUI();
   const alert = useAppDialog();
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
@@ -39,7 +42,7 @@ export function ActiveWorkoutScreen() {
     }
     known.current = ids;
     // Track additions by ID so ordinary set edits preserve expansion.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [workout]);
   const [error, setError] = useState<string | null>(null);
 
@@ -226,7 +229,7 @@ export function ActiveWorkoutScreen() {
         </>}
       </View>))}
     </ScrollView>
-    <View style={{ padding: 16, borderTopWidth: 1, borderColor: "#303034" }}>
+    <View style={{ padding: 16, borderTopWidth: 1, borderColor: color("#303034") }}>
       <RestTimer timer={timer} duration={preferences.restSeconds}
         start={() => timerAction(() => startRest(workout.id, preferences.restSeconds))}
         toggle={() => timerAction(() => toggleRest(workout.id))}

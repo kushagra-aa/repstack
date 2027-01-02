@@ -3,12 +3,14 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 
 import { usePreferences } from "../hooks/usePreferences";
 import type { Preferences } from "../services/preferences";
 
 function LayoutPreview({ side }: { side: Preferences["handedness"] }) {
+  const { colors } = useWorkoutUI();
   const left = side === "left";
   return <View accessible={false} importantForAccessibility="no-hide-descendants"
     style={{ backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 8, gap: 12 }}>
@@ -28,6 +30,7 @@ function LayoutPreview({ side }: { side: Preferences["handedness"] }) {
 }
 
 export function HandednessScreen() {
+  const { colors, ui, color } = useWorkoutUI();
   const router = useRouter();
   const { preferences, error, save } = usePreferences();
   const [selected, setSelected] = useState<Preferences["handedness"] | null>(null);
@@ -43,7 +46,7 @@ export function HandednessScreen() {
         {(["left", "right"] as const).map((option) => <Pressable key={option} accessibilityRole="radio"
           accessibilityLabel={option === "left" ? "Left-Handed" : "Right-Handed"} accessibilityState={{ checked: side === option }}
           onPress={() => setSelected(option)} style={{ flex: 1, padding: 10, gap: 10, borderRadius: 16,
-            backgroundColor: "#111113", borderWidth: 2, borderColor: side === option ? colors.accent : colors.border }}>
+            backgroundColor: color("#111113"), borderWidth: 2, borderColor: side === option ? colors.accent : colors.border }}>
           <Text style={ui.text}>{side === option ? "● " : "○ "}{option === "left" ? "Left-Handed" : "Right-Handed"}</Text>
           <LayoutPreview side={option} />
           <Text style={ui.subtitle}>Checks and primary actions on the {option}.</Text>

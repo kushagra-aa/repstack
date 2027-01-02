@@ -1,11 +1,14 @@
 import { Text, View } from "react-native";
 import Svg, { Circle, Line, Polyline } from "react-native-svg";
 
-import { colors, ui } from "@/features/workouts/components/WorkoutUI";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+
+
 
 import { chartCoordinates, type ChartPoint } from "../services/chart.metrics";
 
 export function ProgressionChart({ points, unit, itemLabel = "sessions" }: { points: ChartPoint[]; unit: string; itemLabel?: string }) {
+  const { colors, ui } = useWorkoutUI();
   const width = 280;
   const height = 120;
   const inset = 8;

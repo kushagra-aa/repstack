@@ -6,6 +6,7 @@ import React, { forwardRef, useImperativeHandle, useMemo, useRef } from "react";
 import { Text } from "react-native";
 import { ReduceMotion } from "react-native-reanimated";
 
+import { useThemeColors } from "@/theme/ThemeProvider";
 import { useReducedMotion } from "@/features/settings/components/MotionPreferencesProvider";
 
 export type DrawerRef = {
@@ -20,6 +21,7 @@ type Props = {
 
 const Drawer = forwardRef<DrawerRef, Props>(({ title, children }, ref) => {
   const reducedMotion = useReducedMotion();
+  const { colors, color } = useThemeColors();
   const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["40%", "55%", "77%"], []);
@@ -49,7 +51,7 @@ const Drawer = forwardRef<DrawerRef, Props>(({ title, children }, ref) => {
         />
       )}
       backgroundStyle={{
-        backgroundColor: "#222224",
+        backgroundColor: color("#222224"),
       }}
       handleIndicatorStyle={{
         backgroundColor: "#888",
@@ -59,7 +61,7 @@ const Drawer = forwardRef<DrawerRef, Props>(({ title, children }, ref) => {
         {title && (
           <Text
             style={{
-              color: "white",
+              color: colors.text,
               fontSize: 18,
               fontWeight: "600",
               marginBottom: 16,

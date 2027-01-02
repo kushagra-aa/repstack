@@ -1,10 +1,11 @@
-import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useRef, useState } from "react";
 import { Check, CheckCircle2, Trash2 } from "lucide-react-native";
 import { Pressable, Text, TextInput, View } from "react-native";
 
+import { useAppDialog } from "@/components/overlays/AppDialog";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { canonicalWeight, displayWeight, type Preferences } from "@/features/settings/services/preferences";
-import { colors, ui } from "./WorkoutUI";
+
 import { NumericKeypad } from "./NumericKeypad";
 import { validNumericDraft, type NumericField } from "../services/numeric-keypad";
 
@@ -15,6 +16,7 @@ export function SetRow({ record, index, label, save, remove, unit = "kg", inputM
   record: SetRecord; index: number; save: (values: Values) => boolean; remove: () => void;
   unit?: Preferences["weightUnit"]; label?: string; inputMethod?: Preferences["numericInput"]; handedness?: Preferences["handedness"];
 }) {
+  const { colors, ui, color } = useWorkoutUI();
   const alert = useAppDialog();
   const [activeField, setActiveField] = useState<NumericField | null>(null);
   const [weight, setWeight] = useState(record.weightKg === null ? "" : Number(displayWeight(record.weightKg, unit).toFixed(3)).toString());
@@ -48,8 +50,8 @@ export function SetRow({ record, index, label, save, remove, unit = "kg", inputM
     save(next);
   }
 
-  return <View style={{ borderWidth: 1, borderColor: record.completed ? "#216347" : colors.border,
-    borderRadius: 12, padding: 12, gap: 10, backgroundColor: record.completed ? "#103126" : "#121212" }}>
+  return <View style={{ borderWidth: 1, borderColor: record.completed ? color("#216347") : colors.border,
+    borderRadius: 12, padding: 12, gap: 10, backgroundColor: record.completed ? color("#103126") : color("#121212") }}>
     <View style={ui.row}>
       <Text style={[ui.text, { fontWeight: "700", minWidth: 48 }]}>{label ?? `Set ${index + 1}`}</Text>
       <View style={{ flex: 1, gap: 4 }}>
@@ -77,8 +79,8 @@ export function SetRow({ record, index, label, save, remove, unit = "kg", inputM
     <View style={[ui.row, handedness === "right" && { flexDirection: "row-reverse" }]}>
       <Pressable accessibilityRole="checkbox" accessibilityLabel={`Complete set ${index + 1}`} accessibilityState={{ checked: record.completed }}
         onPress={toggle} style={[ui.row, handedness === "right" && { flexDirection: "row-reverse" }, { flex: 1, minHeight: 46, justifyContent: handedness ? "flex-start" : "center", paddingHorizontal: handedness ? 12 : 0, borderRadius: 10,
-          backgroundColor: record.completed ? "#145638" : "#29232F", borderWidth: 1,
-          borderColor: record.completed ? colors.green : "#59377A" }]}>
+          backgroundColor: record.completed ? color("#145638") : color("#29232F"), borderWidth: 1,
+          borderColor: record.completed ? colors.green : color("#59377A") }]}>
         {record.completed ? <CheckCircle2 size={20} color={colors.green} /> : <Check size={20} color={colors.accent} />}
         <Text style={[ui.text, { fontWeight: "700", color: record.completed ? colors.green : colors.text }]}>
           {record.completed ? "Completed" : "Complete set"}

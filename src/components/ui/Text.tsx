@@ -1,14 +1,8 @@
 import { Text as RNText } from "react-native";
 
-import cn from "@/utils/cn";
+import { useThemeColors } from "@/theme/ThemeProvider";
 
-export function Text({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const classes = cn("text-text text-[16px]", className);
-  return <RNText className={classes}>{children}</RNText>;
+export function Text({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const { colors } = useThemeColors();
+  return <RNText className={className} style={{ color: colors.text, fontSize: 16 }}>{children}</RNText>;
 }

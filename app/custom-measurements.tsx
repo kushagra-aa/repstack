@@ -3,12 +3,14 @@ import { ScrollView, Text, TextInput, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { CUSTOM_MEASUREMENT_UNITS, type CustomMeasurementUnit } from "@/constants/custom-measurements";
 import { type CustomMeasurementType } from "@/db/models";
-import { Action, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 import { archiveCustomMeasurementType, getCustomMeasurementTypes, saveCustomMeasurementType } from "@/services/custom-measurement-types.service";
 
 export default function CustomMeasurementsScreen() {
+  const { ui, color } = useWorkoutUI();
   const router = useRouter();
   const [types, setTypes] = useState<CustomMeasurementType[]>([]);
   const [editing, setEditing] = useState(false);
@@ -46,7 +48,7 @@ export default function CustomMeasurementsScreen() {
       {editing ? <>
         <Text style={ui.text}>Name</Text>
         <TextInput accessibilityLabel="Custom type name" value={name} onChangeText={setName} maxLength={40}
-          style={ui.input} placeholder="Measurement name" placeholderTextColor="#A9A2AE" />
+          style={ui.input} placeholder="Measurement name" placeholderTextColor={color("#A9A2AE")} />
         <Text style={ui.text}>Unit</Text>
         <View style={[ui.row, { flexWrap: "wrap" }]}>
           {CUSTOM_MEASUREMENT_UNITS.map((option) => <Action key={option} title={option} secondary={unit !== option}

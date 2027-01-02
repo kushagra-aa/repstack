@@ -1,15 +1,18 @@
-import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Action, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { useAppDialog } from "@/components/overlays/AppDialog";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
+
 import { type PortableData } from "../services/portable.schema";
 import { pickImport, shareExport } from "../services/vault.files";
 import { importPortableData } from "../services/vault.repository";
 
 export function VaultScreen() {
+  const { ui } = useWorkoutUI();
   const alert = useAppDialog();
   const router = useRouter();
   const [preview, setPreview] = useState<PortableData | null>(null);

@@ -57,6 +57,16 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT weight_unit, reduced_motion, handedness FROM settings").fetchone(),
                          ("lb", 1, "right"))
 
+    def test_theme_migration_preserves_settings(self):
+        for file in sorted((ROOT / "drizzle").glob("*.sql")):
+            if "0002" <= file.name[:4] <= "0012":
+                self.db.executescript(file.read_text())
+        self.db.execute("INSERT INTO settings (id, weight_unit, weekly_target, prefill, haptics, updated_at, handedness) "
+                        "VALUES ('preferences', 'lb', 4, 1, 0, 123, 'left')")
+        self.db.executescript((ROOT / "drizzle/0013_numerous_network.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT weight_unit, handedness, theme FROM settings").fetchone(),
+                         ("lb", "left", "dark"))
+
     def test_one_active_workout(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO workouts VALUES ('w2', 'Other', 'active', 2, NULL, 2, 2)")

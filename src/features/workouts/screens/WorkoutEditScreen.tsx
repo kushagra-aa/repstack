@@ -3,6 +3,7 @@ import { FlatList, Modal, Pressable, ScrollView, Text, TextInput, View } from "r
 import { useLocalSearchParams, useRouter, usePreventRemove } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
@@ -10,13 +11,14 @@ import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { DateTimeField } from "../components/DateTimeField";
 import { SetRow } from "../components/SetRow";
 import { SupersetAction } from "../components/SupersetAction";
-import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
+import { Action, ErrorMessage } from "../components/WorkoutUI";
 import { getWorkoutDetail, type HistoryDraft } from "../repositories/history.repository";
 import { getCatalogue } from "../repositories/workout.repository";
 import { saveHistory } from "../services/workout.service";
 import { groupDropSets, moveDrop, moveItem, moveSetGroup } from "../services/drop-sets";
 
 export function WorkoutEditScreen() {
+  const { colors, ui } = useWorkoutUI();
   const modalAnimation = useModalAnimation("slide");
   const alert = useAppDialog();
   const { id } = useLocalSearchParams<{ id: string }>();

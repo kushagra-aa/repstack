@@ -2,11 +2,13 @@ import { Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 
 import { usePreferences } from "../hooks/usePreferences";
 
 export function SettingsScreen() {
+  const { colors, ui } = useWorkoutUI();
   const router = useRouter();
   const { preferences, error, save } = usePreferences();
   return <SafeAreaView style={ui.screen}>
@@ -16,6 +18,7 @@ export function SettingsScreen() {
     </View>
     <ErrorMessage message={error} />
     <ScrollView contentContainerStyle={ui.content}>
+      <Action title="Appearance" secondary onPress={() => router.push("/appearance")} />
       <Action title="Accessibility" secondary onPress={() => router.push("/accessibility")} />
       <View style={ui.card}>
         <Text style={ui.text}>Workout weight unit</Text>
@@ -43,7 +46,7 @@ export function SettingsScreen() {
             onPress={() => save({ ...preferences, weeklyTarget: target })}
             style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", borderRadius: 10,
               backgroundColor: target === preferences.weeklyTarget ? "#7E22CE" : colors.background }}>
-            <Text style={ui.text}>{target}</Text>
+            <Text style={[ui.text, target === preferences.weeklyTarget && { color: "#FFFFFF" }]}>{target}</Text>
           </Pressable>)}
         </View>
       </View>

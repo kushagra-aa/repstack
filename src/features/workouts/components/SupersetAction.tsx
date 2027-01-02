@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 
-import { Action, ui } from "./WorkoutUI";
+import { Action } from "./WorkoutUI";
 
 type Entry = { id: string; exerciseId: string; supersetId?: string | null };
 
@@ -12,6 +13,7 @@ export function SupersetAction<T extends Entry>({ entry, entries, label, link, u
   entry: T; entries: T[]; label: (entry: T) => string;
   link: (otherId: string) => void; unlink: () => void;
 }) {
+  const { ui } = useWorkoutUI();
   const modalAnimation = useModalAnimation("slide");
   const [open, setOpen] = useState(false);
   const choices = entries.filter((other) => other.id !== entry.id &&

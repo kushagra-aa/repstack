@@ -2,7 +2,12 @@ import { useState } from "react";
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Svg, { Circle, Line } from "react-native-svg";
 
+import { useThemedStyles } from "@/theme/ThemeProvider";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+
 export function ClockPicker({ value, onChange }: { value: Date; onChange: (date: Date) => void }) {
+  const { color } = useWorkoutUI();
+  const s = useThemedStyles(baseS);
   const [part, setPart] = useState<"hour" | "minute">("hour");
   const { width } = useWindowDimensions();
   const size = Math.min(260, Math.max(160, width - 96));
@@ -45,7 +50,7 @@ export function ClockPicker({ value, onChange }: { value: Date; onChange: (date:
       </View>
     </View>
     <Text style={s.caption}>{part === "hour" ? "Select hour" : "Select minute"}</Text>
-    <View style={{ width: size, height: size, borderRadius: center, backgroundColor: "#242126" }}
+    <View style={{ width: size, height: size, borderRadius: center, backgroundColor: color("#242126") }}
       accessible accessibilityLabel={part === "hour" ? "Hour dial" : "Minute dial"} accessibilityRole="adjustable"
       accessibilityValue={{ text: part === "hour" ? String(hour % 12 || 12) : String(minute) }}
       accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
@@ -55,22 +60,22 @@ export function ClockPicker({ value, onChange }: { value: Date; onChange: (date:
       onResponderRelease={(e) => selectAt(e.nativeEvent.locationX, e.nativeEvent.locationY, true)}>
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Svg width={size} height={size}>
-          <Line x1={center} y1={center} x2={x} y2={y} stroke="#A855F7" strokeWidth={2} />
-          <Circle cx={center} cy={center} r={4} fill="#A855F7" />
+          <Line x1={center} y1={center} x2={x} y2={y} stroke={color("#A855F7")} strokeWidth={2} />
+          <Circle cx={center} cy={center} r={4} fill={color("#A855F7")} />
           <Circle cx={x} cy={y} r={18} fill="#7E22CE" />
         </Svg>
         {Array.from({ length: 12 }, (_, i) => {
           const a = i * Math.PI / 6 - Math.PI / 2;
           return <View key={i} style={{ position: "absolute", left: center + radius * Math.cos(a) - 18,
             top: center + radius * Math.sin(a) - 18, width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-            <Text style={s.label}>{part === "hour" ? i || 12 : String(i * 5).padStart(2, "0")}</Text>
+            <Text style={[s.label, i === Math.round(selected) % 12 && { color: "#FFFFFF" }]}>{part === "hour" ? i || 12 : String(i * 5).padStart(2, "0")}</Text>
           </View>;
         })}
       </View>
     </View>
   </View>;
 }
-const s = StyleSheet.create({
+const baseS = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "center", gap: 4 },
   digit: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 10 },
   active: { backgroundColor: "#572785" },

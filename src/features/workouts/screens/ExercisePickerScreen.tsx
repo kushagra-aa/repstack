@@ -3,11 +3,14 @@ import { FlatList, Pressable, ScrollView, Text, TextInput, View } from "react-na
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import * as repository from "../repositories/workout.repository";
-import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { setExercisePreference } from "@/features/exercises/exercise.repository";
 
+import { Action, ErrorMessage } from "../components/WorkoutUI";
+import * as repository from "../repositories/workout.repository";
+
 export function ExercisePickerScreen({ browse = false }: { browse?: boolean }) {
+  const { colors, ui, color } = useWorkoutUI();
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [muscle, setMuscle] = useState("All");
@@ -48,7 +51,7 @@ export function ExercisePickerScreen({ browse = false }: { browse?: boolean }) {
         {options.map((option) => <Pressable key={option} accessibilityRole="button" accessibilityState={{ selected: option === selected }}
           onPress={() => select(option)} style={{ borderRadius: 10, paddingHorizontal: 12, minHeight: 44, justifyContent: "center",
             borderWidth: 1, borderColor: option === selected ? colors.accent : colors.border,
-            backgroundColor: option === selected ? "#351650" : colors.surface }}>
+            backgroundColor: option === selected ? color("#351650") : colors.surface }}>
           <Text style={ui.text}>{option}</Text>
         </Pressable>)}
       </ScrollView>

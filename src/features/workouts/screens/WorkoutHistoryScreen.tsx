@@ -3,13 +3,16 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
-import { Action, ErrorMessage, ui } from "../components/WorkoutUI";
+
+import { Action, ErrorMessage } from "../components/WorkoutUI";
 import { listWorkoutHistory } from "../repositories/history.repository";
 import { formatDuration, workoutTotals } from "../services/workout.metrics";
 
 export function WorkoutHistoryScreen({ tab = false }: { tab?: boolean }) {
+  const { ui } = useWorkoutUI();
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
   const [rows, setRows] = useState<ReturnType<typeof listWorkoutHistory>>([]);

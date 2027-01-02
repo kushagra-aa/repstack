@@ -3,15 +3,17 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
-import { Action, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 
 import { ReportingDateFilter } from "../components/ReportingDateFilter";
 import { inRange, recordHistory, resolveFilter, type ReportingFilter } from "../services/reporting.metrics";
 import { getReportingSets } from "../services/reporting.repository";
 
 export function RecordHistoryScreen() {
+  const { ui } = useWorkoutUI();
   const router = useRouter();
   const { exerciseId } = useLocalSearchParams<{ exerciseId?: string }>();
   const { preferences, error: settingsError } = usePreferences();

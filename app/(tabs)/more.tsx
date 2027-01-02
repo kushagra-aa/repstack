@@ -2,9 +2,11 @@ import { useRouter } from "expo-router";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Action, ui } from "@/features/workouts/components/WorkoutUI";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+import { Action } from "@/features/workouts/components/WorkoutUI";
 
 export default function MoreScreen() {
+  const { ui } = useWorkoutUI();
   const router = useRouter();
   return <SafeAreaView style={ui.screen}>
     <View style={ui.content}>

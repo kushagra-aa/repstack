@@ -77,13 +77,14 @@ const versionFiveFormat = sessionFormat.extend({
     customTypeId: id.nullable(), value: z.number().finite().positive(),
     measuredAt: measurementInstant, createdAt: measurementInstant, sessionId: id.nullable() })),
 });
-const currentFormat = versionFiveFormat.extend({ version: z.literal(8) });
+const currentFormat = versionFiveFormat.extend({ version: z.literal(9) });
 const portableSchema = z.union([
-  previousFormats.transform((data) => ({ ...data, version: 8 as const, customTypes: [],
+  previousFormats.transform((data) => ({ ...data, version: 9 as const, customTypes: [],
     measurements: data.measurements.map((item) => ({ ...item, customTypeId: null as string | null })) })),
-  versionFiveFormat.transform((data) => ({ ...data, version: 8 as const })),
-  versionFiveFormat.extend({ version: z.literal(6) }).transform((data) => ({ ...data, version: 8 as const })),
-  versionFiveFormat.extend({ version: z.literal(7) }).transform((data) => ({ ...data, version: 8 as const })),
+  versionFiveFormat.transform((data) => ({ ...data, version: 9 as const })),
+  versionFiveFormat.extend({ version: z.literal(6) }).transform((data) => ({ ...data, version: 9 as const })),
+  versionFiveFormat.extend({ version: z.literal(7) }).transform((data) => ({ ...data, version: 9 as const })),
+  versionFiveFormat.extend({ version: z.literal(8) }).transform((data) => ({ ...data, version: 9 as const })),
   currentFormat,
 ]).superRefine((data, ctx) => {
   const unique = (ids: string[], path: string) => {

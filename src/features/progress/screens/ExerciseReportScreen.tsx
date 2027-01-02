@@ -3,10 +3,11 @@ import { FlatList, Modal, Pressable, ScrollView, Text, TextInput, View } from "r
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { displayWeight, formatWeight } from "@/features/settings/services/preferences";
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 
 import { ReportingDateFilter } from "../components/ReportingDateFilter";
 import { ProgressionChart } from "../components/ProgressionChart";
@@ -14,6 +15,7 @@ import { exerciseReports, inRange, resolveFilter, type ReportingFilter } from ".
 import { getReportingSets } from "../services/reporting.repository";
 
 export function ExerciseReportScreen() {
+  const { colors, ui } = useWorkoutUI();
   const modalAnimation = useModalAnimation("slide");
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();

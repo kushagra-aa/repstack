@@ -1,5 +1,8 @@
 import { View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+
 export function Screen({ children }: { children: React.ReactNode }) {
-  return <View className="flex-1 bg-bg px-4 pt-4">{children}</View>;
+  const { ui } = useWorkoutUI();
+  return <View style={[ui.screen, { paddingHorizontal: 16, paddingTop: 16 }]}>{children}</View>;
 }

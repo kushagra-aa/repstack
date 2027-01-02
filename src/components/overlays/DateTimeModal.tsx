@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { useThemedStyles } from "@/theme/ThemeProvider";
 import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 
 import { ClockPicker } from "./ClockPicker";
@@ -8,6 +9,7 @@ import { ClockPicker } from "./ClockPicker";
 export function DateTimeModal({ value, mode, onCancel, onConfirm }: {
   value: Date; mode: "date" | "time"; onCancel: () => void; onConfirm: (date: Date) => void;
 }) {
+  const s = useThemedStyles(baseS);
   const modalAnimation = useModalAnimation("fade");
   const [draft, setDraft] = useState(new Date(value));
   const [month, setMonth] = useState(new Date(value.getFullYear(), value.getMonth(), 1));
@@ -28,16 +30,16 @@ export function DateTimeModal({ value, mode, onCancel, onConfirm }: {
             const selected = draft.getFullYear() === month.getFullYear() && draft.getMonth() === month.getMonth() && draft.getDate() === i + 1;
             return <Pressable key={i} accessibilityRole="button" accessibilityState={{ selected }} style={[s.day, selected && s.selected]}
               onPress={() => { const next = new Date(draft); next.setFullYear(month.getFullYear(), month.getMonth(), i + 1); setDraft(next); }}>
-              <Text style={s.text}>{i + 1}</Text></Pressable>;
+              <Text style={[s.text, selected && { color: "#FFFFFF" }]}>{i + 1}</Text></Pressable>;
           })}
         </View>
       </> : <ClockPicker value={draft} onChange={setDraft} />}
       <View style={[s.row, { justifyContent: "flex-end" }]}>{button("Cancel", onCancel)}
-        <Pressable accessibilityRole="button" style={[s.button, s.selected]} onPress={() => onConfirm(draft)}><Text style={s.text}>Done</Text></Pressable></View>
+        <Pressable accessibilityRole="button" style={[s.button, s.selected]} onPress={() => onConfirm(draft)}><Text style={[s.text, { color: "#FFFFFF" }]}>Done</Text></Pressable></View>
     </View></View>
   </Modal>;
 }
-const s = StyleSheet.create({
+const baseS = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: "center", padding: 20, backgroundColor: "#0009" },
   card: { backgroundColor: "#161616", borderColor: "#303034", borderWidth: 1, borderRadius: 20, padding: 18, gap: 14 },
   title: { color: "#F8F8F8", fontSize: 22, fontWeight: "700" }, text: { color: "#F8F8F8", fontSize: 15 },

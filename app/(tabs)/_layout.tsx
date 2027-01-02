@@ -1,13 +1,15 @@
-import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useRouter } from "expo-router";
 import { Tabs, type BottomTabBarProps } from "expo-router/js-tabs";
 import { Pressable, Text, View } from "react-native";
 import { House, Dumbbell, Plus, Ruler, Menu } from "lucide-react-native";
 
+import { useAppDialog } from "@/components/overlays/AppDialog";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { startWorkout } from "@/features/workouts/repositories/workout.repository";
-import { colors } from "@/features/workouts/components/WorkoutUI";
+
 
 function Dock({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
+  const { colors } = useWorkoutUI();
   const alert = useAppDialog();
   const router = useRouter();
   const items = [

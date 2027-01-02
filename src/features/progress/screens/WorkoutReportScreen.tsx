@@ -3,9 +3,10 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 import { formatDuration } from "@/features/workouts/services/workout.metrics";
 
 import { ReportingDateFilter } from "../components/ReportingDateFilter";
@@ -14,6 +15,7 @@ import { inRange, resolveFilter, workoutReports, type ReportingFilter } from "..
 import { getReportingSets } from "../services/reporting.repository";
 
 export function WorkoutReportScreen() {
+  const { colors, ui, color } = useWorkoutUI();
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
   const [reports, setReports] = useState<ReturnType<typeof workoutReports>>([]);
@@ -65,7 +67,7 @@ export function WorkoutReportScreen() {
             return <Pressable key={key} accessibilityRole="button" accessibilityLabel={`${new Date(time).toLocaleDateString()}, ${counts.get(key) ?? 0} workouts`}
               accessibilityState={{ selected: key === selectedDay }} onPress={() => setSelectedDay(key)}
               style={{ width: "14.2857%", minHeight: 48, alignItems: "center", justifyContent: "center",
-                borderRadius: 8, backgroundColor: key === selectedDay ? "#351650" : "transparent" }}>
+                borderRadius: 8, backgroundColor: key === selectedDay ? color("#351650") : "transparent" }}>
               <Text style={ui.text}>{new Date(time).getDate()}</Text>
               {!!counts.get(key) && <Text style={{ color: colors.accent }}>●</Text>}
             </Pressable>;

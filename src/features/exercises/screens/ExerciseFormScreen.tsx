@@ -3,10 +3,13 @@ import { ScrollView, Text, TextInput, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
+
 import { getExercise, saveExercise } from "../exercise.repository";
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
 
 export function ExerciseFormScreen() {
+  const { colors, ui } = useWorkoutUI();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [initial] = useState(() => {

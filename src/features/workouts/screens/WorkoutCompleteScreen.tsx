@@ -4,14 +4,18 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useThemedStyles } from "@/theme/ThemeProvider";
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { formatWeight } from "@/features/settings/services/preferences";
 
-import { Action, colors, ErrorMessage, ui } from "../components/WorkoutUI";
+import { Action, colors, ErrorMessage } from "../components/WorkoutUI";
 import { getWorkoutDetail } from "../repositories/history.repository";
 import { formatDuration, workoutTotals } from "../services/workout.metrics";
 
 export function WorkoutCompleteScreen() {
+  const { colors, ui } = useWorkoutUI();
+  const styles = useThemedStyles(baseStyles);
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { preferences } = usePreferences();
@@ -53,7 +57,7 @@ export function WorkoutCompleteScreen() {
   </SafeAreaView>;
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   content: { flexGrow: 1, justifyContent: "center", padding: 20, gap: 24 },
   hero: { alignItems: "center", gap: 8 },
   ring: { width: 96, height: 96, borderRadius: 48, borderWidth: 1, borderColor: "#10B98166", alignItems: "center", justifyContent: "center", marginBottom: 8 },

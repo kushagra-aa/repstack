@@ -3,8 +3,9 @@ import { ScrollView, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 
 import { ReportingDateFilter } from "../components/ReportingDateFilter";
 import { consistency } from "../services/progress.metrics";
@@ -12,6 +13,7 @@ import { consistencyPeriods, resolveFilter, type Period, type ReportingFilter } 
 import { getReportingSets } from "../services/reporting.repository";
 
 export function ConsistencyReportScreen() {
+  const { colors, ui } = useWorkoutUI();
   const router = useRouter();
   const { preferences, error: settingsError } = usePreferences();
   const [rows, setRows] = useState<ReturnType<typeof getReportingSets>>([]);

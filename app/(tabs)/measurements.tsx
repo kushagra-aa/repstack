@@ -4,17 +4,19 @@ import { ActivityIndicator, Modal, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 import { MeasurementFilterPicker } from "@/components/measurement/MeasurementFilterPicker";
 import { MeasurementForm } from "@/components/measurement/MeasurementForm";
 import { MeasurementSessionForm } from "@/components/measurement/MeasurementSessionForm";
 import MeasurementList from "@/components/measurement/MeasurementList";
 import { type Measurement, type NewMeasurement } from "@/db/models";
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 import { useMeasurements } from "@/hooks/useMeasurements";
 import { type getMeasurementSession, type MeasurementSessionInput } from "@/services/measurement-sessions.service";
 
 export default function MeasurementsScreen() {
+  const { colors, ui } = useWorkoutUI();
   const modalAnimation = useModalAnimation("slide");
   const router = useRouter();
   const [selected, setSelected] = useState<Measurement | null>(null);

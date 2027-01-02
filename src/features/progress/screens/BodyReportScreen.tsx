@@ -3,10 +3,11 @@ import { FlatList, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { MeasurementFilterPicker } from "@/components/measurement/MeasurementFilterPicker";
 import { getMeasurementLabel, isMeasurementType, MEASUREMENT_UNIT_MAP, type MeasurementFilter } from "@/constants/measurements";
 import { type CustomMeasurementType, type Measurement } from "@/db/models";
-import { Action, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 import { getCustomMeasurementTypes } from "@/services/custom-measurement-types.service";
 import { getMeasurements } from "@/services/measurements.service";
 
@@ -16,6 +17,7 @@ import { bodyMeasurementReport, formatBodyChange, formatBodyValue } from "../ser
 import { resolveFilter, type ReportingFilter } from "../services/reporting.metrics";
 
 export function BodyReportScreen() {
+  const { ui } = useWorkoutUI();
   const router = useRouter();
   const [rows, setRows] = useState<Measurement[]>([]);
   const [customTypes, setCustomTypes] = useState<CustomMeasurementType[]>([]);

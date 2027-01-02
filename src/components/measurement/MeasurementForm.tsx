@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
+import { useWorkoutUI } from "@/features/workouts/components/WorkoutUI";
 import { getMeasurementLabel, isMeasurementType, MEASUREMENT_UNIT_MAP, type MeasurementType } from "@/constants/measurements";
 import { type Measurement } from "@/db/models";
-import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+import { Action, ErrorMessage } from "@/features/workouts/components/WorkoutUI";
 import { measurementSchema, type MeasurementFormValues } from "@/schemas/measurement.schema";
 
 import { DateInput } from "../forms/DateInput";
@@ -14,6 +15,7 @@ export function MeasurementForm({ onSubmit, onDelete, selected }: {
   onDelete?: () => Promise<void>;
   selected?: Measurement | null;
 }) {
+  const { colors, ui } = useWorkoutUI();
   const [type, setType] = useState<MeasurementType>(selected && isMeasurementType(selected.type) ? selected.type : "weight");
   const [value, setValue] = useState(selected?.value.toString() ?? "");
   const [date, setDate] = useState(selected?.measuredAt ?? new Date());

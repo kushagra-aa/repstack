@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 
-export const colors = {
-  background: "#0A0A0A", surface: "#161616", border: "#303034", text: "#F8F8F8",
-  muted: "#A9A2AE", accent: "#A855F7", green: "#10B981", danger: "#FF6B6B",
-};
+import { darkColors } from "@/theme/palette";
+import { useThemeColors, useThemedStyles } from "@/theme/ThemeProvider";
+
+export const colors = darkColors;
 
 export const ui = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
@@ -19,16 +19,25 @@ export const ui = StyleSheet.create({
   error: { color: colors.danger, padding: 12 },
 });
 
+export function useWorkoutUI() {
+  const theme = useThemeColors();
+  const themedUi = useThemedStyles(ui);
+  return { ...theme, ui: themedUi };
+}
+
 export function Action({ title, onPress, secondary = false, style, disabled = false, icon }: {
   title: string; onPress: () => void; icon?: ReactNode; secondary?: boolean; style?: ViewStyle; disabled?: boolean;
 }) {
+  const { colors } = useThemeColors();
+  const themedStyles = useThemedStyles(styles);
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
-    style={[styles.action, secondary && styles.secondary, disabled && { opacity: 0.5 }, style]}>
-    {icon}<Text style={[styles.label, secondary && { color: colors.text }]}>{title}</Text>
+    style={[themedStyles.action, secondary && themedStyles.secondary, disabled && { opacity: 0.5 }, style]}>
+    {icon && !secondary && isValidElement<{ color?: string }>(icon) ? cloneElement(icon as ReactElement<{ color?: string }>, { color: "#FFFFFF" }) : icon}<Text style={[themedStyles.label, { color: secondary ? colors.text : "#FFFFFF" }]}>{title}</Text>
   </Pressable>;
 }
 
 export function ErrorMessage({ message }: { message: string | null }) {
+  const { ui } = useWorkoutUI();
   return message ? <View accessibilityRole="alert"><Text style={ui.error}>{message}</Text></View> : null;
 }
 
