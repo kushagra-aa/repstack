@@ -21,9 +21,9 @@ export function VaultScreen() {
   const { ui, colors } = useWorkoutUI();
   const alert = useAppDialog();
   const router = useRouter();
-  const { action } = useLocalSearchParams<{ action?: string }>();
+  const { action, encrypted: encryptedParam } = useLocalSearchParams<{ action?: string; encrypted?: string }>();
   const [step, setStep] = useState<Step>(action === "create" ? "create" : "home");
-  const [encrypted, setEncrypted] = useState(false);
+  const [encrypted, setEncrypted] = useState(action === "create" && encryptedParam === "1");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [visible, setVisible] = useState(false);

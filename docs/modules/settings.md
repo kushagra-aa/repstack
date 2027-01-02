@@ -1,5 +1,11 @@
 # Settings Module
 
+## Privacy & Security
+
+Settings opens a read-only privacy screen describing local storage, account-free use and offline features. Android system backup is enabled and may include app data according to device backup settings. User-initiated exports can leave the device through sharing or saving.
+
+The Encrypted Backups shortcut opens Vault backup creation with password protection enabled. Passwords are required to create and restore encrypted backups and cannot be recovered. App Lock remains deferred.
+
 ## Purpose
 
 Store local preferences for workout logging and progress.

@@ -21,6 +21,7 @@ export function SettingsScreen() {
       <Action title="Workout reminders" secondary onPress={() => router.push("/reminders")} />
       <Action title="Appearance" secondary onPress={() => router.push("/appearance")} />
       <Action title="Accessibility" secondary onPress={() => router.push("/accessibility")} />
+      <Action title="Privacy & Security" secondary onPress={() => router.push("/privacy-security")} />
       <View style={ui.card}>
         <Text style={ui.text}>Workout weight unit</Text>
         <View style={ui.row}>

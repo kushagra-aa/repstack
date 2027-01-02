@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 through P5-11 are implemented, including local data management. The custom numeric keypad remains a trial with system input available. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
+P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 through P5-12 are implemented, including local data management and Privacy & Security. The custom numeric keypad remains a trial with system input available. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -16,6 +16,8 @@ P4 — Body and Measurements is signed off for local Android use. P5 — Experie
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P5-12 TypeScript, 61 Node tests and 16 Python tests passed. Lint retains 8 existing warnings. An isolated Android release verified Settings navigation, the privacy screen and the encrypted-backup shortcut with password protection enabled.
 
 - P5-11 TypeScript, 61 Node tests and 16 Python tests passed. Lint retains 8 existing warnings. An isolated Android release verified the management screen, confirmation dialogs, typed reset enabling and backup navigation. Destructive operations and rollback were verified using in-memory SQLite. Destructive actions were not executed on the emulator.
 
