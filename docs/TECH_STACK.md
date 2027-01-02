@@ -11,6 +11,8 @@
 | TypeScript | ~6.0.3 | Static typing |
 | Expo SQLite | 58.0.20 | Local SQLite database |
 | Expo document picker, file system, sharing, haptics, splash screen | SDK 58 compatible versions | Vault file handling and set feedback |
+| Expo Crypto | SDK 58 compatible | Native AES-GCM and secure random bytes |
+| Local Expo module | Android | Platform PBKDF2 password derivation for encrypted backups |
 | Drizzle ORM | 0.45.1 | Typed database access and migrations |
 | Zod | 4.3.5 | Boundary/form validation |
 | NativeWind | 4.2.1 | Tailwind-style React Native styling |

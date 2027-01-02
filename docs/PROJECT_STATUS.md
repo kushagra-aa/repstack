@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 workout completion feedback is implemented. P5-02 custom numeric keypad is implemented for trial use, with the system keyboard available as a fallback. P5-03 reduced motion and P5-04 handedness are implemented. P5-05 appearance and themes is implemented. P5-06 Home visual refinement, P5-07 local workout reminders and P5-08 licensed exercise information are implemented. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
+P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 through P5-11 are implemented, including local data management. The custom numeric keypad remains a trial with system input available. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -16,6 +16,12 @@ P4 — Body and Measurements is signed off for local Android use. P5 — Experie
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P5-11 TypeScript, 61 Node tests and 16 Python tests passed. Lint retains 8 existing warnings. An isolated Android release verified the management screen, confirmation dialogs, typed reset enabling and backup navigation. Destructive operations and rollback were verified using in-memory SQLite. Destructive actions were not executed on the emulator.
+
+- P5-10 TypeScript, 55 Node tests and 16 Python tests passed. An isolated Android release verified custom date selection, empty dataset handling, CSV generation, sharing and folder saving. The saved workout CSV was parsed independently. Lint retains 8 existing warnings.
+
+- P5-09 TypeScript, 51 Node tests and 16 Python tests passed. Lint retains 8 existing warnings. An isolated Android release verified standard and encrypted file saving, native sharing, password rejection, encrypted restore preview and duplicate-safe merge. An independent implementation decrypted the Android-generated backup and Android opened an independently generated backup. iOS encrypted derivation remains deferred.
 
 - P5-08 TypeScript, 48 Node tests and 16 Python tests passed. An isolated Android release verified opening a matched overview, its credits and cues, and the unmatched exercise fallback. The bundle schema is tested directly. Lint retains 8 existing warnings.
 
