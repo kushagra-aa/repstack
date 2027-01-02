@@ -1,0 +1,622 @@
+{
+  "2b670bf2-cb8a-5525-8da0-28bac3010eb9": {
+    "sourceName": "Bench Press",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/73/",
+    "authors": [
+      "sistab2"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "sistab2",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "notes": [
+      "Plant your feet and set your shoulders against the bench.",
+      "Lower the bar under control toward your chest, then press it up."
+    ]
+  },
+  "345b32a4-3b3a-50eb-ab6a-5e1a17c9b92d": {
+    "sourceName": "Incline Bench Press - Dumbbell",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/537/",
+    "authors": [
+      "wger.de",
+      "tuckerm"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "notes": [
+      "Set the bench to a modest incline and plant your feet.",
+      "Lower the dumbbells toward your upper chest, then press upward."
+    ]
+  },
+  "71d275f6-7db7-586c-9190-4e00dfb4a939": {
+    "sourceName": "Benchpress Dumbbells",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/75/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Triceps"
+    ],
+    "notes": [
+      "Set your shoulders against the flat bench and align wrists over elbows.",
+      "Lower the dumbbells to either side of your chest and press them upward."
+    ]
+  },
+  "96d881fb-2859-5337-8145-2d9935c451a1": {
+    "sourceName": "Leverage Machine Chest Press",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/379/",
+    "authors": [
+      "tuckerm"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "tuckerm",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Adjust the seat so the handles align with your chest.",
+      "Press the handles forward and return them under control."
+    ]
+  },
+  "a0de9aec-75e5-5b08-a3b3-46413222c812": {
+    "sourceName": "Cable Fly Middle Chest",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1689/",
+    "authors": [
+      "daiben"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "daiben",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Chest"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Stand between the cable handles with a slight bend in your elbows.",
+      "Bring your hands together in a wide arc, then return slowly."
+    ]
+  },
+  "f408b055-dd78-5d5c-a81b-fa3f8cb92185": {
+    "sourceName": "Barbell Row (Overhand)",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1698/",
+    "authors": [
+      "daiben"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "daiben",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Hinge at the hips and brace your torso with the bar hanging below you.",
+      "Pull the bar toward your torso and lower it without swinging."
+    ]
+  },
+  "6f636b4c-d2cd-5a8e-94bd-6565fc04bc92": {
+    "sourceName": "Seated Cable Row",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1117/",
+    "authors": [
+      "Franpol"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "Franpol",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [
+      "Biceps",
+      "Trapezius"
+    ],
+    "notes": [
+      "Plant your feet and sit tall with a slight bend in your knees.",
+      "Pull the handle toward your torso, then return it under control."
+    ]
+  },
+  "7515994e-4c56-5a72-ba07-31fce75ffc8d": {
+    "sourceName": "Neutral Grip Lat Pulldown",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1510/",
+    "authors": [
+      "Expenses7000"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "Expenses7000",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Secure your thighs under the pad and take a comfortable grip.",
+      "Pull the handle toward your upper chest, then let it rise under control."
+    ]
+  },
+  "0087781d-9ac1-543d-ad09-87fa978a461a": {
+    "sourceName": "Incline Chest-Supported Dumbbell Row",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1283/",
+    "authors": [
+      "carlos3c"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "carlos3c",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Biceps",
+      "Lats",
+      "Trapezius"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Set an incline bench and rest your chest against it.",
+      "Row the dumbbells toward your sides and lower them slowly."
+    ]
+  },
+  "934690b3-fe89-5444-81cc-4e132e07a54c": {
+    "sourceName": "Bent Over Dumbbell Rows (Single Arm)",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/81/",
+    "authors": [
+      "sebk"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "sebk",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Lats"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Hinge at the hips and support your torso with your free hand.",
+      "Pull the dumbbell toward your side, then lower it without twisting."
+    ]
+  },
+  "9d939c3d-d4a1-5da3-8dd5-7956c46e19de": {
+    "sourceName": "Squats",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/615/",
+    "authors": [
+      "wger.de",
+      "axel"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Quads"
+    ],
+    "secondaryMuscles": [
+      "Glutes"
+    ],
+    "notes": [
+      "Set the bar on your upper back and step clear of the rack.",
+      "Bend at the hips and knees, then push through your feet to stand."
+    ]
+  },
+  "7c76ce0c-6f1b-5d97-9d3a-358bfd3b15f2": {
+    "sourceName": "Front Squats",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/257/",
+    "authors": [
+      "sistab2"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "sistab2",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Glutes"
+    ],
+    "secondaryMuscles": [
+      "Abs"
+    ],
+    "notes": [
+      "Hold the bar across the front of your shoulders with elbows raised.",
+      "Squat down with your torso upright, then drive through your feet to stand."
+    ]
+  },
+  "ef524ebb-3395-5b95-a3a0-f3b52f26e693": {
+    "sourceName": "Leg Press",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/371/",
+    "authors": [
+      "BFad07"
+    ],
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadataAuthor": "BFad07",
+    "metadataLicense": "CC0 1.0",
+    "metadataLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "primaryMuscles": [
+      "Hamstrings",
+      "Calves",
+      "Glutes",
+      "Quads"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Set your feet on the platform and keep your back against the seat.",
+      "Bend your knees to lower the platform, then press it away."
+    ]
+  },
+  "a2c38303-b4fd-5105-b965-0d28bdde6c52": {
+    "sourceName": "Leg Extension",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/369/",
+    "authors": [
+      "BFad07"
+    ],
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "metadataAuthor": "BFad07",
+    "metadataLicense": "CC0 1.0",
+    "metadataLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "primaryMuscles": [
+      "Quads"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Align your knees with the machine's pivot and place the pad above your ankles.",
+      "Extend your knees, then lower the pad under control."
+    ]
+  },
+  "9749cd35-b294-5a9a-b1ec-f6e18b91d652": {
+    "sourceName": "Barbell Romanian Deadlift (RDL)",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1700/",
+    "authors": [
+      "daiben"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "daiben",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Hamstrings",
+      "Glutes"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Push your hips back with a slight bend in your knees.",
+      "Keep the bar close to your legs, then extend your hips to stand."
+    ]
+  },
+  "15cea596-4624-5169-bb63-e14efa4096b8": {
+    "sourceName": "Dumbbell Rear Lunge",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1651/",
+    "authors": [
+      "AlucardEvil40"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "AlucardEvil40",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Glutes",
+      "Quads"
+    ],
+    "secondaryMuscles": [
+      "Soleus"
+    ],
+    "notes": [
+      "Stand with a dumbbell in each hand and step one foot back.",
+      "Bend both knees, then push through the front foot to return to standing."
+    ]
+  },
+  "2ea1541d-3697-530d-954c-77e98f0f3389": {
+    "sourceName": "Standing Calf Raises",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/622/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Calves"
+    ],
+    "secondaryMuscles": [
+      "Soleus"
+    ],
+    "notes": [
+      "Stand on the calf-raise platform with your legs steady.",
+      "Raise your heels, pause briefly, and lower them slowly."
+    ]
+  },
+  "06e6a2a9-8130-5e49-94a9-08cc92a6c21c": {
+    "sourceName": "Shoulder Press, Barbell",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/566/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Start with the bar at shoulder height and your torso stable.",
+      "Press overhead, then lower the bar under control."
+    ]
+  },
+  "0a3140e8-bf7c-58ac-b70a-94351d5c1464": {
+    "sourceName": "Shoulder Press, Dumbbells",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/567/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Sit with the dumbbells at shoulder height and your forearms upright.",
+      "Press upward and lower the weights slowly to shoulder height."
+    ]
+  },
+  "d7472ac7-5fa3-56fa-ad9d-f733d27fc657": {
+    "sourceName": "Lateral Raises",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/348/",
+    "authors": [
+      "wger.de",
+      "BFad07"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Shoulders"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Hold the dumbbells at your sides with a soft bend in your elbows.",
+      "Raise your arms out to the sides, then lower them under control."
+    ]
+  },
+  "56ff7adb-d1f5-5855-9493-ad3c7df86efd": {
+    "sourceName": "Reverse Fly Standing",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1709/",
+    "authors": [
+      "Croak6728"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "Croak6728",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Shoulders",
+      "Trapezius"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Stand between the cables with your hands in front of your chest.",
+      "Open your arms to the sides, then return slowly."
+    ]
+  },
+  "cbb0bb04-774a-5a95-ab68-a22bb9c3c478": {
+    "sourceName": "Biceps Curls With Dumbbell",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/92/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Brachialis"
+    ],
+    "notes": [
+      "Stand with a dumbbell in each hand and keep your upper arms steady.",
+      "Bend your elbows to curl the weights, then lower them slowly."
+    ]
+  },
+  "dc95823d-682c-5ce2-a923-8bb84efa8fa8": {
+    "sourceName": "Biceps Curls With Barbell",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/91/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Biceps"
+    ],
+    "secondaryMuscles": [
+      "Brachialis"
+    ],
+    "notes": [
+      "Hold the bar with a comfortable underhand grip and stand upright.",
+      "Curl the bar without swinging, then lower it under control."
+    ]
+  },
+  "b1e093ba-8b6c-5273-bc22-4e3ac679e184": {
+    "sourceName": "Triceps Pushdown",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/1185/",
+    "authors": [
+      "anto.kreegyr"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "anto.kreegyr",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Face the cable machine and keep your elbows near your sides.",
+      "Extend your elbows to press the handle down, then return slowly."
+    ]
+  },
+  "71f551ef-156e-560d-a303-f4e0b71e07df": {
+    "sourceName": "Dumbbell Triceps Extension",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/211/",
+    "authors": [
+      "tuninx"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "tuninx",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Triceps"
+    ],
+    "secondaryMuscles": [
+      "Shoulders",
+      "Chest"
+    ],
+    "notes": [
+      "Hold one dumbbell overhead with both hands.",
+      "Bend your elbows to lower it behind your head, then extend them."
+    ]
+  },
+  "5dd978f5-0546-5a61-a1aa-75e5b17f4393": {
+    "sourceName": "Hip Thrust",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/294/",
+    "authors": [
+      "Bret Contreras"
+    ],
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "metadataAuthor": "Bret Contreras",
+    "metadataLicense": "CC BY-SA 4.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "primaryMuscles": [
+      "Glutes"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Rest your upper back on the bench and position the padded bar over your hips.",
+      "Drive through your feet to raise your hips, then lower them under control."
+    ]
+  },
+  "7d2ba0eb-e0a9-57d6-b9a9-2e76b510dde4": {
+    "sourceName": "Crunches With Cable",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/173/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Abs"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Kneel facing the cable and hold the handle near your head.",
+      "Curl your torso toward your knees, then return slowly."
+    ]
+  },
+  "de4bae6c-4f3a-5040-b642-b883fbfed0c8": {
+    "sourceName": "Crunches on Machine",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/172/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Abs"
+    ],
+    "secondaryMuscles": [],
+    "notes": [
+      "Sit in the machine with your feet supported and take the handles.",
+      "Curl your torso forward, then return under control."
+    ]
+  },
+  "48cee27e-dcff-4cb7-95b4-ce5d3041b663": {
+    "sourceName": "Sitting Calf Raises",
+    "sourceUrl": "https://wger.de/api/v2/exerciseinfo/590/",
+    "authors": [
+      "wger.de"
+    ],
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadataAuthor": "wger.de",
+    "metadataLicense": "CC BY-SA 3.0",
+    "metadataLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "primaryMuscles": [
+      "Soleus"
+    ],
+    "secondaryMuscles": [
+      "Calves"
+    ],
+    "notes": [
+      "Sit with the balls of your feet supported on the calf-raise platform.",
+      "Raise your heels, pause briefly, and lower them slowly."
+    ]
+  }
+}

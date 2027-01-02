@@ -75,8 +75,8 @@ export function ExercisePickerScreen({ browse = false }: { browse?: boolean }) {
       contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, gap: 8 }}
       ListEmptyComponent={<Text style={ui.subtitle}>No matching exercises.</Text>}
       renderItem={({ item }) => <View style={ui.card}>
-        <Pressable disabled={browse} accessibilityRole={browse ? undefined : "button"} accessibilityLabel={browse ? item.name : `Add ${item.name}`}
-        onPress={() => add(item.id)} style={ui.row}>
+        <Pressable accessibilityRole="button" accessibilityLabel={browse ? `View ${item.name} details` : `Add ${item.name}`}
+        onPress={() => browse ? router.push({ pathname: "/exercise-details", params: { id: item.id } }) : add(item.id)} style={ui.row}>
         <View style={{ flex: 1 }}>
           <Text style={[ui.text, { fontWeight: "700" }]}>{item.favorite ? "★ " : ""}{item.name}</Text>
           <Text style={ui.subtitle}>{item.muscle} · {item.equipment}{item.hidden ? " · Hidden" : ""}{item.isCustom ? " · Custom" : ""}</Text>
