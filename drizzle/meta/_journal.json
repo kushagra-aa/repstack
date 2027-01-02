@@ -78,6 +78,20 @@
       "when": 1798826758072,
       "tag": "0010_flippant_gravity",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798875824984,
+      "tag": "0011_jittery_shard",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798876236052,
+      "tag": "0012_windy_blade",
+      "breakpoints": true
     }
   ]
 }

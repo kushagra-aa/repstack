@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 import { getMeasurementLabel, isMeasurementType, MEASUREMENT_GROUPS, type MeasurementFilter } from "@/constants/measurements";
 import { type CustomMeasurementType } from "@/db/models";
 import { Action, colors, ui } from "@/features/workouts/components/WorkoutUI";
@@ -9,6 +10,7 @@ import { Action, colors, ui } from "@/features/workouts/components/WorkoutUI";
 export function MeasurementFilterPicker({ value, customTypes, onChange, single = false }: {
   value?: MeasurementFilter; customTypes: CustomMeasurementType[]; onChange: (value?: MeasurementFilter) => void; single?: boolean;
 }) {
+  const modalAnimation = useModalAnimation("slide");
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const custom = value?.startsWith("custom:") ? customTypes.find((item) => item.id === value.slice(7)) : null;
@@ -23,7 +25,7 @@ export function MeasurementFilterPicker({ value, customTypes, onChange, single =
   ].filter((option) => option.label.toLowerCase().includes(search.trim().toLowerCase()));
   return <>
     <Action title={`${single ? "Measurement" : "Filter"} · ${current}`} secondary onPress={() => { setSearch(""); setOpen(true); }} />
-    <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
+    <Modal visible={open} animationType={modalAnimation} onRequestClose={() => setOpen(false)}>
       <SafeAreaView style={ui.screen}>
         <View style={ui.header}>
           <Text style={[ui.title, { flex: 1 }]}>{single ? "Select measurement" : "Filter measurements"}</Text>

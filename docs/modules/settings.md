@@ -10,6 +10,8 @@ P1 settings are implemented and included in JSON exports.
 
 ## Preferences
 
+- Handedness defaults to right. Accessibility previews let users apply left or right controls for active workouts and the optional keypad. Navigation remains unchanged.
+- Reduced Motion defaults to off. Enabling it suppresses navigation and modal transitions. Android system reduced motion is always respected.
 - Numeric input defaults to the system keyboard. The optional custom keypad applies to active workout weights and repetitions. Changes are saved as entered, and Done closes the keypad.
 - Workout weight display uses kg or lb. SQLite and portable workout weights remain in kg.
 - Weekly workout target ranges from 1 to 7 and defaults to 3.

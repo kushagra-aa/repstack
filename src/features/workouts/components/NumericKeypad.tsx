@@ -6,8 +6,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { applyNumericKey, stepNumericWeight, type NumericField } from "../services/numeric-keypad";
 import { Action, colors, ui } from "./WorkoutUI";
 
-export function NumericKeypad({ field, initial, unit, onClose, onChange }: {
-  field: NumericField; initial: string; unit: "kg" | "lb"; onClose: () => void; onChange: (value: string) => void;
+export function NumericKeypad({ field, initial, unit, handedness, onClose, onChange }: {
+  field: NumericField; initial: string; unit: "kg" | "lb"; handedness?: "left" | "right"; onClose: () => void; onChange: (value: string) => void;
 }) {
   const [value, setValue] = useState(initial);
   const [replace, setReplace] = useState(true);
@@ -26,7 +26,7 @@ export function NumericKeypad({ field, initial, unit, onClose, onChange }: {
       <Pressable accessibilityLabel="Close numeric input" onPress={onClose} style={StyleSheet.absoluteFill} />
       <SafeAreaView edges={["bottom"]} style={styles.sheet}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-          <View style={styles.header}>
+          <View style={[styles.header, handedness === "left" && { flexDirection: "row-reverse" }]}>
             <View style={{ flex: 1 }}>
               <Text style={ui.subtitle}>{field === "weight" ? `Weight (${unit})` : "Repetitions"}</Text>
               <Text accessibilityLiveRegion="polite" style={styles.value}>{value || "—"}</Text>

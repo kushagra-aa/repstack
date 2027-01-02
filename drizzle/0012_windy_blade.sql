@@ -1,0 +1,1 @@
+ALTER TABLE `settings` ADD `handedness` text DEFAULT 'right' NOT NULL;

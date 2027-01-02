@@ -10,6 +10,10 @@ Migration 0009 adds `custom_measurement_types` and a nullable measurement refere
 
 Migration 0010 adds the local `numeric_input` preference to settings, defaulting existing rows to `system`.
 
+Migration 0011 adds the `reduced_motion` setting, defaulting existing rows to false. System reduced motion remains effective independently of this setting.
+
+Migration 0012 adds the `handedness` setting, defaulting existing rows to `right`.
+
 The P1 migrations are additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values. The nullable workout `deleted_at` field records soft deletion in UTC epoch milliseconds.
 
 P1 migrations must preserve existing records and must not use destructive resets.

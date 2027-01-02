@@ -30,7 +30,7 @@ const { moveItem, moveSetGroup, moveDrop } = require("../src/features/workouts/s
 for (const file of ["0000_wealthy_vance_astro.sql", "0001_slippery_fat_cobra.sql",
   "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql", "0004_short_brother_voodoo.sql",
   "0005_flashy_frog_thor.sql", "0006_natural_doomsday.sql", "0007_even_ravenous.sql", "0008_conscious_famine.sql",
-  "0009_lumpy_morph.sql", "0010_flippant_gravity.sql"]) {
+  "0009_lumpy_morph.sql", "0010_flippant_gravity.sql", "0011_jittery_shard.sql", "0012_windy_blade.sql"]) {
   sqlite.exec(fs.readFileSync(path.join(root, "drizzle", file), "utf8"));
 }
 
@@ -89,7 +89,7 @@ test("custom exercises and preferences survive v2 round trips and preserve v1 im
   setExercisePreference(id, "favorite", true);
   setExercisePreference(uuid(1), "hidden", true);
   const exported = exportPortableData();
-  assert.equal(exported.version, 6);
+  assert.equal(exported.version, 8);
   importPortableData(exported, "replace");
   assert.equal(getExercise(id).name, "Cable chest press");
   assert.equal(getExercise(id).favorite, true);
@@ -246,4 +246,28 @@ test("numeric input preference round trips and older Vault settings default to s
   importPortableData(old, "merge");
   assert.equal(exportPortableData().settings.numericInput, "custom");
   assert.throws(() => parsePortableData({ ...current, settings: { ...current.settings, numericInput: "invalid" } }));
+});
+
+test("reduced motion preference round trips and older exports default to off", () => {
+  const old = { ...exportPortableData(), version: 6 };
+  delete old.settings.reducedMotion;
+  assert.equal(parsePortableData(old).settings.reducedMotion, false);
+  const current = { ...parsePortableData(old), settings: { ...parsePortableData(old).settings, reducedMotion: true } };
+  importPortableData(current, "replace");
+  assert.equal(exportPortableData().settings.reducedMotion, true);
+  importPortableData(old, "merge");
+  assert.equal(exportPortableData().settings.reducedMotion, true);
+  assert.throws(() => parsePortableData({ ...current, settings: { ...current.settings, reducedMotion: "yes" } }));
+});
+
+test("handedness round trips and older Vault files default to right", () => {
+  const old = { ...exportPortableData(), version: 7 };
+  delete old.settings.handedness;
+  assert.equal(parsePortableData(old).settings.handedness, "right");
+  const current = { ...parsePortableData(old), settings: { ...parsePortableData(old).settings, handedness: "left" } };
+  importPortableData(current, "replace");
+  assert.equal(exportPortableData().settings.handedness, "left");
+  importPortableData(old, "merge");
+  assert.equal(exportPortableData().settings.handedness, "left");
+  assert.throws(() => parsePortableData({ ...current, settings: { ...current.settings, handedness: "both" } }));
 });

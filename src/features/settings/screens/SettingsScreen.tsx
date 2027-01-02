@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
+
 import { usePreferences } from "../hooks/usePreferences";
 
 export function SettingsScreen() {
@@ -15,6 +16,7 @@ export function SettingsScreen() {
     </View>
     <ErrorMessage message={error} />
     <ScrollView contentContainerStyle={ui.content}>
+      <Action title="Accessibility" secondary onPress={() => router.push("/accessibility")} />
       <View style={ui.card}>
         <Text style={ui.text}>Workout weight unit</Text>
         <View style={ui.row}>
@@ -51,7 +53,7 @@ export function SettingsScreen() {
         ["Automatic rest timer", "autoRest"],
       ] as const).map(([label, key]) => <View key={key} style={[ui.card, ui.row]}>
         <Text style={[ui.text, { flex: 1 }]}>{label}</Text>
-        <Switch accessibilityLabel={label} value={preferences[key]} onValueChange={(value) => save({ ...preferences, [key]: value })} />
+        <Switch accessibilityLabel={label} value={preferences[key]} onValueChange={(value) => { save({ ...preferences, [key]: value }); }} />
       </View>)}
       <View style={ui.card}>
         <Text style={ui.text}>Rest duration</Text>

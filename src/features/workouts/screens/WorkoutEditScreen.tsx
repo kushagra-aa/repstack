@@ -1,10 +1,12 @@
-import { useAppDialog } from "@/components/overlays/AppDialog";
 import { useRef, useState } from "react";
 import { FlatList, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useLocalSearchParams, useRouter, usePreventRemove } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useAppDialog } from "@/components/overlays/AppDialog";
+import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
+
 import { DateTimeField } from "../components/DateTimeField";
 import { SetRow } from "../components/SetRow";
 import { SupersetAction } from "../components/SupersetAction";
@@ -15,6 +17,7 @@ import { saveHistory } from "../services/workout.service";
 import { groupDropSets, moveDrop, moveItem, moveSetGroup } from "../services/drop-sets";
 
 export function WorkoutEditScreen() {
+  const modalAnimation = useModalAnimation("slide");
   const alert = useAppDialog();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
@@ -156,7 +159,7 @@ export function WorkoutEditScreen() {
       </View>)}
       <Action title="+ Add exercise" onPress={openPicker} />
     </ScrollView>}
-    <Modal visible={picker} onRequestClose={() => setPicker(false)} animationType="slide">
+    <Modal visible={picker} onRequestClose={() => setPicker(false)} animationType={modalAnimation}>
       <SafeAreaView style={ui.screen}>
         <View style={ui.header}>
           <Text style={[ui.title, { flex: 1 }]}>Select exercise</Text>

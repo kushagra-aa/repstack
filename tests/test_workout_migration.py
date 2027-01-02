@@ -37,6 +37,26 @@ class WorkoutMigrationTest(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT weight_unit, weekly_target, numeric_input FROM settings").fetchone(),
                          ("lb", 4, "system"))
 
+    def test_reduced_motion_migration_preserves_settings(self):
+        for file in sorted((ROOT / "drizzle").glob("*.sql")):
+            if "0002" <= file.name[:4] <= "0010":
+                self.db.executescript(file.read_text())
+        self.db.execute("INSERT INTO settings (id, weight_unit, weekly_target, prefill, haptics, updated_at, numeric_input) "
+                        "VALUES ('preferences', 'lb', 4, 1, 0, 123, 'custom')")
+        self.db.executescript((ROOT / "drizzle/0011_jittery_shard.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT weight_unit, numeric_input, reduced_motion FROM settings").fetchone(),
+                         ("lb", "custom", 0))
+
+    def test_handedness_migration_preserves_settings(self):
+        for file in sorted((ROOT / "drizzle").glob("*.sql")):
+            if "0002" <= file.name[:4] <= "0011":
+                self.db.executescript(file.read_text())
+        self.db.execute("INSERT INTO settings (id, weight_unit, weekly_target, prefill, haptics, updated_at, reduced_motion) "
+                        "VALUES ('preferences', 'lb', 4, 1, 0, 123, 1)")
+        self.db.executescript((ROOT / "drizzle/0012_windy_blade.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT weight_unit, reduced_motion, handedness FROM settings").fetchone(),
+                         ("lb", 1, "right"))
+
     def test_one_active_workout(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO workouts VALUES ('w2', 'Other', 'active', 2, NULL, 2, 2)")

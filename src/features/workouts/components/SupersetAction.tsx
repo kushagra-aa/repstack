@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
+
 import { Action, ui } from "./WorkoutUI";
 
 type Entry = { id: string; exerciseId: string; supersetId?: string | null };
@@ -10,6 +12,7 @@ export function SupersetAction<T extends Entry>({ entry, entries, label, link, u
   entry: T; entries: T[]; label: (entry: T) => string;
   link: (otherId: string) => void; unlink: () => void;
 }) {
+  const modalAnimation = useModalAnimation("slide");
   const [open, setOpen] = useState(false);
   const choices = entries.filter((other) => other.id !== entry.id &&
     other.exerciseId !== entry.exerciseId && !other.supersetId);
@@ -17,7 +20,7 @@ export function SupersetAction<T extends Entry>({ entry, entries, label, link, u
     <Action secondary title={entry.supersetId ? "Unlink superset" : "Pair exercises"}
       disabled={!entry.supersetId && choices.length === 0}
       onPress={() => entry.supersetId ? unlink() : setOpen(true)} />
-    <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
+    <Modal visible={open} animationType={modalAnimation} onRequestClose={() => setOpen(false)}>
       <SafeAreaView style={ui.screen}>
         <View style={ui.header}>
           <Text style={[ui.title, { flex: 1 }]}>Pair with exercise</Text>

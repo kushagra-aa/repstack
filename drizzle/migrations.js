@@ -12,6 +12,8 @@ import m0007 from './0007_even_ravenous.sql';
 import m0008 from './0008_conscious_famine.sql';
 import m0009 from './0009_lumpy_morph.sql';
 import m0010 from './0010_flippant_gravity.sql';
+import m0011 from './0011_jittery_shard.sql';
+import m0012 from './0012_windy_blade.sql';
 
   export default {
     journal,
@@ -26,7 +28,9 @@ m0006,
 m0007,
 m0008,
 m0009,
-m0010
+m0010,
+m0011,
+m0012
     }
   }
   

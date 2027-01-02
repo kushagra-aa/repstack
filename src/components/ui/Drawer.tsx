@@ -4,6 +4,9 @@ import BottomSheet, {
 } from "@gorhom/bottom-sheet";
 import React, { forwardRef, useImperativeHandle, useMemo, useRef } from "react";
 import { Text } from "react-native";
+import { ReduceMotion } from "react-native-reanimated";
+
+import { useReducedMotion } from "@/features/settings/components/MotionPreferencesProvider";
 
 export type DrawerRef = {
   open: () => void;
@@ -16,6 +19,7 @@ type Props = {
 };
 
 const Drawer = forwardRef<DrawerRef, Props>(({ title, children }, ref) => {
+  const reducedMotion = useReducedMotion();
   const sheetRef = useRef<BottomSheet>(null);
 
   const snapPoints = useMemo(() => ["40%", "55%", "77%"], []);
@@ -34,6 +38,7 @@ const Drawer = forwardRef<DrawerRef, Props>(({ title, children }, ref) => {
       ref={sheetRef}
       index={-1}
       snapPoints={snapPoints}
+      overrideReduceMotion={reducedMotion ? ReduceMotion.Always : ReduceMotion.System}
       enablePanDownToClose
       backdropComponent={(props) => (
         <BottomSheetBackdrop

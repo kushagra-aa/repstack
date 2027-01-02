@@ -1,18 +1,21 @@
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
+
 import { ClockPicker } from "./ClockPicker";
 
 export function DateTimeModal({ value, mode, onCancel, onConfirm }: {
   value: Date; mode: "date" | "time"; onCancel: () => void; onConfirm: (date: Date) => void;
 }) {
+  const modalAnimation = useModalAnimation("fade");
   const [draft, setDraft] = useState(new Date(value));
   const [month, setMonth] = useState(new Date(value.getFullYear(), value.getMonth(), 1));
   const offset = (month.getDay() + 6) % 7;
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   function shiftMonth(n: number) { setMonth(new Date(month.getFullYear(), month.getMonth() + n, 1)); }
   const button = (label: string, press: () => void) => <Pressable accessibilityRole="button" onPress={press} style={s.button}><Text style={s.text}>{label}</Text></Pressable>;
-  return <Modal transparent visible animationType="fade" onRequestClose={onCancel}>
+  return <Modal transparent visible animationType={modalAnimation} onRequestClose={onCancel}>
     <View style={s.backdrop}><View style={s.card} accessibilityViewIsModal>
       <Text style={s.title}>{mode === "date" ? "Select date" : "Select time"}</Text>
       {mode === "date" ? <>

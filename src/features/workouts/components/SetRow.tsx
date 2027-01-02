@@ -11,9 +11,9 @@ import { validNumericDraft, type NumericField } from "../services/numeric-keypad
 type SetRecord = { id: string; weightKg: number | null; reps: number | null; completed: boolean };
 type Values = Pick<SetRecord, "weightKg" | "reps" | "completed">;
 
-export function SetRow({ record, index, label, save, remove, unit = "kg", inputMethod = "system" }: {
+export function SetRow({ record, index, label, save, remove, unit = "kg", inputMethod = "system", handedness }: {
   record: SetRecord; index: number; save: (values: Values) => boolean; remove: () => void;
-  unit?: Preferences["weightUnit"]; label?: string; inputMethod?: Preferences["numericInput"];
+  unit?: Preferences["weightUnit"]; label?: string; inputMethod?: Preferences["numericInput"]; handedness?: Preferences["handedness"];
 }) {
   const alert = useAppDialog();
   const [activeField, setActiveField] = useState<NumericField | null>(null);
@@ -73,10 +73,10 @@ export function SetRow({ record, index, label, save, remove, unit = "kg", inputM
       </View>
     </View>
     {activeField && <NumericKeypad key={activeField} field={activeField} initial={activeField === "weight" ? weight : reps}
-      unit={unit} onClose={() => setActiveField(null)} onChange={(value) => change(activeField, value)} />}
-    <View style={ui.row}>
+      unit={unit} handedness={handedness} onClose={() => setActiveField(null)} onChange={(value) => change(activeField, value)} />}
+    <View style={[ui.row, handedness === "right" && { flexDirection: "row-reverse" }]}>
       <Pressable accessibilityRole="checkbox" accessibilityLabel={`Complete set ${index + 1}`} accessibilityState={{ checked: record.completed }}
-        onPress={toggle} style={[ui.row, { flex: 1, minHeight: 46, justifyContent: "center", borderRadius: 10,
+        onPress={toggle} style={[ui.row, handedness === "right" && { flexDirection: "row-reverse" }, { flex: 1, minHeight: 46, justifyContent: handedness ? "flex-start" : "center", paddingHorizontal: handedness ? 12 : 0, borderRadius: 10,
           backgroundColor: record.completed ? "#145638" : "#29232F", borderWidth: 1,
           borderColor: record.completed ? colors.green : "#59377A" }]}>
         {record.completed ? <CheckCircle2 size={20} color={colors.green} /> : <Check size={20} color={colors.accent} />}

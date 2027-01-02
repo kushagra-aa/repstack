@@ -1,0 +1,1 @@
+ALTER TABLE `settings` ADD `reduced_motion` integer DEFAULT false NOT NULL;

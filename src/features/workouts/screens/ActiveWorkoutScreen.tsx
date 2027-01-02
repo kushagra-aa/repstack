@@ -115,7 +115,7 @@ export function ActiveWorkoutScreen() {
       {!dropIndex && entry.previous?.sets[index] && <Text style={ui.subtitle}>
         Previous · {formatWeight(entry.previous.sets[index].weightKg ?? 0, preferences.weightUnit)} {preferences.weightUnit} × {entry.previous.sets[index].reps}
       </Text>}
-      <SetRow key={preferences.weightUnit} record={set} index={index} label={dropIndex ? `Drop ${dropIndex}` : undefined} unit={preferences.weightUnit} inputMethod={preferences.numericInput}
+      <SetRow key={preferences.weightUnit} record={set} index={index} label={dropIndex ? `Drop ${dropIndex}` : undefined} unit={preferences.weightUnit} inputMethod={preferences.numericInput} handedness={preferences.handedness}
         save={(values) => {
           const saved = mutate(() => saveSet(workout.id, entry.id, set.id, values));
           if (saved && values.completed && !set.completed) {
@@ -161,7 +161,7 @@ export function ActiveWorkoutScreen() {
   }
 
   return <SafeAreaView style={ui.screen}>
-    <View style={ui.header}>
+    <View style={[ui.header, preferences.handedness === "left" && { flexDirection: "row-reverse" }]}>
       <Action title="Minimize" secondary onPress={() => router.replace("/")} />
       <View style={{ flex: 1 }}>
         <Text style={[ui.text, { fontWeight: "700" }]} numberOfLines={1}>{workout?.name ?? "Workout"}</Text>

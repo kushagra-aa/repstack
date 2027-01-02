@@ -13,8 +13,8 @@ export function usePreferences() {
     catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load settings."); }
   }, []));
   function save(next: Preferences) {
-    try { savePreferences(next); setPreferences(next); setError(null); }
-    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save settings."); }
+    try { savePreferences(next); setPreferences(next); setError(null); return true; }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save settings."); return false; }
   }
   return { preferences, error, save };
 }

@@ -2,7 +2,7 @@
 
 ## Status
 
-Version 6 JSON export, preview, merge and confirmed replacement are implemented. Version 1–5 imports remain supported. Android verification covered session and expanded measurement imports, a v5 custom measurement import and the export share sheet. Repository tests cover round trips and replacement.
+Version 8 JSON export, preview, merge and confirmed replacement are implemented. Version 1–7 imports remain supported. Android verification covered session and expanded measurement imports, a v5 custom measurement import and the export share sheet. Repository tests cover round trips and replacement.
 
 ## Portable format
 
@@ -15,6 +15,8 @@ The JSON document has `format: "repstack"`, `version: 5`, `exportedAt`, `exercis
 - Version 3 measurements also contain a nullable `sessionId`. Sessions contain `id`, `measuredAt`, nullable `notes`, `createdAt` and `updatedAt`. Each session needs at least one measurement, with a matching date and unique type. Notes are limited to 1,000 characters.
 - Version 4 adds `fat_mass` and `lean_mass` in kg, `neck` and `hips` in cm, and `left_`/`right_` types for `upper_arm`, `forearm`, `thigh` and `calf` in cm. Older versions accept the original five measurement types.
 - Version 5 adds `customTypes` containing `id`, `name`, `unit`, `archived`, `unitLocked`, `createdAt` and `updatedAt`. Measurements have a nullable `customTypeId`; custom entries use `type: "custom"` and require a matching definition and session. Units are kg, cm, %, or count. Counts must be whole numbers and percentages cannot exceed 100. Older files import with no custom definitions.
+- Version 8 adds `handedness` with values `left` or `right`. Older files default to `right`.
+- Version 7 adds the `reducedMotion` boolean setting. Older files default to false; the device preference is never exported.
 - Version 6 adds the `numericInput` setting with values `system` or `custom`. Older files default to `system`.
 - Settings contain `weightUnit` (kg or lb), `weeklyTarget` (1–7), `prefill`, `haptics`, `autoRest` and `restSeconds`. Older files default to automatic rest and 90 seconds. Active timers are excluded.
 

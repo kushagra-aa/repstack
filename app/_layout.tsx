@@ -3,6 +3,7 @@ import { View } from "lucide-react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useEffect, useState } from "react";
 
+import { MotionPreferencesProvider, useReducedMotion } from "@/features/settings/components/MotionPreferencesProvider";
 import { Text } from "@/components/ui/Text";
 import { AppDialogProvider } from "@/components/overlays/AppDialog";
 import { seedExercises } from "@/features/workouts/repositories/workout.repository";
@@ -57,11 +58,17 @@ function InitializedApp() {
   if (seedError) return <Text>Catalogue initialization failed: {seedError}</Text>;
   if (!ready) return <Text>Loading exercises...</Text>;
 
+  return <MotionPreferencesProvider><AppNavigation /></MotionPreferencesProvider>;
+}
+
+function AppNavigation() {
+  const reducedMotion = useReducedMotion();
   return (
     <ThemeProvider value={navTheme}>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <AppDialogProvider><Stack
           screenOptions={{
+            animation: reducedMotion ? "none" : "default",
             headerStyle: { backgroundColor: "#0D0D0D" },
             headerTintColor: "#F8F8F8",
             headerShadowVisible: false,

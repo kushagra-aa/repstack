@@ -3,6 +3,7 @@ import { FlatList, Modal, Pressable, ScrollView, Text, TextInput, View } from "r
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
 import { usePreferences } from "@/features/settings/hooks/usePreferences";
 import { displayWeight, formatWeight } from "@/features/settings/services/preferences";
 import { Action, colors, ErrorMessage, ui } from "@/features/workouts/components/WorkoutUI";
@@ -13,6 +14,7 @@ import { exerciseReports, inRange, resolveFilter, type ReportingFilter } from ".
 import { getReportingSets } from "../services/reporting.repository";
 
 export function ExerciseReportScreen() {
+  const modalAnimation = useModalAnimation("slide");
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { preferences, error: settingsError } = usePreferences();
@@ -73,7 +75,7 @@ export function ExerciseReportScreen() {
         <Text style={ui.subtitle}>{session.sets} completed sets · View workout</Text>
       </Pressable>)}
     </ScrollView>
-    <Modal visible={picker} animationType="slide" onRequestClose={() => setPicker(false)}>
+    <Modal visible={picker} animationType={modalAnimation} onRequestClose={() => setPicker(false)}>
       <SafeAreaView style={ui.screen}>
         <View style={ui.header}>
           <Text style={[ui.title, { flex: 1 }]}>Select exercise</Text>

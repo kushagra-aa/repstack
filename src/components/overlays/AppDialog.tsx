@@ -1,6 +1,8 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { useModalAnimation } from "@/features/settings/components/MotionPreferencesProvider";
+
 type Button = { text: string; style?: "cancel" | "destructive" | "default"; onPress?: () => void };
 type ShowDialog = (title: string, message: string, buttons?: Button[]) => void;
 const Context = createContext<ShowDialog | null>(null);
@@ -10,10 +12,11 @@ export function useAppDialog() {
   return show;
 }
 export function AppDialogProvider({ children }: { children: ReactNode }) {
+  const modalAnimation = useModalAnimation("fade");
   const [dialog, setDialog] = useState<{ title: string; message: string; buttons: Button[] } | null>(null);
   const show: ShowDialog = (title, message, buttons) => setDialog({ title, message, buttons: buttons ?? [{ text: "OK" }] });
   return <Context.Provider value={show}>{children}
-    <Modal transparent visible={!!dialog} animationType="fade" onRequestClose={() => setDialog(null)}>
+    <Modal transparent visible={!!dialog} animationType={modalAnimation} onRequestClose={() => setDialog(null)}>
       <View style={styles.backdrop}>
         <View style={styles.card} accessibilityViewIsModal>
           <Text style={styles.title}>{dialog?.title}</Text>
