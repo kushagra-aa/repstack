@@ -2,7 +2,7 @@
 
 ## Current phase
 
-P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 workout completion feedback is implemented. P5-02 custom numeric keypad is implemented for trial use, with the system keyboard available as a fallback. P5-03 reduced motion and P5-04 handedness are implemented. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
+P4 — Body and Measurements is signed off for local Android use. P5 — Experience and Polish is in progress. P5-01 workout completion feedback is implemented. P5-02 custom numeric keypad is implemented for trial use, with the system keyboard available as a fallback. P5-03 reduced motion and P5-04 handedness are implemented. P5-05 appearance and themes is implemented. P5-06 Home visual refinement is implemented. Further P5 tasks require individual scope approval. iOS, lint cleanup and production distribution are deferred.
 
 ## Implemented
 
@@ -16,6 +16,10 @@ P4 — Body and Measurements is signed off for local Android use. P5 — Experie
 - Additive SQLite migrations, including portable measurement IDs and settings.
 
 ## Verified
+
+- P5-06 TypeScript, 43 Node tests and 15 Python tests passed. An isolated Android release verified the populated Home layout in Dark and Light modes. Empty-state layout remains unverified on Android.
+
+- P5-05 TypeScript, 43 Node tests and 15 Python tests passed. Lint reports 8 existing warnings. An isolated Android release verified theme selection, persistence, live system switching, Home, active workout, dialogs, measurement entry, reports and Vault. The emulator's original appearance was restored.
 
 - P5-04 TypeScript, 40 Node tests and 14 Python tests passed. Lint reports 31 existing warnings. An isolated Android emulator verified the handedness preview, both workout control layouts and preference persistence after restart. Physical one-handed usability remains unverified.
 

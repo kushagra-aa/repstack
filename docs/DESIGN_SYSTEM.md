@@ -19,6 +19,10 @@ The attached expanded-navigation screenshot is the visual reference for the navi
 
 Current code uses a different but related palette. P0 should introduce approved tokens incrementally rather than attempting a full visual rewrite.
 
+## Appearance
+
+Dark is the default. Light uses `#EEF0F3` backgrounds, white surfaces, dark text and purple accents. System follows the device color scheme. Shared palette tokens live in `src/theme/palette.ts` and apply to navigation, dialogs, charts and workout controls.
+
 ## Navigation
 
 The target navigation is a floating bottom dock:

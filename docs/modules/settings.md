@@ -10,6 +10,7 @@ P1 settings are implemented and included in JSON exports.
 
 ## Preferences
 
+- Appearance defaults to Dark. Light uses the cool concrete palette and System follows the device appearance. Changes apply immediately.
 - Handedness defaults to right. Accessibility previews let users apply left or right controls for active workouts and the optional keypad. Navigation remains unchanged.
 - Reduced Motion defaults to off. Enabling it suppresses navigation and modal transitions. Android system reduced motion is always respected.
 - Numeric input defaults to the system keyboard. The optional custom keypad applies to active workout weights and repetitions. Changes are saved as entered, and Done closes the keypad.
