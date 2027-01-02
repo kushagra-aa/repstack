@@ -10,6 +10,7 @@ P1 settings are implemented and included in JSON exports.
 
 ## Preferences
 
+- Numeric input defaults to the system keyboard. The optional custom keypad applies to active workout weights and repetitions. Changes are saved as entered, and Done closes the keypad.
 - Workout weight display uses kg or lb. SQLite and portable workout weights remain in kg.
 - Weekly workout target ranges from 1 to 7 and defaults to 3.
 - Previous-set prefilling defaults to on. Previous performance remains visible when prefilling is off.

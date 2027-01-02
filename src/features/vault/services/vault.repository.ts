@@ -29,7 +29,7 @@ export function exportPortableData(): PortableData {
       };
     });
     return parsePortableData({
-      format: "repstack", version: 5, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
+      format: "repstack", version: 6, exportedAt: iso(Date.now()), exercises: catalogue, workouts: records,
       customTypes: tx.select().from(customMeasurementTypes).all().map((item) => ({
         id: item.id, name: item.name, unit: item.unit, archived: item.archived, unitLocked: item.unitLocked,
         createdAt: iso(item.createdAt), updatedAt: iso(item.updatedAt),

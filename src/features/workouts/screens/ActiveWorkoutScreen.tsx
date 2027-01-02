@@ -115,7 +115,7 @@ export function ActiveWorkoutScreen() {
       {!dropIndex && entry.previous?.sets[index] && <Text style={ui.subtitle}>
         Previous · {formatWeight(entry.previous.sets[index].weightKg ?? 0, preferences.weightUnit)} {preferences.weightUnit} × {entry.previous.sets[index].reps}
       </Text>}
-      <SetRow key={preferences.weightUnit} record={set} index={index} label={dropIndex ? `Drop ${dropIndex}` : undefined} unit={preferences.weightUnit}
+      <SetRow key={preferences.weightUnit} record={set} index={index} label={dropIndex ? `Drop ${dropIndex}` : undefined} unit={preferences.weightUnit} inputMethod={preferences.numericInput}
         save={(values) => {
           const saved = mutate(() => saveSet(workout.id, entry.id, set.id, values));
           if (saved && values.completed && !set.completed) {

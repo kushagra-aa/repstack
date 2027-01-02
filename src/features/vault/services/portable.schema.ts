@@ -71,15 +71,17 @@ const customTypeSchema = z.object({
   id, name: z.string().trim().min(1).max(40), unit: z.enum(CUSTOM_MEASUREMENT_UNITS),
   archived: z.boolean(), unitLocked: z.boolean(), createdAt: measurementInstant, updatedAt: measurementInstant,
 });
-const currentFormat = sessionFormat.extend({
+const versionFiveFormat = sessionFormat.extend({
   version: z.literal(5), customTypes: z.array(customTypeSchema),
   measurements: z.array(z.object({ id, type: z.enum([...MEASUREMENT_TYPES, "custom"]),
     customTypeId: id.nullable(), value: z.number().finite().positive(),
     measuredAt: measurementInstant, createdAt: measurementInstant, sessionId: id.nullable() })),
 });
+const currentFormat = versionFiveFormat.extend({ version: z.literal(6) });
 const portableSchema = z.union([
-  previousFormats.transform((data) => ({ ...data, version: 5 as const, customTypes: [],
+  previousFormats.transform((data) => ({ ...data, version: 6 as const, customTypes: [],
     measurements: data.measurements.map((item) => ({ ...item, customTypeId: null as string | null })) })),
+  versionFiveFormat.transform((data) => ({ ...data, version: 6 as const })),
   currentFormat,
 ]).superRefine((data, ctx) => {
   const unique = (ids: string[], path: string) => {

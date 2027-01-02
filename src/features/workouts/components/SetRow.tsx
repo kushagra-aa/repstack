@@ -5,15 +5,18 @@ import { Pressable, Text, TextInput, View } from "react-native";
 
 import { canonicalWeight, displayWeight, type Preferences } from "@/features/settings/services/preferences";
 import { colors, ui } from "./WorkoutUI";
+import { NumericKeypad } from "./NumericKeypad";
+import { validNumericDraft, type NumericField } from "../services/numeric-keypad";
 
 type SetRecord = { id: string; weightKg: number | null; reps: number | null; completed: boolean };
 type Values = Pick<SetRecord, "weightKg" | "reps" | "completed">;
 
-export function SetRow({ record, index, label, save, remove, unit = "kg" }: {
+export function SetRow({ record, index, label, save, remove, unit = "kg", inputMethod = "system" }: {
   record: SetRecord; index: number; save: (values: Values) => boolean; remove: () => void;
-  unit?: Preferences["weightUnit"]; label?: string;
+  unit?: Preferences["weightUnit"]; label?: string; inputMethod?: Preferences["numericInput"];
 }) {
   const alert = useAppDialog();
+  const [activeField, setActiveField] = useState<NumericField | null>(null);
   const [weight, setWeight] = useState(record.weightKg === null ? "" : Number(displayWeight(record.weightKg, unit).toFixed(3)).toString());
   const [reps, setReps] = useState(record.reps?.toString() ?? "");
   const draft = useRef({ weight, reps });
@@ -26,7 +29,7 @@ export function SetRow({ record, index, label, save, remove, unit = "kg" }: {
   }
 
   function change(field: "weight" | "reps", value: string) {
-    if (field === "weight" ? !/^\d{0,8}([.,]\d{0,3})?$/.test(value) : !/^\d{0,6}$/.test(value)) return;
+    if (!validNumericDraft(field, value)) return;
     draft.current[field] = value;
     if (field === "weight") {
       const normalized = value.replace(",", ".");
@@ -51,18 +54,26 @@ export function SetRow({ record, index, label, save, remove, unit = "kg" }: {
       <Text style={[ui.text, { fontWeight: "700", minWidth: 48 }]}>{label ?? `Set ${index + 1}`}</Text>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={ui.subtitle}>Weight ({unit})</Text>
-        <TextInput accessibilityLabel={`Set ${index + 1} weight in ${unit}`} keyboardType="decimal-pad"
+        {inputMethod === "custom" ? <Pressable accessibilityRole="button" accessibilityLabel={`Set ${index + 1} weight in ${unit}, ${weight || "empty"}`}
+          onPress={() => setActiveField("weight")} style={[ui.input, { alignItems: "center", justifyContent: "center" }]}>
+          <Text style={ui.text}>{weight || "—"}</Text>
+        </Pressable> : <TextInput accessibilityLabel={`Set ${index + 1} weight in ${unit}`} keyboardType="decimal-pad"
           returnKeyType="next" submitBehavior="submit" onSubmitEditing={() => repsInput.current?.focus()}
           style={[ui.input, { textAlign: "center" }]} value={weight}
-          placeholder="0" placeholderTextColor={colors.muted} onChangeText={(v) => change("weight", v)} />
+          placeholder="0" placeholderTextColor={colors.muted} onChangeText={(v) => change("weight", v)} />}
       </View>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={ui.subtitle}>Reps</Text>
-        <TextInput ref={repsInput} returnKeyType="done" submitBehavior="blurAndSubmit" accessibilityLabel={`Set ${index + 1} repetitions`} keyboardType="number-pad"
+        {inputMethod === "custom" ? <Pressable accessibilityRole="button" accessibilityLabel={`Set ${index + 1} repetitions, ${reps || "empty"}`}
+          onPress={() => setActiveField("reps")} style={[ui.input, { alignItems: "center", justifyContent: "center" }]}>
+          <Text style={ui.text}>{reps || "—"}</Text>
+        </Pressable> : <TextInput ref={repsInput} returnKeyType="done" submitBehavior="blurAndSubmit" accessibilityLabel={`Set ${index + 1} repetitions`} keyboardType="number-pad"
           style={[ui.input, { textAlign: "center" }]} value={reps}
-          placeholder="0" placeholderTextColor={colors.muted} onChangeText={(v) => change("reps", v)} />
+          placeholder="0" placeholderTextColor={colors.muted} onChangeText={(v) => change("reps", v)} />}
       </View>
     </View>
+    {activeField && <NumericKeypad key={activeField} field={activeField} initial={activeField === "weight" ? weight : reps}
+      unit={unit} onClose={() => setActiveField(null)} onChange={(value) => change(activeField, value)} />}
     <View style={ui.row}>
       <Pressable accessibilityRole="checkbox" accessibilityLabel={`Complete set ${index + 1}`} accessibilityState={{ checked: record.completed }}
         onPress={toggle} style={[ui.row, { flex: 1, minHeight: 46, justifyContent: "center", borderRadius: 10,

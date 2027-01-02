@@ -71,6 +71,13 @@
       "when": 1798735445773,
       "tag": "0009_lumpy_morph",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798826758072,
+      "tag": "0010_flippant_gravity",
+      "breakpoints": true
     }
   ]
 }

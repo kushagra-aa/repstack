@@ -8,5 +8,6 @@ export const settings = sqliteTable("settings", {
   haptics: integer("haptics", { mode: "boolean" }).notNull(),
   autoRest: integer("auto_rest", { mode: "boolean" }).notNull().default(true),
   restSeconds: integer("rest_seconds").notNull().default(90),
+  numericInput: text("numeric_input", { enum: ["system", "custom"] }).notNull().default("system"),
   updatedAt: integer("updated_at").notNull(),
 });

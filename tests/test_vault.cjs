@@ -30,7 +30,7 @@ const { moveItem, moveSetGroup, moveDrop } = require("../src/features/workouts/s
 for (const file of ["0000_wealthy_vance_astro.sql", "0001_slippery_fat_cobra.sql",
   "0002_curved_supreme_intelligence.sql", "0003_tough_boomer.sql", "0004_short_brother_voodoo.sql",
   "0005_flashy_frog_thor.sql", "0006_natural_doomsday.sql", "0007_even_ravenous.sql", "0008_conscious_famine.sql",
-  "0009_lumpy_morph.sql"]) {
+  "0009_lumpy_morph.sql", "0010_flippant_gravity.sql"]) {
   sqlite.exec(fs.readFileSync(path.join(root, "drizzle", file), "utf8"));
 }
 
@@ -89,7 +89,7 @@ test("custom exercises and preferences survive v2 round trips and preserve v1 im
   setExercisePreference(id, "favorite", true);
   setExercisePreference(uuid(1), "hidden", true);
   const exported = exportPortableData();
-  assert.equal(exported.version, 5);
+  assert.equal(exported.version, 6);
   importPortableData(exported, "replace");
   assert.equal(getExercise(id).name, "Cable chest press");
   assert.equal(getExercise(id).favorite, true);
@@ -230,4 +230,20 @@ test("reporting queries exclude active and deleted workouts and respect date ran
   sqlite.prepare("UPDATE workouts SET deleted_at = 1 WHERE id = ?").run(uuid(2));
   assert.equal(getReportingSets().length, 0);
   workoutRepository.finishWorkout(active, true);
+});
+
+test("numeric input preference round trips and older Vault settings default to system", () => {
+  const old = fixture();
+  old.version = 5;
+  old.sessions = [];
+  old.customTypes = [];
+  old.exercises = old.exercises.map((exercise) => ({ ...exercise, isCustom: false, favorite: false, hidden: false }));
+  old.measurements = old.measurements.map((item) => ({ ...item, sessionId: null, customTypeId: null }));
+  assert.equal(parsePortableData(old).settings.numericInput, "system");
+  const current = { ...parsePortableData(old), settings: { ...parsePortableData(old).settings, numericInput: "custom" } };
+  importPortableData(current, "replace");
+  assert.equal(exportPortableData().settings.numericInput, "custom");
+  importPortableData(old, "merge");
+  assert.equal(exportPortableData().settings.numericInput, "custom");
+  assert.throws(() => parsePortableData({ ...current, settings: { ...current.settings, numericInput: "invalid" } }));
 });

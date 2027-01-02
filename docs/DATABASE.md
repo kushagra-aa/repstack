@@ -8,6 +8,8 @@ Migration 0008 adds nullable measurement session references and a unique session
 
 Migration 0009 adds `custom_measurement_types` and a nullable measurement reference. Separate partial indexes enforce one entry per built-in or custom type per session. Existing records retain their IDs and values. The unit lock is stored on the definition and persists after entries are deleted.
 
+Migration 0010 adds the local `numeric_input` preference to settings, defaulting existing rows to `system`.
+
 The P1 migrations are additive. A partial unique index permits one active workout, and foreign keys protect exercise and set relationships. Set weight and repetitions may be null while editing. Completed sets require both values. The nullable workout `deleted_at` field records soft deletion in UTC epoch milliseconds.
 
 P1 migrations must preserve existing records and must not use destructive resets.

@@ -6,10 +6,11 @@ export const preferencesSchema = z.object({
   prefill: z.boolean(),
   haptics: z.boolean(),
   autoRest: z.boolean().default(true),
+  numericInput: z.enum(["system", "custom"]).default("system"),
   restSeconds: z.number().int().min(15).max(600).default(90),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
-export const defaultPreferences: Preferences = { weightUnit: "kg", weeklyTarget: 3, prefill: true, haptics: true, autoRest: true, restSeconds: 90 };
+export const defaultPreferences: Preferences = { weightUnit: "kg", weeklyTarget: 3, prefill: true, haptics: true, autoRest: true, restSeconds: 90, numericInput: "system" };
 
 export function displayWeight(kg: number, unit: Preferences["weightUnit"]) {
   return unit === "lb" ? kg * 2.2046226218487757 : kg;

@@ -1,0 +1,1 @@
+ALTER TABLE `settings` ADD `numeric_input` text DEFAULT 'system' NOT NULL;

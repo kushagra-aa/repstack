@@ -23,6 +23,17 @@ export function SettingsScreen() {
         </View>
       </View>
       <View style={ui.card}>
+        <Text style={ui.text}>Workout numeric input</Text>
+        <Text style={ui.subtitle}>Choose the keypad used for weight and repetitions during active workouts.</Text>
+        {([["system", "System keyboard"], ["custom", "Custom numeric keypad"]] as const).map(([value, label]) =>
+          <Pressable key={value} accessibilityRole="radio" accessibilityState={{ checked: preferences.numericInput === value }}
+            onPress={() => save({ ...preferences, numericInput: value })}
+            style={{ minHeight: 48, justifyContent: "center", paddingHorizontal: 12, borderRadius: 10, borderWidth: 1,
+              borderColor: preferences.numericInput === value ? colors.accent : colors.border }}>
+            <Text style={ui.text}>{preferences.numericInput === value ? "●  " : "○  "}{label}</Text>
+          </Pressable>)}
+      </View>
+      <View style={ui.card}>
         <Text style={ui.text}>Weekly workout target</Text>
         <View style={[ui.row, { flexWrap: "wrap" }]}>
           {Array.from({ length: 7 }, (_, i) => i + 1).map((target) => <Pressable key={target} accessibilityRole="button"
